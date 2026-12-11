@@ -26,6 +26,8 @@ export interface SharedProps {
     flash: { success?: string | null; error?: string | null };
     modules: Record<string, boolean>;
     cartCount: number;
+    /** Jeton anti-spam des formulaires publics (module Site). */
+    formGuard?: string;
     [key: string]: unknown;
 }
 

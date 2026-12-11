@@ -1,0 +1,8 @@
+{
+    "name": "E-commerce et paiements",
+    "slug": "commerce",
+    "version": "1.0.0",
+    "description": "Panier, caisse, paiements par pilotes (mobile money simulé, virement, espèces), webhooks, factures, coupons, échéanciers et remboursements (CDC §10).",
+    "requires": [],
+    "provider": "App\\Modules\\Commerce\\CommerceServiceProvider"
+}

@@ -1,0 +1,8 @@
+{
+    "name": "Site institutionnel",
+    "slug": "site",
+    "version": "1.0.0",
+    "description": "Accueils, pages institutionnelles et légales, blog, FAQ, contact, demandes de devis et newsletter.",
+    "requires": [],
+    "provider": "App\\Modules\\Site\\SiteServiceProvider"
+}

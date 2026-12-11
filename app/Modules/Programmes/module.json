@@ -1,0 +1,8 @@
+{
+    "name": "Programmes certifiants et cohortes",
+    "slug": "programmes",
+    "version": "1.0.0",
+    "description": "Programmes certifiants en ligne, cohortes, séances en direct, présence, QR code d’inscription et agenda public (CDC §16.10).",
+    "requires": [],
+    "provider": "App\\Modules\\Programmes\\ProgrammesServiceProvider"
+}

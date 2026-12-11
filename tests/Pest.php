@@ -7,7 +7,10 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
-    ->beforeEach(fn () => app(PermissionCatalog::class)->sync())
+    ->beforeEach(function () {
+        $this->withoutVite();
+        app(PermissionCatalog::class)->sync();
+    })
     ->in('Feature');
 
 /** Crée un utilisateur vérifié avec le rôle donné. */

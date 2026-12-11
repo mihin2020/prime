@@ -11,9 +11,6 @@ use Inertia\Inertia;
 | (app/Modules/<Nom>/routes/web.php) et chargées par son fournisseur.
 */
 
-// Accueil : remplacé par le module Site (accueil actif choisi dans l'administration).
-Route::get('/', fn () => Inertia::render('Public/Home'))->name('home');
-
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/mon-espace', SpaceController::class)->name('space');
 

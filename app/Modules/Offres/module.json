@@ -1,0 +1,8 @@
+{
+    "name": "Secteurs, offres et formules",
+    "slug": "offres",
+    "version": "1.0.0",
+    "description": "Secteurs, catalogue de services, formules composées, simulateur de prix et remises automatiques (CDC §16.9).",
+    "requires": [],
+    "provider": "App\\Modules\\Offres\\OffresServiceProvider"
+}

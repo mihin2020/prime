@@ -3,6 +3,7 @@ import { useShared } from '@/composables/useShared';
 import { whatsappLink } from '@/lib/format';
 import { Link } from '@inertiajs/vue3';
 import { MessageCircle, Phone } from 'lucide-vue-next';
+import { openConsentPanel } from './consent';
 
 const { site } = useShared();
 const has = (name: string) => route().has(name);
@@ -38,6 +39,7 @@ const href = (name: string, fallback = '#') => (has(name) ? route(name) : fallba
                 <Link :href="href('programmes.index')">Programmes certifiants</Link>
                 <Link :href="href('catalogue.index')">Formations en ligne</Link>
                 <Link :href="href('agenda')">Agenda des sessions</Link>
+                <Link :href="href('blog.index')">Blog</Link>
                 <Link :href="href('faq')">FAQ</Link>
                 <Link :href="href('certificates.verify.form')">Vérifier un certificat</Link>
             </div>
@@ -56,6 +58,7 @@ const href = (name: string, fallback = '#') => (has(name) ? route(name) : fallba
                     <Link :href="href('pages.privacy', '#')">Confidentialité</Link>
                     <Link :href="href('pages.terms', '#')">CGV</Link>
                     <Link :href="href('pages.cookies', '#')">Cookies</Link>
+                    <button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-[13px] text-[#c9d5e6] hover:text-white" @click="openConsentPanel">Gérer mes cookies</button>
                 </span>
             </div>
         </div>
