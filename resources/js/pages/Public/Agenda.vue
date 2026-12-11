@@ -90,7 +90,7 @@ function fillPct(c: AgendaCohort) {
             <span aria-hidden="true" class="absolute -top-20 -right-15 size-80 rounded-full border-[44px] border-navy-100" />
             <span aria-hidden="true" class="absolute bottom-7 left-[6%] size-[18px] rotate-45 bg-gold" />
             <div class="wrap relative flex flex-wrap items-end justify-between gap-5 pt-16">
-                <h1 class="pb-10 text-[34px] font-bold md:text-[46px]">Agenda des sessions</h1>
+                <h1 class="pb-10 text-[31px] font-bold md:text-[42px]">Agenda des sessions</h1>
                 <nav aria-label="Fil d’Ariane" class="flex gap-2 pb-10 text-sm">
                     <Link :href="route('home')" class="text-muted no-underline">Accueil</Link><span class="text-gold" aria-hidden="true">•</span><span class="font-medium text-navy">Agenda</span>
                 </nav>
@@ -102,7 +102,7 @@ function fillPct(c: AgendaCohort) {
                 <div class="flex flex-wrap items-center justify-between gap-3.5">
                     <div class="flex items-center gap-2.5">
                         <button type="button" class="icon-btn" aria-label="Mois précédent" @click="shift(-1)"><ArrowLeft class="size-4" aria-hidden="true" /></button>
-                        <b class="min-w-[180px] text-center text-[22px]" aria-live="polite">{{ monthLabel }}</b>
+                        <b class="min-w-[180px] text-center text-[20px]" aria-live="polite">{{ monthLabel }}</b>
                         <button type="button" class="icon-btn" aria-label="Mois suivant" @click="shift(1)"><ArrowRight class="size-4" aria-hidden="true" /></button>
                     </div>
                     <div class="flex flex-wrap gap-2.5">
@@ -117,7 +117,7 @@ function fillPct(c: AgendaCohort) {
                     </div>
                 </div>
 
-                <div class="flex flex-wrap gap-4 text-[13px]">
+                <div class="flex flex-wrap gap-4 text-[12px]">
                     <span class="flex items-center gap-1.5"><span class="size-3 rounded-[3px] bg-gold-100" aria-hidden="true" /> Certificat en direct (Zoom)</span>
                     <span class="muted">Heures en GMT ; votre heure locale est indiquée dans la liste.</span>
                 </div>
@@ -129,7 +129,7 @@ function fillPct(c: AgendaCohort) {
                         </thead>
                         <tbody>
                             <tr v-for="(row, i) in weeks" :key="i">
-                                <td v-for="day in row" :key="day.key" class="h-[92px] border-r border-b border-line p-2 align-top text-[13px] last:border-r-0" :class="{ 'text-muted': !day.inMonth }">
+                                <td v-for="day in row" :key="day.key" class="h-[92px] border-r border-b border-line p-2 align-top text-[12px] last:border-r-0" :class="{ 'text-muted': !day.inMonth }">
                                     {{ day.date.getUTCDate() }}
                                     <Link v-for="e in eventsByDay.get(day.key) ?? []" :key="e.ulid" :href="e.url" class="mt-1 block rounded-md bg-gold-100 px-1.5 py-[3px] text-[11px] font-medium text-gold-700 no-underline" :class="{ 'line-through opacity-70': e.status === 'cancelled' }">
                                         {{ shortName(e) }} · S{{ e.number }} · {{ formatTimeGmt(e.starts_at).replace(' 00', '') }}
@@ -144,7 +144,7 @@ function fillPct(c: AgendaCohort) {
                     <p v-if="!monthEvents.length" class="soft p-4 text-sm">Aucune séance ce mois-ci.</p>
                     <Link v-for="e in monthEvents" :key="e.ulid" :href="e.url" class="card flex flex-wrap items-center gap-4 px-5 py-3.5 text-ink no-underline">
                         <span class="min-w-14 text-center"><b class="block text-2xl leading-none text-navy">{{ formatSessionDay(e.starts_at, { day: 'numeric' }) }}</b><span class="text-xs uppercase muted">{{ formatSessionDay(e.starts_at, { month: 'short' }) }}</span></span>
-                        <span class="min-w-[220px] flex-1"><b>{{ e.programme }}</b><br /><span class="text-[13px] muted">Séance {{ e.number }} · <SessionTime :start="e.starts_at" :end="e.ends_at" /></span></span>
+                        <span class="min-w-[220px] flex-1"><b>{{ e.programme }}</b><br /><span class="text-[12px] muted">Séance {{ e.number }} · <SessionTime :start="e.starts_at" :end="e.ends_at" /></span></span>
                         <span v-if="e.status !== 'scheduled'" class="chip" :class="e.status_tone">{{ e.status_label }}</span>
                     </Link>
                 </div>
@@ -155,16 +155,16 @@ function fillPct(c: AgendaCohort) {
                     <div class="min-w-[72px] text-center"><b class="block text-4xl leading-none text-navy">{{ formatDay(c.starts_on, { day: 'numeric' }) }}</b><span class="text-xs uppercase muted">{{ formatDay(c.starts_on, { month: 'short', year: 'numeric' }) }}</span></div>
                     <div class="flex min-w-[260px] flex-1 flex-col gap-1.5">
                         <span class="chip c-gold self-start">Certificat · démarrage de cohorte</span>
-                        <h3 class="text-[19px] font-semibold">{{ c.programme.title }}</h3>
+                        <h3 class="text-[17px] font-semibold">{{ c.programme.title }}</h3>
                         <span class="flex flex-wrap gap-4 text-sm muted">
                             <span class="inline-flex items-center gap-1.5"><Video class="size-3.5" aria-hidden="true" /> En direct sur Zoom, séances enregistrées</span>
                             <span class="inline-flex items-center gap-1.5"><Clock class="size-3.5" aria-hidden="true" /> {{ c.slots_label }}, jusqu’au {{ formatDay(c.ends_on, { day: 'numeric', month: 'long' }) }}</span>
                             <span v-if="c.programme.instructors.length" class="inline-flex items-center gap-1.5"><User class="size-3.5" aria-hidden="true" /> {{ c.programme.instructors.join(', ') }}</span>
                         </span>
-                        <span v-if="c.slots[0]" class="text-[13px] muted">Première séance : <SessionTime :start="c.slots[0].sample_start_iso" :end="c.slots[0].sample_end_iso" /></span>
+                        <span v-if="c.slots[0]" class="text-[12px] muted">Première séance : <SessionTime :start="c.slots[0].sample_start_iso" :end="c.slots[0].sample_end_iso" /></span>
                     </div>
                     <div class="flex min-w-[220px] flex-col gap-2">
-                        <span class="text-[13px] muted">{{ c.seats_taken }} inscrit{{ c.seats_taken > 1 ? 's' : '' }} · {{ c.capacity === null ? 'places illimitées' : `${c.seats_left} place${(c.seats_left ?? 0) > 1 ? 's' : ''} restante${(c.seats_left ?? 0) > 1 ? 's' : ''}` }}</span>
+                        <span class="text-[12px] muted">{{ c.seats_taken }} inscrit{{ c.seats_taken > 1 ? 's' : '' }} · {{ c.capacity === null ? 'places illimitées' : `${c.seats_left} place${(c.seats_left ?? 0) > 1 ? 's' : ''} restante${(c.seats_left ?? 0) > 1 ? 's' : ''}` }}</span>
                         <div v-if="fillPct(c) !== null" class="bar" role="img" :aria-label="`Remplissage : ${fillPct(c)} %`"><span class="bg-gold!" :style="{ width: `${fillPct(c)}%` }" /></div>
                         <span class="chip self-start" :class="c.status_tone">{{ c.status_label }}</span>
                         <Link :href="c.url" class="btn btn-navy btn-sm">{{ c.purchasable ? 'S’inscrire à la cohorte' : 'Voir la cohorte' }}</Link>

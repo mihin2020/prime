@@ -63,14 +63,14 @@ async function copy() {
                 <Breadcrumb variant="inline" :items="[{ label: 'Accueil', href: route('home') }, { label: 'Blog', href: route('blog.index') }, ...(post.category ? [{ label: post.category.name, href: route('blog.index', { categorie: post.category.slug }) }] : []), { label: post.title }]" />
                 <p v-if="post.is_draft" class="flex gap-2 rounded-card bg-warn-bg p-3 text-sm text-warn" role="note"><TriangleAlert class="size-5" aria-hidden="true" /> Aperçu : cet article n’est pas encore publié.</p>
                 <span v-if="post.category" class="lvl self-start">{{ post.category.name }}</span>
-                <h1 class="text-[32px] leading-[1.15] font-bold md:text-[44px]">{{ post.title }}</h1>
+                <h1 class="text-[29px] leading-[1.15] font-bold md:text-[40px]">{{ post.title }}</h1>
                 <div class="flex flex-wrap items-center gap-3.5">
                     <span class="av" aria-hidden="true">{{ initials }}</span>
-                    <span><b class="block text-sm">{{ post.author }}</b><span class="text-[13px] muted">{{ formatDate(post.published_at) }} · {{ post.reading_minutes }} min de lecture</span></span>
+                    <span><b class="block text-sm">{{ post.author }}</b><span class="text-[12px] muted">{{ formatDate(post.published_at) }} · {{ post.reading_minutes }} min de lecture</span></span>
                     <span class="flex-1" />
                     <span class="flex gap-2">
                         <a :href="whatsappLink('', `${post.title} ${url}`)" target="_blank" rel="noopener" class="icon-btn" aria-label="Partager sur WhatsApp"><MessageCircle class="size-[18px]" aria-hidden="true" /></a>
-                        <a :href="linkedin" target="_blank" rel="noopener" class="icon-btn text-[13px] font-bold no-underline" aria-label="Partager sur LinkedIn">in</a>
+                        <a :href="linkedin" target="_blank" rel="noopener" class="icon-btn text-[12px] font-bold no-underline" aria-label="Partager sur LinkedIn">in</a>
                         <button type="button" class="icon-btn" :aria-label="copied ? 'Lien copié' : 'Copier le lien'" @click="copy"><Check v-if="copied" class="size-[18px] text-ok" aria-hidden="true" /><Link2 v-else class="size-[18px]" aria-hidden="true" /></button>
                     </span>
                 </div>

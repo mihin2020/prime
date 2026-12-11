@@ -85,7 +85,7 @@ function pick(slug: string) {
             <div class="wrap flex flex-wrap gap-10">
                 <div class="flex flex-[1_1_420px] flex-col gap-[18px]">
                     <span class="eyebrow">Composer ma formule</span>
-                    <h2 class="h2 text-[30px]">Choisissez vos modules, obtenez une estimation</h2>
+                    <h2 class="h2 text-[28px]">Choisissez vos modules, obtenez une estimation</h2>
                     <p class="muted">L’estimation se calcule selon les tarifs définis par PRIME RISE (par participant, par jour ou forfait) et applique les remises automatiques. Le devis définitif suit l’entretien de cadrage.</p>
                     <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                         <span class="card flex gap-2.5 p-3.5"><CreditCard class="size-[18px] shrink-0 text-navy" aria-hidden="true" /> Paiement en plusieurs fois</span>

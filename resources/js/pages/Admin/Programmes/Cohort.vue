@@ -311,7 +311,7 @@ const firstSessions = computed(() => (props.dashboard?.sessions ?? []).filter((x
                         <span>Places : {{ c.capacity === null ? 'illimitées' : `${c.seats_taken} / ${c.capacity}` }}</span>
                         <a :href="c.ics_url" class="inline-flex items-center gap-1.5"><CalendarPlus class="size-4" aria-hidden="true" /> Calendrier de la cohorte (.ics)</a>
                     </div>
-                    <div v-if="dashboard" class="soft flex flex-col gap-2 p-[18px] text-[13px]">
+                    <div v-if="dashboard" class="soft flex flex-col gap-2 p-[18px] text-[12px]">
                         <b class="text-sm">Séances générées</b>
                         <span v-for="s in firstSessions" :key="s.ulid">{{ formatSessionDay(s.starts_at) }} · {{ formatTimeGmt(s.starts_at) }}</span>
                         <span v-if="dashboard.counted_sessions > 3" class="muted">… {{ dashboard.counted_sessions - 3 }} autres</span>

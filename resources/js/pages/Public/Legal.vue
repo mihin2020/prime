@@ -25,7 +25,7 @@ defineProps<{
                 <!-- Contenu purifié par Purify::clean à l'enregistrement (modèle Page). -->
                 <div class="prose-site" v-html="page.body" />
                 <button v-if="isCookies" type="button" class="btn btn-navy self-start" @click="openConsentPanel">Gérer mes cookies</button>
-                <p v-if="page.updated_at" class="text-[13px] muted">Dernière mise à jour : {{ formatDate(page.updated_at) }}</p>
+                <p v-if="page.updated_at" class="text-[12px] muted">Dernière mise à jour : {{ formatDate(page.updated_at) }}</p>
             </div>
         </section>
     </PublicLayout>

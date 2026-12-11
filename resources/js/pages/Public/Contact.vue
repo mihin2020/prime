@@ -92,7 +92,7 @@ function submit() {
                             <span id="c-message-err" class="err-t">{{ form.errors.message }}</span>
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="check text-[13px]">
+                            <label class="check text-[12px]">
                                 <input v-model="form.consent" type="checkbox" :aria-invalid="!!form.errors.consent" />
                                 <span>J’accepte que mes données soient utilisées pour traiter ma demande (<Link :href="routeOr('pages.privacy')">politique de confidentialité</Link>).</span>
                             </label>

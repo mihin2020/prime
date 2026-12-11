@@ -62,10 +62,10 @@ function pay() {
     <AppLayout space="apprenant" title="Achats et factures" active="orders">
         <div class="flex flex-col gap-6">
             <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[18px]">
-                <div class="kpi"><span class="text-[13px] muted">Total payé en {{ year }}</span><b>{{ formatFcfa(kpis.paid) }}</b></div>
-                <div class="kpi"><span class="text-[13px] muted">Commandes</span><b>{{ kpis.orders }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">Total payé en {{ year }}</span><b>{{ formatFcfa(kpis.paid) }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">Commandes</span><b>{{ kpis.orders }}</b></div>
                 <div class="kpi" :class="{ 'border-[#F2D2A9] bg-[#FEF8F0]': kpis.in_review }">
-                    <span class="text-[13px] muted">En attente de validation</span><b>{{ kpis.in_review }}</b>
+                    <span class="text-[12px] muted">En attente de validation</span><b>{{ kpis.in_review }}</b>
                     <span v-if="kpis.in_review" class="chip c-warn self-start">Virement en cours de vérification</span>
                 </div>
             </div>
@@ -117,8 +117,8 @@ function pay() {
                                 <td>{{ formatFcfa(o.total) }}</td>
                                 <td><StatusChip v-if="o.total > 0" :label="o.status_label" :tone="o.status_tone" /><span v-else class="chip c-mute">Gratuite</span></td>
                                 <td>
-                                    <span v-if="!o.invoices.length" class="text-[13px] muted">{{ o.status === 'awaiting_proof' ? 'Après validation' : '—' }}</span>
-                                    <a v-for="inv in o.invoices" :key="inv.ulid" :href="inv.url" class="flex items-center gap-1.5 text-[13px]" :title="`${inv.type_label} ${inv.number}`">
+                                    <span v-if="!o.invoices.length" class="text-[12px] muted">{{ o.status === 'awaiting_proof' ? 'Après validation' : '—' }}</span>
+                                    <a v-for="inv in o.invoices" :key="inv.ulid" :href="inv.url" class="flex items-center gap-1.5 text-[12px]" :title="`${inv.type_label} ${inv.number}`">
                                         <FileText class="size-3.5" aria-hidden="true" /> {{ inv.type === 'credit_note' ? 'Avoir' : 'PDF' }}<span class="sr-only"> {{ inv.number }}</span>
                                     </a>
                                 </td>

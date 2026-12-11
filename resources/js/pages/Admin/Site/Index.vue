@@ -29,7 +29,7 @@ const stats = [
 
         <div class="mb-8 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
             <component :is="s.route ? Link : 'div'" v-for="s in stats" :key="s.key" :href="s.route ? route(s.route) : undefined" class="kpi text-ink no-underline">
-                <span class="text-[13px] muted">{{ s.label }}</span><b>{{ props.counts[s.key] ?? 0 }}</b>
+                <span class="text-[12px] muted">{{ s.label }}</span><b>{{ props.counts[s.key] ?? 0 }}</b>
             </component>
         </div>
 
@@ -52,7 +52,7 @@ const stats = [
                 </article>
             </div>
             <a :href="route('home')" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 self-start text-sm font-medium">Voir le site public <ExternalLink class="size-4" aria-hidden="true" /></a>
-            <p class="text-[13px] muted">Le constructeur de pages visuel (modification et duplication des sections, CDC §7) arrive dans un prochain lot.</p>
+            <p class="text-[12px] muted">Le constructeur de pages visuel (modification et duplication des sections, CDC §7) arrive dans un prochain lot.</p>
         </section>
     </AppLayout>
 </template>

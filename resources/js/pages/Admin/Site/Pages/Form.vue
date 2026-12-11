@@ -33,7 +33,7 @@ function destroy() {
             <div class="field"><label for="pg-sum">Résumé (description SEO)</label><input id="pg-sum" v-model="form.summary" class="input" maxlength="300" /></div>
             <div class="field">
                 <label for="pg-body">Contenu (HTML) *</label>
-                <textarea id="pg-body" v-model="form.body" class="textarea !min-h-[460px] font-mono text-[13px]" aria-describedby="pg-body-help" />
+                <textarea id="pg-body" v-model="form.body" class="textarea !min-h-[460px] font-mono text-[12px]" aria-describedby="pg-body-help" />
                 <span id="pg-body-help" class="help">Balises autorisées : h2, h3, p, strong, em, ul, ol, li, a. Le reste est retiré à l’enregistrement.</span>
                 <FieldError :message="form.errors.body" />
             </div>

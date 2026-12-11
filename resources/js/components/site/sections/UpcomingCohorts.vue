@@ -27,12 +27,12 @@ const month = (d: string) => formatDate(d, { month: 'short' }).toUpperCase();
             <ul class="flex min-w-0 flex-[2_1_560px] flex-col gap-3.5">
                 <li v-for="c in items" :key="c.ulid ?? c.title + c.date" class="card flex flex-wrap items-center gap-5 px-[22px] py-[18px]">
                     <time :datetime="c.date" class="min-w-16 text-center">
-                        <b class="block text-[28px] leading-none text-navy">{{ day(c.date) }}</b>
+                        <b class="block text-[26px] leading-none text-navy">{{ day(c.date) }}</b>
                         <span class="text-xs muted">{{ month(c.date) }}</span>
                     </time>
                     <div class="min-w-[200px] flex-1">
                         <b>{{ c.title }}</b>
-                        <div class="flex flex-wrap gap-3.5 text-[13px] muted">
+                        <div class="flex flex-wrap gap-3.5 text-[12px] muted">
                             <span class="inline-flex items-center gap-1"><Video class="size-3.5" aria-hidden="true" /> En direct sur Zoom</span>
                             <span v-if="c.slots_label || c.time_gmt" class="inline-flex items-center gap-1"><Clock class="size-3.5" aria-hidden="true" /> {{ c.slots_label || c.time_gmt }}</span>
                         </div>

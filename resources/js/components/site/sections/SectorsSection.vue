@@ -21,7 +21,7 @@ const icons = [HandHeart, ShieldPlus, Pill, Building2];
                         <component :is="icons[i % icons.length]" class="size-7 text-navy" aria-hidden="true" />
                         <b class="text-lg">{{ s.name }}</b>
                         <span v-if="s.description" class="text-sm muted">{{ s.description }}</span>
-                        <span v-if="s.formulas_count" class="mt-auto text-[13px] font-medium text-gold-700">{{ s.formulas_count }} formule{{ s.formulas_count > 1 ? 's' : '' }}</span>
+                        <span v-if="s.formulas_count" class="mt-auto text-[12px] font-medium text-gold-700">{{ s.formulas_count }} formule{{ s.formulas_count > 1 ? 's' : '' }}</span>
                     </Link>
                 </li>
             </ul>

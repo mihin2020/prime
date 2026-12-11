@@ -40,10 +40,10 @@ function destroy(r: Row) {
             <ul class="flex flex-col gap-3">
                 <li v-for="t in testimonials" :key="t.id" class="card flex flex-col gap-2 p-5">
                     <div class="flex flex-wrap items-center gap-2">
-                        <b>{{ t.author_name }}</b><span class="text-[13px] muted">{{ [t.author_role, t.organization, t.location].filter(Boolean).join(' · ') }}</span>
+                        <b>{{ t.author_name }}</b><span class="text-[12px] muted">{{ [t.author_role, t.organization, t.location].filter(Boolean).join(' · ') }}</span>
                         <span class="chip" :class="t.is_published ? 'c-ok' : 'c-mute'">{{ t.is_published ? 'Publié' : 'Masqué' }}</span>
                         <span v-if="t.is_example" class="chip c-warn">Exemple</span>
-                        <span class="text-[13px] muted">{{ t.rating }}/5 · ordre {{ t.position }}</span>
+                        <span class="text-[12px] muted">{{ t.rating }}/5 · ordre {{ t.position }}</span>
                     </div>
                     <p class="text-sm muted">« {{ t.quote }} »</p>
                     <div v-if="canManage" class="flex gap-2"><button type="button" class="btn btn-ghost btn-sm" @click="edit(t)">Modifier</button><button type="button" class="btn btn-ghost btn-sm" @click="destroy(t)">Supprimer</button></div>

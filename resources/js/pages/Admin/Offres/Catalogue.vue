@@ -156,7 +156,7 @@ function destroy() {
                                     <span class="block text-xs muted">{{ i.sector_names.join(' · ') || 'Aucun secteur' }}</span>
                                 </td>
                                 <td>{{ i.type_label }}</td>
-                                <td class="text-[13px]">{{ i.price_label }}</td>
+                                <td class="text-[12px]">{{ i.price_label }}</td>
                                 <td>{{ i.formulas_count }}</td>
                                 <td><span class="chip" :class="i.status === 'published' ? 'c-ok' : 'c-mute'">{{ i.status === 'published' ? 'Publié' : 'Brouillon' }}</span></td>
                             </tr>

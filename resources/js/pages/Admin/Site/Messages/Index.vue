@@ -23,7 +23,7 @@ const filter = () => router.get(route('admin.pages.messages.index'), { status: s
                 <tbody>
                     <tr v-for="m in messages.data" :key="m.id">
                         <td class="whitespace-nowrap">{{ formatDate(m.created_at, { dateStyle: 'medium', timeStyle: 'short' }) }}</td>
-                        <td><b class="block">{{ m.name }}</b><span class="text-[13px] muted">{{ m.email }}</span></td>
+                        <td><b class="block">{{ m.name }}</b><span class="text-[12px] muted">{{ m.email }}</span></td>
                         <td>{{ m.subject }}</td>
                         <td><span class="chip" :class="statusChip(m.status)">{{ m.status_label }}</span></td>
                         <td class="text-right"><Link :href="route('admin.pages.messages.show', m.id)" class="btn btn-ghost btn-sm">Ouvrir</Link></td>

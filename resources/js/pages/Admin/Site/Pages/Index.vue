@@ -20,7 +20,7 @@ const canManage = useCanManage();
                 <thead><tr><th scope="col">Page</th><th scope="col">Validation juridique</th><th scope="col">Mise à jour</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                     <tr v-for="p in pages" :key="p.id">
-                        <td><b class="block">{{ p.title }}</b><span class="text-[13px] muted">/{{ p.slug }}</span></td>
+                        <td><b class="block">{{ p.title }}</b><span class="text-[12px] muted">/{{ p.slug }}</span></td>
                         <td><span class="chip" :class="p.needs_legal_review ? 'c-warn' : 'c-ok'">{{ p.needs_legal_review ? 'À faire valider' : 'Validée' }}</span></td>
                         <td>{{ formatDate(p.updated_at, { dateStyle: 'medium' }) }}</td>
                         <td class="text-right whitespace-nowrap">

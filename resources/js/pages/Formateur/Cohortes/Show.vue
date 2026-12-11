@@ -34,10 +34,10 @@ function openAttendance(s: ManagedSession) {
                 <span class="chip" :class="c.status_tone">{{ c.status_label }}</span>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div class="kpi"><span class="text-[13px] muted">Cohorte</span><b class="text-lg!">{{ c.name }}</b></div>
-                <div class="kpi"><span class="text-[13px] muted">Période</span><b class="text-lg!">{{ formatDay(c.starts_on, { day: 'numeric', month: 'short' }) }} – {{ formatDay(c.ends_on, { day: 'numeric', month: 'short' }) }}</b></div>
-                <div class="kpi"><span class="text-[13px] muted">Rythme (GMT)</span><b class="text-lg!">{{ slotsShort }}</b></div>
-                <div class="kpi"><span class="text-[13px] muted">Inscrits actifs</span><b>{{ active.length }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">Cohorte</span><b class="text-lg!">{{ c.name }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">Période</span><b class="text-lg!">{{ formatDay(c.starts_on, { day: 'numeric', month: 'short' }) }} – {{ formatDay(c.ends_on, { day: 'numeric', month: 'short' }) }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">Rythme (GMT)</span><b class="text-lg!">{{ slotsShort }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">Inscrits actifs</span><b>{{ active.length }}</b></div>
             </div>
 
             <nav class="tabs self-start" aria-label="Sections de la cohorte">

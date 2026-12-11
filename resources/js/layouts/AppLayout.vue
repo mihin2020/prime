@@ -32,7 +32,7 @@ function logout() {
                 <Link :href="route('home')" class="flex items-center gap-2.5 no-underline">
                     <span class="inline-flex rounded-[10px] bg-white p-1"><img src="/images/logo.png" alt="" width="34" height="32" class="h-8 w-[34px] object-contain" /></span>
                     <span class="flex flex-col leading-[1.15]">
-                        <b class="text-[15px] text-white">PRIME RISE</b>
+                        <b class="text-[14px] text-white">PRIME RISE</b>
                         <span class="text-[11px] text-gold">{{ spaceLabel(space) }}</span>
                     </span>
                 </Link>
@@ -51,7 +51,7 @@ function logout() {
         <div class="flex min-w-0 flex-1 flex-col">
             <header class="sticky top-0 z-20 flex min-h-[76px] flex-wrap items-center gap-4 border-b border-line bg-white px-5 py-3 sm:px-7">
                 <button type="button" class="icon-btn lg:hidden" aria-label="Ouvrir le menu" @click="mobileOpen = true"><Menu class="size-5" aria-hidden="true" /></button>
-                <h1 class="min-w-[160px] flex-1 text-[22px] font-semibold">{{ title }}</h1>
+                <h1 class="min-w-[160px] flex-1 text-[20px] font-semibold">{{ title }}</h1>
                 <slot name="actions" />
                 <button type="button" class="icon-btn" aria-label="Notifications"><Bell class="size-[18px]" aria-hidden="true" /></button>
                 <span v-if="user" class="flex items-center gap-2.5 text-sm font-medium"><span class="av">{{ user.initials }}</span><span class="hidden sm:inline">{{ user.name }}</span></span>

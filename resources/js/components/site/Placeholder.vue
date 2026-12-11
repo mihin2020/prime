@@ -10,7 +10,7 @@ withDefaults(defineProps<{ label: string; tone?: 'navy' | 'gold' | 'soft' | 'dar
     <div
         role="img"
         :aria-label="label"
-        class="flex items-center justify-center p-3 text-center text-[13px]"
+        class="flex items-center justify-center p-3 text-center text-[12px]"
         :class="{
             'bg-linear-to-br from-navy-100 to-[#c8d7ea] text-navy': tone === 'navy',
             'bg-linear-to-br from-gold-100 to-[#efdcb1] text-gold-700': tone === 'gold',

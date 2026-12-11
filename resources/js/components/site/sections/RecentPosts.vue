@@ -23,8 +23,8 @@ withDefaults(defineProps<{ posts: PostCard[]; title?: string; eyebrow?: string }
                         <span v-if="p.category" class="lvl absolute top-3 left-3">{{ p.category.name }}</span>
                     </div>
                     <span class="text-xs muted">{{ formatDate(p.published_at, { day: 'numeric', month: 'short', year: 'numeric' }) }} · {{ p.reading_minutes }} min</span>
-                    <h3 class="text-[17px] leading-[1.35] font-semibold"><Link :href="route('blog.show', p.slug)" class="text-ink no-underline">{{ p.title }}</Link></h3>
-                    <Link :href="route('blog.show', p.slug)" class="mt-auto text-[13px] font-semibold">Lire la suite<span class="sr-only"> : {{ p.title }}</span></Link>
+                    <h3 class="text-[16px] leading-[1.35] font-semibold"><Link :href="route('blog.show', p.slug)" class="text-ink no-underline">{{ p.title }}</Link></h3>
+                    <Link :href="route('blog.show', p.slug)" class="mt-auto text-[12px] font-semibold">Lire la suite<span class="sr-only"> : {{ p.title }}</span></Link>
                 </article>
             </div>
         </div>

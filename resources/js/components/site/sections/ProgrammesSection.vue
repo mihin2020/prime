@@ -31,7 +31,7 @@ const period = (p: ProgrammeFeedItem) =>
                 <article v-for="(p, i) in items" :key="p.ulid ?? p.title" class="card flex flex-col overflow-hidden">
                     <div class="flex flex-col gap-2.5 p-[26px] text-white" :style="{ background: bg(p, i) }">
                         <span v-if="p.badge || p.compliance" class="lvl self-start" :class="{ 'bg-white!': i % 2 === 0 }">{{ p.badge || p.compliance }}</span>
-                        <h3 class="text-[21px] leading-[1.3] font-bold !text-white">{{ p.title }}</h3>
+                        <h3 class="text-[19px] leading-[1.3] font-bold !text-white">{{ p.title }}</h3>
                     </div>
                     <div class="flex flex-1 flex-col gap-2.5 p-[22px] text-sm">
                         <span v-if="period(p)" class="flex gap-2"><CalendarDays class="size-[18px] flex-none text-navy" aria-hidden="true" /> {{ period(p) }}</span>

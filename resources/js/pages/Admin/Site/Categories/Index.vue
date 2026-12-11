@@ -38,7 +38,7 @@ function destroy(r: Row) {
                     <thead><tr><th scope="col">Nom</th><th scope="col">Adresse</th><th scope="col">Articles</th><th scope="col">Ordre</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                         <tr v-for="c in categories" :key="c.id">
-                            <td><b>{{ c.name }}</b></td><td class="text-[13px] muted">{{ c.slug }}</td><td>{{ c.posts_count }}</td><td>{{ c.position }}</td>
+                            <td><b>{{ c.name }}</b></td><td class="text-[12px] muted">{{ c.slug }}</td><td>{{ c.posts_count }}</td><td>{{ c.position }}</td>
                             <td class="text-right whitespace-nowrap">
                                 <template v-if="canManage">
                                     <button type="button" class="btn btn-ghost btn-sm" @click="edit(c)">Modifier</button>

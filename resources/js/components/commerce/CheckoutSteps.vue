@@ -22,7 +22,7 @@ const steps = ['Panier', 'Paiement', 'Confirmation'];
                     {{ label }}
                 </li>
             </ol>
-            <span class="flex items-center gap-1.5 text-[13px] muted"><Lock class="size-3.5" aria-hidden="true" /> Paiement sécurisé</span>
+            <span class="flex items-center gap-1.5 text-[12px] muted"><Lock class="size-3.5" aria-hidden="true" /> Paiement sécurisé</span>
         </div>
     </header>
 </template>

@@ -20,7 +20,7 @@ const reasons = [
                 <li v-for="r in reasons" :key="r.title" class="soft flex flex-col gap-2 p-6">
                     <component :is="r.icon" class="size-6 text-navy" aria-hidden="true" />
                     <b>{{ r.title }}</b>
-                    <span class="text-[13px] muted">{{ r.text }}</span>
+                    <span class="text-[12px] muted">{{ r.text }}</span>
                 </li>
             </ul>
         </div>

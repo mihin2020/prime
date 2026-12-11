@@ -125,7 +125,7 @@ function submit() {
                     <PaymentMethodPicker v-model:method="form.payment_method" v-model:phone="form.phone" :methods="methods" :phone-error="form.errors.phone" :method-error="form.errors.payment_method" />
                 </section>
 
-                <label class="check text-[13px]">
+                <label class="check text-[12px]">
                     <input v-model="form.terms" type="checkbox" />
                     <span>J’ai lu et j’accepte les <a :href="route().has('pages.terms') ? route('pages.terms') : '#'" target="_blank" rel="noopener">conditions générales de vente</a>.</span>
                 </label>
@@ -138,7 +138,7 @@ function submit() {
             </form>
 
             <aside class="card flex flex-[1_1_340px] flex-col gap-3 p-6 text-sm" aria-label="Votre commande">
-                <b class="text-[17px]">Votre commande</b>
+                <b class="text-[16px]">Votre commande</b>
                 <div v-for="l in quote.lines" :key="`${l.type}-${l.ulid}`" class="flex justify-between gap-2.5">
                     <span>{{ l.title }}<template v-if="l.quantity > 1"> × {{ l.quantity }}</template></span>
                     <span class="whitespace-nowrap">{{ formatFcfa(l.subtotal) }}</span>
@@ -151,7 +151,7 @@ function submit() {
                     <span v-for="s in selectedPlan.schedule" :key="s.sequence">{{ s.label }} : {{ formatFcfa(s.amount) }} — {{ formatDate(s.due_date) }}</span>
                 </div>
                 <span class="text-xs muted">La facture PDF sera disponible dans votre espace après paiement.</span>
-                <Link :href="route('cart.index')" class="text-[13px]">Modifier le panier</Link>
+                <Link :href="route('cart.index')" class="text-[12px]">Modifier le panier</Link>
             </aside>
         </div>
         <FlashToasts />

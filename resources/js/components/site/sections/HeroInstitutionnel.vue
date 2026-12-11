@@ -14,8 +14,8 @@ defineProps<{ nextCohort?: CohortFeedItem | null }>();
         <div class="wrap flex flex-wrap items-center gap-12 pt-14 pb-20 md:pt-[72px] md:pb-24">
             <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-[22px]">
                 <span class="eyebrow">Former • Accompagner • Transformer</span>
-                <h1 class="text-[36px] leading-[1.12] font-bold tracking-[-.02em] md:text-[52px]">Élever l’expertise africaine en <span class="underline-gold">protection sociale</span></h1>
-                <p class="max-w-[580px] text-[17px] muted">Formations certifiantes, accompagnement et transformation des organisations : mutuelles sociales, acteurs de la couverture sanitaire universelle, structures de santé et leurs équipes.</p>
+                <h1 class="text-[33px] leading-[1.12] font-bold tracking-[-.02em] md:text-[48px]">Élever l’expertise africaine en <span class="underline-gold">protection sociale</span></h1>
+                <p class="max-w-[580px] text-[16px] muted">Formations certifiantes, accompagnement et transformation des organisations : mutuelles sociales, acteurs de la couverture sanitaire universelle, structures de santé et leurs équipes.</p>
                 <div class="flex flex-wrap gap-3.5">
                     <Link :href="routeOr('programmes.index', undefined, routeOr('catalogue.index'))" class="btn btn-gold">Voir les certificats <ArrowUpRight class="size-4" aria-hidden="true" /></Link>
                     <Link :href="routeOr('devis')" class="btn btn-ghost">Parler de mon projet</Link>
@@ -30,7 +30,7 @@ defineProps<{ nextCohort?: CohortFeedItem | null }>();
                 <Placeholder label="Photo : professionnelle en formation" class="absolute inset-[0_0_40px_0] rounded-[28px] sm:left-[60px]" />
                 <div class="card absolute bottom-0 left-0 flex items-center gap-3.5 px-5 py-[18px] shadow-[0_18px_40px_rgba(6,30,58,.12)]">
                     <span class="flex size-12 items-center justify-center rounded-[14px] bg-gold-100 text-gold-700"><Award class="size-6" aria-hidden="true" /></span>
-                    <span><b class="block text-[22px]">17 ans</b><span class="text-[13px] muted">en mutualité et protection sociale</span></span>
+                    <span><b class="block text-[20px]">17 ans</b><span class="text-[12px] muted">en mutualité et protection sociale</span></span>
                 </div>
                 <Link
                     v-if="nextCohort"

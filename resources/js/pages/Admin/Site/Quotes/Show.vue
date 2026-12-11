@@ -62,7 +62,7 @@ const save = () => form.put(route('admin.pages.quotes.update', props.quote.id), 
                 <section class="card p-6">
                     <h2 class="mb-2 text-lg font-semibold">4. Entretien de cadrage offert</h2>
                     <p class="text-sm">{{ quote.meeting_mode === 'onsite' ? 'Dans les locaux du client' : 'En ligne' }} · créneau souhaité : <b>{{ formatDate(quote.meeting_at, { dateStyle: 'full', timeStyle: 'short' }) }}</b> (à confirmer au client)</p>
-                    <p class="mt-2 text-[13px] muted">Reçue le {{ formatDate(quote.created_at, { dateStyle: 'long', timeStyle: 'short' }) }} · source : {{ quote.source }}</p>
+                    <p class="mt-2 text-[12px] muted">Reçue le {{ formatDate(quote.created_at, { dateStyle: 'long', timeStyle: 'short' }) }} · source : {{ quote.source }}</p>
                 </section>
             </div>
             <form v-if="canManage" class="card flex flex-col gap-4 self-start p-5" @submit.prevent="save">

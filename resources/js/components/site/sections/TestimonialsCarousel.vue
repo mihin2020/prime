@@ -59,8 +59,8 @@ const next = () => (index.value = index.value >= maxIndex.value ? 0 : index.valu
                     <figcaption class="mt-auto flex items-center gap-3">
                         <span class="av" aria-hidden="true">{{ initials(t.name) }}</span>
                         <span>
-                            <b class="block text-[15px]">{{ t.name }}</b>
-                            <span class="text-[13px] muted">{{ [t.role, t.organization].filter(Boolean).join(', ') }}<template v-if="t.location"> · {{ t.location }}</template></span>
+                            <b class="block text-[14px]">{{ t.name }}</b>
+                            <span class="text-[12px] muted">{{ [t.role, t.organization].filter(Boolean).join(', ') }}<template v-if="t.location"> · {{ t.location }}</template></span>
                         </span>
                     </figcaption>
                 </figure>

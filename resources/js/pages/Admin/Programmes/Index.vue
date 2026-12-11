@@ -56,7 +56,7 @@ const period = (c: CohortRow) => `${formatDay(c.starts_on, { day: 'numeric', mon
                 </nav>
                 <form v-if="canManage && programmes.length" class="flex flex-wrap items-center gap-2" @submit.prevent="newCohort">
                     <label for="new-for" class="sr-only">Programme de la nouvelle cohorte</label>
-                    <select id="new-for" v-model="newFor" class="select min-h-9 w-64 text-[13px]">
+                    <select id="new-for" v-model="newFor" class="select min-h-9 w-64 text-[12px]">
                         <option v-for="p in programmes" :key="p.ulid" :value="p.ulid">{{ p.title }}</option>
                     </select>
                     <button type="submit" class="btn btn-gold btn-sm"><Plus class="size-3.5" aria-hidden="true" /> Nouvelle cohorte</button>

@@ -12,7 +12,7 @@ withDefaults(defineProps<{ items: Crumb[]; variant?: 'tab' | 'inline' }>(), { va
 </script>
 
 <template>
-    <nav aria-label="Fil d’Ariane" :class="variant === 'tab' ? 'inline-flex rounded-t-[14px] bg-white px-5 py-2.5 text-sm' : 'text-[13px] text-muted'">
+    <nav aria-label="Fil d’Ariane" :class="variant === 'tab' ? 'inline-flex rounded-t-[14px] bg-white px-5 py-2.5 text-sm' : 'text-[12px] text-muted'">
         <ol class="flex flex-wrap items-center gap-2" itemscope itemtype="https://schema.org/BreadcrumbList">
             <li v-for="(c, i) in items" :key="i" class="flex items-center gap-2" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                 <span v-if="i > 0" aria-hidden="true" :class="variant === 'tab' ? 'text-gold' : ''">{{ variant === 'tab' ? '•' : '/' }}</span>

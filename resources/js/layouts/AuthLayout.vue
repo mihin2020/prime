@@ -17,7 +17,7 @@ const { site } = useShared();
             </Link>
             <div class="flex max-w-md flex-col gap-4">
                 <span class="eyebrow text-gold">{{ site.motto }}</span>
-                <p class="text-[32px] leading-tight font-bold text-white">{{ site.tagline }}</p>
+                <p class="text-[29px] leading-tight font-bold text-white">{{ site.tagline }}</p>
                 <p class="text-navy-100">Certificats en ligne, accompagnement des organisations et suivi de vos équipes, au même endroit.</p>
             </div>
             <span class="text-sm text-[#8ea3c0]">{{ site.cities.join(' · ') }} · en ligne et en présentiel</span>
@@ -29,7 +29,7 @@ const { site } = useShared();
                     <b class="text-navy">{{ site.name }}</b>
                 </Link>
                 <div class="flex flex-col gap-2">
-                    <h1 class="text-[28px] font-bold">{{ title }}</h1>
+                    <h1 class="text-[26px] font-bold">{{ title }}</h1>
                     <p v-if="subtitle" class="muted">{{ subtitle }}</p>
                 </div>
                 <slot />

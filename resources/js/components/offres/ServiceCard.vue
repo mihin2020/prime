@@ -13,9 +13,9 @@ defineProps<{ service: ServiceCardData }>();
             <span v-if="service.sector" class="chip c-gold">{{ service.sector }}</span>
             <span class="tag ml-auto">{{ service.type_label }}</span>
         </div>
-        <h3 class="text-[19px] leading-[1.3]">{{ service.title }}</h3>
+        <h3 class="text-[17px] leading-[1.3]">{{ service.title }}</h3>
         <p v-if="service.summary" class="text-sm muted">{{ service.summary }}</p>
-        <div class="soft grid grid-cols-2 gap-2 px-3.5 py-3 text-[13px]">
+        <div class="soft grid grid-cols-2 gap-2 px-3.5 py-3 text-[12px]">
             <span><span class="muted">Format</span><br /><b class="font-medium">{{ service.format || '—' }}</b></span>
             <span><span class="muted">Résultat</span><br /><b class="font-medium">{{ service.deliverable || '—' }}</b></span>
         </div>

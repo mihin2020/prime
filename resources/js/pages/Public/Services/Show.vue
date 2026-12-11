@@ -56,7 +56,7 @@ const whatsapp = computed(() => whatsappLink(site.value.whatsapp, message.value)
                         <span class="tag">{{ service.type_label }}</span>
                         <span v-if="service.format" class="tag"><MapPin class="size-3.5" aria-hidden="true" /> {{ service.format }}</span>
                     </div>
-                    <p v-if="service.summary" class="text-[19px] font-medium">{{ service.summary }}</p>
+                    <p v-if="service.summary" class="text-[17px] font-medium">{{ service.summary }}</p>
 
                     <div v-if="service.objective" class="flex flex-col gap-2">
                         <h2 class="text-2xl">Objectif</h2>
@@ -97,14 +97,14 @@ const whatsapp = computed(() => whatsappLink(site.value.whatsapp, message.value)
                 <aside class="flex flex-[1_1_320px] flex-col gap-[18px] lg:sticky lg:top-32">
                     <div class="soft flex flex-col gap-3.5 p-[26px]">
                         <template v-if="service.is_quote || service.base_price === null">
-                            <span class="text-[13px] muted">Tarif</span>
-                            <b class="text-[32px] leading-none text-navy">Sur devis</b>
-                            <span class="text-[13px] muted">Le tarif dépend de votre contexte. Devis précis après le cadrage.</span>
+                            <span class="text-[12px] muted">Tarif</span>
+                            <b class="text-[29px] leading-none text-navy">Sur devis</b>
+                            <span class="text-[12px] muted">Le tarif dépend de votre contexte. Devis précis après le cadrage.</span>
                         </template>
                         <template v-else>
-                            <span class="text-[13px] muted">{{ service.price_display === 'from' ? 'À partir de' : 'Prix' }}</span>
-                            <b class="text-[32px] leading-none text-navy">{{ formatFcfa(service.base_price) }} <span class="text-[15px] muted">HT{{ service.unit_suffix }}</span></b>
-                            <span v-if="service.price_display === 'from'" class="text-[13px] muted">Devis précis après le cadrage.</span>
+                            <span class="text-[12px] muted">{{ service.price_display === 'from' ? 'À partir de' : 'Prix' }}</span>
+                            <b class="text-[29px] leading-none text-navy">{{ formatFcfa(service.base_price) }} <span class="text-[14px] muted">HT{{ service.unit_suffix }}</span></b>
+                            <span v-if="service.price_display === 'from'" class="text-[12px] muted">Devis précis après le cadrage.</span>
                         </template>
                         <ul class="m-0 flex list-none flex-col p-0 text-sm">
                             <li v-if="service.format" class="flex justify-between gap-3 border-b border-navy-100 py-3"><span class="flex items-center gap-2"><Clock class="size-4" aria-hidden="true" /> Format</span><b class="text-right font-medium">{{ service.format }}</b></li>

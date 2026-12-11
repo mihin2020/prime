@@ -36,7 +36,7 @@ const count = computed(() => filtered.value.reduce((n, g) => n + g.items.length,
                 <label class="flex min-h-14 items-center gap-2.5 rounded-full border border-line px-[22px] shadow-[0_10px_30px_rgba(6,30,58,.06)]">
                     <Search class="size-5 text-muted" aria-hidden="true" />
                     <span class="sr-only">Rechercher dans la FAQ</span>
-                    <input v-model="q" type="search" placeholder="Rechercher une question (ex. paiement, certificat, Zoom…)" class="min-w-0 flex-1 border-0 text-[15px] outline-none" />
+                    <input v-model="q" type="search" placeholder="Rechercher une question (ex. paiement, certificat, Zoom…)" class="min-w-0 flex-1 border-0 text-[14px] outline-none" />
                 </label>
                 <div class="tabs self-center" role="group" aria-label="Thèmes">
                     <button type="button" :class="{ on: theme === null }" :aria-pressed="theme === null" @click="theme = null">Tous</button>
@@ -49,7 +49,7 @@ const count = computed(() => filtered.value.reduce((n, g) => n + g.items.length,
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
                             {{ item.question }}<span class="text-xl text-gold-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                         </summary>
-                        <p class="mt-2.5 text-[15px] whitespace-pre-line muted">{{ item.answer }}</p>
+                        <p class="mt-2.5 text-[14px] whitespace-pre-line muted">{{ item.answer }}</p>
                     </details>
                 </template>
                 <div v-if="!filtered.length" class="card p-8 text-center">

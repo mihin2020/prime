@@ -61,7 +61,7 @@ const catalogue = route().has('programmes.index') ? route('programmes.index') : 
                         <span class="chip self-start bg-white/15 text-white">En direct</span>
                         <b class="text-lg">{{ f.badge && f.badge !== 'UEMOA' ? `Certificat ${f.badge}` : 'Certificat' }}</b>
                     </div>
-                    <b class="text-[15px] leading-[1.35]">Certificat « {{ f.title }} »</b>
+                    <b class="text-[14px] leading-[1.35]">Certificat « {{ f.title }} »</b>
                     <span class="text-xs muted">{{ f.cohort }} · {{ f.slots_label }}</span>
                     <div class="flex justify-between text-xs muted">
                         <span>{{ f.attended }} séance{{ f.attended > 1 ? 's' : '' }} suivie{{ f.attended > 1 ? 's' : '' }} sur {{ f.total }}</span><span>{{ pct(f) }} %</span>
@@ -80,7 +80,7 @@ const catalogue = route().has('programmes.index') ? route('programmes.index') : 
             </div>
 
             <section class="card flex flex-col gap-3 p-[22px]">
-                <h2 class="text-[17px] font-semibold">Historique des inscriptions</h2>
+                <h2 class="text-[16px] font-semibold">Historique des inscriptions</h2>
                 <div class="overflow-x-auto">
                     <table class="tbl min-w-[620px]">
                         <thead><tr><th scope="col" class="w-[40%]">Formation</th><th scope="col">Date</th><th scope="col">Source</th><th scope="col">Statut</th><th scope="col">Replays jusqu’au</th></tr></thead>

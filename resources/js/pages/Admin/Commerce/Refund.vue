@@ -59,7 +59,7 @@ function submit() {
                         {{ it.title }}<template v-if="it.quantity > 1"> × {{ it.quantity }}</template> · {{ formatFcfa(it.total) }}<span v-if="it.revoked" class="muted"> (accès déjà retiré)</span>
                     </label>
                 </fieldset>
-                <p class="goldsoft m-0 flex items-start gap-2.5 p-3.5 text-[13px]">
+                <p class="goldsoft m-0 flex items-start gap-2.5 p-3.5 text-[12px]">
                     <TriangleAlert class="size-4 shrink-0 text-gold-700" aria-hidden="true" />
                     Pour un virement ou des espèces, le reversement est effectué hors plateforme ; l’avoir est émis immédiatement et n’est plus modifiable.
                 </p>

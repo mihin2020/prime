@@ -81,12 +81,12 @@ const devis = computed(() => quoteUrl({ formula: choice.value || null, items: ch
         </div>
 
         <div v-if="formula && formula.included.length" class="flex flex-col gap-1.5 text-sm">
-            <span class="text-[13px] muted">Inclus dans la formule</span>
+            <span class="text-[12px] muted">Inclus dans la formule</span>
             <span v-for="it in formula.included" :key="it.slug" class="flex items-center gap-2"><Check class="size-4 text-ok" aria-hidden="true" /> {{ it.title }}</span>
         </div>
 
         <fieldset v-if="choices.length" class="flex flex-col gap-2.5">
-            <legend class="mb-2 text-[13px] muted">{{ formula ? 'Options' : 'Éléments à inclure' }}</legend>
+            <legend class="mb-2 text-[12px] muted">{{ formula ? 'Options' : 'Éléments à inclure' }}</legend>
             <label
                 v-for="c in choices"
                 :key="c.slug"

@@ -37,7 +37,7 @@ const short = (d: string | null) => formatDate(d, { day: 'numeric', month: 'shor
                         <Placeholder :label="`Image à la une : ${featured.title}`" class="min-h-[240px] flex-[1_1_320px]" />
                         <div class="flex flex-[1_1_320px] flex-col gap-3 p-[30px]">
                             <span class="lvl self-start">À la une</span>
-                            <span class="flex gap-3.5 text-[13px] muted">
+                            <span class="flex gap-3.5 text-[12px] muted">
                                 <span class="inline-flex items-center gap-1"><CalendarDays class="size-3.5" aria-hidden="true" /> {{ short(featured.published_at) }}</span>
                                 <span class="inline-flex items-center gap-1"><Clock class="size-3.5" aria-hidden="true" /> {{ featured.reading_minutes }} min</span>
                             </span>
@@ -59,8 +59,8 @@ const short = (d: string | null) => formatDate(d, { day: 'numeric', month: 'shor
                                 <span v-if="p.category" class="lvl absolute top-3 left-3">{{ p.category.name }}</span>
                             </div>
                             <span class="text-xs muted">{{ short(p.published_at) }} · {{ p.reading_minutes }} min</span>
-                            <h3 class="text-[17px] leading-[1.35] font-semibold"><Link :href="route('blog.show', p.slug)" class="text-ink no-underline">{{ p.title }}</Link></h3>
-                            <Link :href="route('blog.show', p.slug)" class="mt-auto text-[13px] font-semibold">Lire la suite<span class="sr-only"> : {{ p.title }}</span></Link>
+                            <h3 class="text-[16px] leading-[1.35] font-semibold"><Link :href="route('blog.show', p.slug)" class="text-ink no-underline">{{ p.title }}</Link></h3>
+                            <Link :href="route('blog.show', p.slug)" class="mt-auto text-[12px] font-semibold">Lire la suite<span class="sr-only"> : {{ p.title }}</span></Link>
                         </article>
                     </div>
                     <div v-if="!posts.data.length && !featured" class="card p-8 text-center">
@@ -92,7 +92,7 @@ const short = (d: string | null) => formatDate(d, { day: 'numeric', month: 'shor
                         </label>
                     </form>
                     <nav v-if="categories.length" class="soft flex flex-col gap-2.5 p-[22px]" aria-label="Catégories">
-                        <b class="border-b border-navy-100 pb-3 text-[17px]">Catégories</b>
+                        <b class="border-b border-navy-100 pb-3 text-[16px]">Catégories</b>
                         <Link :href="route('blog.index')" class="flex justify-between text-sm text-ink no-underline" :class="{ 'font-semibold text-navy': !filters.categorie }" :aria-current="!filters.categorie ? 'page' : undefined">Toutes</Link>
                         <Link
                             v-for="c in categories"

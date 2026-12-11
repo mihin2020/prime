@@ -198,7 +198,7 @@ function scopeLabel(c: CouponRow) {
                     </div>
                 </div>
                 <div class="flex flex-wrap justify-between gap-2.5 border-t border-line pt-3.5">
-                    <label class="check text-[13px]"><input v-model="form.is_active" type="checkbox" /> Actif</label>
+                    <label class="check text-[12px]"><input v-model="form.is_active" type="checkbox" /> Actif</label>
                     <span class="flex gap-2.5">
                         <button type="button" class="btn btn-ghost btn-sm" @click="open = false">Annuler</button>
                         <button type="submit" class="btn btn-navy btn-sm" :disabled="form.processing">{{ editing ? 'Mettre à jour' : 'Créer le coupon' }}</button>

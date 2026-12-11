@@ -116,7 +116,7 @@ const formationsUrl = computed(() => (route().has('apprenant.formations') ? rout
                 <p class="m-0 text-sm muted"><template v-if="payment.failure_reason">Motif : {{ payment.failure_reason }}. </template>Aucun montant n’a été débité.</p>
                 <Link :href="ordersUrl" class="btn btn-navy btn-sm w-full">Réessayer</Link>
                 <Link :href="ordersUrl" class="btn btn-ghost btn-sm w-full">Choisir un autre moyen</Link>
-                <a :href="route().has('contact') ? route('contact') : '#'" class="text-[13px]">Besoin d’aide ?</a>
+                <a :href="route().has('contact') ? route('contact') : '#'" class="text-[12px]">Besoin d’aide ?</a>
             </div>
 
             <!-- Virement -->
@@ -125,7 +125,7 @@ const formationsUrl = computed(() => (route().has('apprenant.formations') ? rout
                     {{ payment.status === 'proof_submitted' ? 'Preuve en cours de vérification' : 'Virement à effectuer' }}
                 </span>
                 <h1 class="text-center text-xl font-semibold">Coordonnées bancaires</h1>
-                <dl v-if="bank" class="soft m-0 flex flex-col gap-2 p-4 text-[13px]">
+                <dl v-if="bank" class="soft m-0 flex flex-col gap-2 p-4 text-[12px]">
                     <div><dt class="muted">Bénéficiaire</dt><dd class="m-0 font-semibold">{{ bank.beneficiary }}</dd></div>
                     <div><dt class="muted">Banque</dt><dd class="m-0 font-semibold">{{ bank.bank_name }}</dd></div>
                     <div><dt class="muted">IBAN</dt><dd class="m-0 font-semibold break-all">{{ bank.iban }}</dd></div>
@@ -140,7 +140,7 @@ const formationsUrl = computed(() => (route().has('apprenant.formations') ? rout
                 <form v-else class="flex flex-col gap-3" @submit.prevent="sendProof">
                     <label for="proof" class="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed border-[#9DB2CE] bg-soft p-[18px] text-center">
                         <FileUp class="size-6 text-navy" aria-hidden="true" />
-                        <b class="text-[13px]">{{ proofForm.proof ? proofForm.proof.name : 'Déposer la preuve de virement' }}</b>
+                        <b class="text-[12px]">{{ proofForm.proof ? proofForm.proof.name : 'Déposer la preuve de virement' }}</b>
                         <span class="help">PDF, JPG ou PNG, 5 Mo maximum</span>
                     </label>
                     <input id="proof" type="file" class="sr-only" accept="application/pdf,image/jpeg,image/png" @change="onFile" />
@@ -148,7 +148,7 @@ const formationsUrl = computed(() => (route().has('apprenant.formations') ? rout
                     <button type="submit" class="btn btn-navy btn-sm" :disabled="!proofForm.proof || proofForm.processing">Envoyer la preuve</button>
                 </form>
                 <span class="text-center text-xs muted">Votre accès sera ouvert dès validation par notre équipe (sous 24 h ouvrées).</span>
-                <Link :href="ordersUrl" class="text-center text-[13px]">Voir mes achats</Link>
+                <Link :href="ordersUrl" class="text-center text-[12px]">Voir mes achats</Link>
             </div>
         </main>
         <FlashToasts />

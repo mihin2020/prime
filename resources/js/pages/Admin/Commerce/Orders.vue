@@ -166,8 +166,8 @@ const isImage = (mime: string) => mime.startsWith('image/');
             </div>
 
             <div v-if="tab === 'echeances'" class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[18px]">
-                <div class="kpi border-[#F5C2BC] bg-[#FFF7F6]"><span class="text-[13px] muted">Impayés (échéances dépassées)</span><b>{{ formatFcfa(receivables.overdue) }}</b></div>
-                <div class="kpi"><span class="text-[13px] muted">À encaisser sous 30 jours</span><b>{{ formatFcfa(receivables.upcoming) }}</b></div>
+                <div class="kpi border-[#F5C2BC] bg-[#FFF7F6]"><span class="text-[12px] muted">Impayés (échéances dépassées)</span><b>{{ formatFcfa(receivables.overdue) }}</b></div>
+                <div class="kpi"><span class="text-[12px] muted">À encaisser sous 30 jours</span><b>{{ formatFcfa(receivables.upcoming) }}</b></div>
             </div>
 
             <div class="flex flex-wrap items-start gap-6">
@@ -230,7 +230,7 @@ const isImage = (mime: string) => mime.startsWith('image/');
                         <h2 id="sel-title" class="text-lg font-semibold">{{ selected.reference }}</h2>
                         <StatusChip :label="selected.status_label" :tone="selected.status_tone" />
                     </div>
-                    <dl class="m-0 grid grid-cols-2 gap-2.5 text-[13px]">
+                    <dl class="m-0 grid grid-cols-2 gap-2.5 text-[12px]">
                         <div><dt class="muted">Client</dt><dd class="m-0 font-medium">{{ selected.customer.name }}<br /><span class="muted">{{ selected.customer.email }}</span></dd></div>
                         <div><dt class="muted">Facturation</dt><dd class="m-0 font-medium">{{ selected.billing.organization || selected.billing.name }}<template v-if="selected.billing.ifu"> · IFU {{ selected.billing.ifu }}</template><br /><span class="muted">{{ selected.billing.city }} ({{ selected.billing.country }})</span></dd></div>
                         <div><dt class="muted">Montant TTC</dt><dd class="m-0 font-medium">{{ formatFcfa(selected.total) }}</dd></div>
@@ -239,14 +239,14 @@ const isImage = (mime: string) => mime.startsWith('image/');
                         <div><dt class="muted">Remise</dt><dd class="m-0 font-medium">{{ selected.discount ? `${formatFcfa(selected.discount)} (${selected.coupon_code})` : '—' }}</dd></div>
                     </dl>
 
-                    <div class="flex flex-col gap-1 text-[13px]">
+                    <div class="flex flex-col gap-1 text-[12px]">
                         <b>Contenu</b>
                         <span v-for="it in selected.items" :key="it.id" class="flex justify-between gap-2" :class="{ 'line-through muted': it.revoked }">
                             <span>{{ it.title }}<template v-if="it.quantity > 1"> × {{ it.quantity }}</template></span><span>{{ formatFcfa(it.total) }}</span>
                         </span>
                     </div>
 
-                    <div class="flex flex-col gap-2 text-[13px]">
+                    <div class="flex flex-col gap-2 text-[12px]">
                         <b>Échéances</b>
                         <div v-for="i in selected.installments" :key="i.ulid" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-3 py-2">
                             <span>{{ i.label }} · {{ formatFcfa(i.amount) }}<br /><span class="text-xs" :class="i.overdue ? 'text-err' : 'muted'">{{ formatDate(i.due_date, { dateStyle: 'medium' }) }}</span></span>
@@ -258,7 +258,7 @@ const isImage = (mime: string) => mime.startsWith('image/');
                         <span v-if="cashForm.errors.installment" class="err-t">{{ cashForm.errors.installment }}</span>
                     </div>
 
-                    <div class="flex flex-col gap-3 text-[13px]">
+                    <div class="flex flex-col gap-3 text-[12px]">
                         <b>Paiements</b>
                         <p v-if="!selected.payments.length" class="m-0 muted">Aucune tentative de paiement.</p>
                         <div v-for="p in selected.payments" :key="p.ulid" class="flex flex-col gap-2 rounded-lg border border-line p-3">
@@ -292,11 +292,11 @@ const isImage = (mime: string) => mime.startsWith('image/');
                         </div>
                     </div>
 
-                    <div v-if="selected.invoices.length" class="flex flex-col gap-1.5 text-[13px]">
+                    <div v-if="selected.invoices.length" class="flex flex-col gap-1.5 text-[12px]">
                         <b>Factures et avoirs</b>
                         <a v-for="inv in selected.invoices" :key="inv.ulid" :href="inv.url" class="flex items-center gap-1.5"><FileText class="size-3.5" aria-hidden="true" /> {{ inv.type_label }} {{ inv.number }} · {{ formatFcfa(inv.total) }}</a>
                     </div>
-                    <div v-if="selected.refunds.length" class="flex flex-col gap-1 text-[13px]">
+                    <div v-if="selected.refunds.length" class="flex flex-col gap-1 text-[12px]">
                         <b>Remboursements</b>
                         <span v-for="(r, idx) in selected.refunds" :key="idx">{{ formatFcfa(r.amount) }} · {{ r.reason }} <span class="muted">({{ r.driver_status === 'manual' ? 'reversement manuel' : 'remboursé par le prestataire' }})</span></span>
                     </div>

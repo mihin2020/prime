@@ -34,17 +34,17 @@ function toggle(m: ModuleRow) {
                     <tr v-for="m in modules" :key="m.slug">
                         <td>
                             <b class="block">{{ m.name }}</b>
-                            <span class="text-[13px] muted">{{ m.description }}</span>
+                            <span class="text-[12px] muted">{{ m.description }}</span>
                         </td>
                         <td>{{ m.version }}</td>
-                        <td class="text-[13px]">{{ m.requires.length ? m.requires.map(nameOf).join(', ') : '—' }}</td>
+                        <td class="text-[12px]">{{ m.requires.length ? m.requires.map(nameOf).join(', ') : '—' }}</td>
                         <td>
                             <span v-if="m.core" class="chip c-gold">Socle</span>
                             <span v-else-if="m.enabled" class="chip c-ok">Activé</span>
                             <span v-else class="chip c-mute">Désactivé</span>
                         </td>
                         <td class="text-right">
-                            <span v-if="m.core" class="inline-flex items-center gap-1 text-[13px] muted"><Lock class="size-4" aria-hidden="true" /> Toujours actif</span>
+                            <span v-if="m.core" class="inline-flex items-center gap-1 text-[12px] muted"><Lock class="size-4" aria-hidden="true" /> Toujours actif</span>
                             <button v-else type="button" class="btn btn-sm" :class="m.enabled ? 'btn-ghost' : 'btn-navy'" @click="toggle(m)">{{ m.enabled ? 'Désactiver' : 'Activer' }}</button>
                         </td>
                     </tr>

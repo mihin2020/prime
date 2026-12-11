@@ -36,7 +36,7 @@ const filter = () => router.get(route('admin.pages.posts.index'), { q: q.value |
                 <thead><tr><th scope="col">Titre</th><th scope="col">Catégorie</th><th scope="col">Statut</th><th scope="col">Publication</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                     <tr v-for="p in posts.data" :key="p.id">
-                        <td><b class="block">{{ p.title }}</b><span class="text-[13px] muted">/blog/{{ p.slug }}</span><span v-if="p.is_featured" class="chip c-gold ml-2">À la une</span></td>
+                        <td><b class="block">{{ p.title }}</b><span class="text-[12px] muted">/blog/{{ p.slug }}</span><span v-if="p.is_featured" class="chip c-gold ml-2">À la une</span></td>
                         <td>{{ p.category ?? '—' }}</td>
                         <td><span class="chip" :class="statusChip(p.status)">{{ p.status_label }}</span><span v-if="p.status === 'published' && !p.is_public" class="ml-1 text-xs muted">(programmé)</span></td>
                         <td>{{ formatDate(p.published_at, { dateStyle: 'medium' }) }}</td>

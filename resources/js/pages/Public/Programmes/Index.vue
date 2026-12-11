@@ -22,7 +22,7 @@ function period(p: ProgrammeSummary): string | null {
             <span aria-hidden="true" class="absolute -top-20 -right-15 size-80 rounded-full border-[44px] border-navy-100" />
             <span aria-hidden="true" class="absolute bottom-7 left-[6%] size-[18px] rotate-45 bg-gold" />
             <div class="wrap relative flex flex-wrap items-end justify-between gap-5 pt-16">
-                <h1 class="pb-10 text-[34px] font-bold md:text-[46px]">Programmes certifiants</h1>
+                <h1 class="pb-10 text-[31px] font-bold md:text-[42px]">Programmes certifiants</h1>
                 <nav aria-label="Fil d’Ariane" class="flex gap-2 pb-10 text-sm">
                     <Link :href="route('home')" class="text-muted no-underline">Accueil</Link><span class="text-gold" aria-hidden="true">•</span><span class="font-medium text-navy">Certificats</span>
                 </nav>
@@ -49,13 +49,13 @@ function period(p: ProgrammeSummary): string | null {
                     <article v-for="p in programmes" :key="p.ulid" class="card flex flex-col overflow-hidden">
                         <div class="flex flex-col gap-2.5 p-[26px] text-white" :style="{ background: p.color ?? '#0A325D' }">
                             <span v-if="p.badge" class="lvl self-start" :class="{ 'bg-white!': p.badge === 'UEMOA' }">{{ p.badge === 'UEMOA' ? 'Conforme UEMOA 07/2009' : p.badge }}</span>
-                            <h3 class="text-[21px] leading-[1.3] font-semibold text-white">{{ p.title }}</h3>
+                            <h3 class="text-[19px] leading-[1.3] font-semibold text-white">{{ p.title }}</h3>
                         </div>
                         <div class="flex flex-1 flex-col gap-2.5 p-[22px] text-sm">
                             <span v-if="period(p)" class="flex gap-2"><CalendarDays class="size-4 flex-none text-navy" aria-hidden="true" /> {{ period(p) }}</span>
                             <span v-if="p.next_cohort" class="flex gap-2"><Clock class="size-4 flex-none text-navy" aria-hidden="true" /> {{ p.next_cohort.slots_label }}</span>
                             <span v-if="p.subtitle" class="muted">{{ p.subtitle }}</span>
-                            <ul v-if="p.outcomes.length" class="m-0 flex list-disc flex-col gap-1 pl-5 text-[13px]">
+                            <ul v-if="p.outcomes.length" class="m-0 flex list-disc flex-col gap-1 pl-5 text-[12px]">
                                 <li v-for="o in p.outcomes" :key="o">{{ o }}</li>
                             </ul>
                             <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">

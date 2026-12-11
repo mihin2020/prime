@@ -15,7 +15,7 @@ import { Link } from '@inertiajs/vue3';
         <section class="sec bg-navy-50">
             <div class="wrap flex flex-col gap-4">
                 <span class="eyebrow">Former • Accompagner • Transformer</span>
-                <h1 class="max-w-3xl text-[40px] font-bold md:text-[54px]">Élever l’expertise africaine en protection sociale</h1>
+                <h1 class="max-w-3xl text-[37px] font-bold md:text-[50px]">Élever l’expertise africaine en protection sociale</h1>
                 <p class="max-w-2xl muted">PRIME RISE ACADEMY, cabinet de formation, d’accompagnement et de transformation basé à Ouagadougou.</p>
                 <Link :href="route('login')" class="btn btn-navy self-start">Accéder à mon espace</Link>
             </div>

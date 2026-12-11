@@ -40,8 +40,8 @@ onUnmounted(() => clearInterval(timer));
         <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,30,58,.92)_0%,rgba(6,30,58,.75)_45%,rgba(6,30,58,.1)_100%)]" />
         <div class="wrap relative flex w-full flex-col gap-5 py-20 text-white" aria-live="polite">
             <span class="eyebrow !text-[#e9d3a3]">{{ slides[current].eyebrow }}</span>
-            <h1 class="max-w-[720px] text-[36px] leading-[1.1] font-bold !text-white md:text-[54px]">{{ slides[current].title }}</h1>
-            <p class="max-w-[560px] text-[17px] text-navy-100">{{ slides[current].text }}</p>
+            <h1 class="max-w-[720px] text-[33px] leading-[1.1] font-bold !text-white md:text-[50px]">{{ slides[current].title }}</h1>
+            <p class="max-w-[560px] text-[16px] text-navy-100">{{ slides[current].text }}</p>
             <div class="flex flex-wrap gap-3.5">
                 <Link :href="routeOr('agenda')" class="btn btn-gold">Voir l’agenda <ArrowRight class="size-4" aria-hidden="true" /></Link>
                 <Link :href="routeOr('programmes.index', undefined, routeOr('catalogue.index'))" class="btn border-[#9db2ce] text-white hover:text-gold-100">Nos programmes</Link>

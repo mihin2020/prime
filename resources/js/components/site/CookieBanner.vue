@@ -47,16 +47,16 @@ function decide(a: boolean, c: boolean) {
         role="region"
         aria-labelledby="cookie-title"
     >
-        <b id="cookie-title" class="text-[15px]">Votre vie privée</b>
-        <p class="text-[13px] muted">
+        <b id="cookie-title" class="text-[14px]">Votre vie privée</b>
+        <p class="text-[12px] muted">
             Nous utilisons des cookies nécessaires au fonctionnement du site et, avec votre accord, des cookies de mesure d’audience et de discussion en ligne.
             <Link :href="routeOr('pages.cookies')" class="font-medium">En savoir plus</Link>
         </p>
         <fieldset v-if="custom" class="flex flex-col gap-2.5 border-0 p-0">
             <legend class="sr-only">Catégories de cookies</legend>
-            <label class="check text-[13px]"><input type="checkbox" checked disabled /> <span><b>Nécessaires</b> · toujours actifs (session, sécurité, panier)</span></label>
-            <label class="check text-[13px]"><input v-model="analytics" type="checkbox" /> <span><b>Mesure d’audience</b> · statistiques de fréquentation</span></label>
-            <label class="check text-[13px]"><input v-model="chat" type="checkbox" /> <span><b>Discussion en ligne</b> · fenêtre de discussion instantanée</span></label>
+            <label class="check text-[12px]"><input type="checkbox" checked disabled /> <span><b>Nécessaires</b> · toujours actifs (session, sécurité, panier)</span></label>
+            <label class="check text-[12px]"><input v-model="analytics" type="checkbox" /> <span><b>Mesure d’audience</b> · statistiques de fréquentation</span></label>
+            <label class="check text-[12px]"><input v-model="chat" type="checkbox" /> <span><b>Discussion en ligne</b> · fenêtre de discussion instantanée</span></label>
         </fieldset>
         <div class="flex flex-wrap gap-2">
             <template v-if="custom">

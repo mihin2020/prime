@@ -58,7 +58,7 @@ const devisHref = route().has('devis') ? route('devis') : null;
         <section class="px-4 pb-24 sm:px-6">
             <div class="wrap flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-navy p-7 text-white sm:p-11">
                 <div class="flex-[1_1_420px]">
-                    <h2 class="text-[26px] text-white sm:text-[28px]">Votre secteur n’apparaît pas ?</h2>
+                    <h2 class="text-[24px] text-white sm:text-[26px]">Votre secteur n’apparaît pas ?</h2>
                     <p class="mt-2 text-[#C9D5E6]">Nous composons une offre sur mesure à partir de nos modules. Premier entretien de cadrage offert.</p>
                 </div>
                 <div class="flex flex-wrap gap-3">

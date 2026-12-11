@@ -42,8 +42,8 @@ onMounted(() => {
                     :class="shown ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'"
                     :style="{ transitionDelay: `${i * 120}ms` }"
                 >
-                    <b class="text-[34px] text-gold" aria-hidden="true">{{ s.n }}</b>
-                    <b class="text-[17px]"><span class="sr-only">Étape {{ i + 1 }} : </span>{{ s.title }}</b>
+                    <b class="text-[31px] text-gold" aria-hidden="true">{{ s.n }}</b>
+                    <b class="text-[16px]"><span class="sr-only">Étape {{ i + 1 }} : </span>{{ s.title }}</b>
                     <span class="text-sm muted">{{ s.text }}</span>
                 </li>
             </ol>

@@ -103,7 +103,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
                     <ol aria-label="Étapes" class="grid grid-cols-4 gap-2.5">
                         <li v-for="(l, i) in labels" :key="l" class="flex flex-col gap-2" :aria-current="step === i + 1 ? 'step' : undefined">
                             <span class="bar !h-1.5"><span :style="{ width: step > i ? '100%' : '0%' }" class="transition-all" /></span>
-                            <span class="text-[13px]" :class="step === i + 1 ? 'font-semibold' : ''"><span class="hidden sm:inline">{{ i + 1 }}. {{ l }}</span><span class="sm:hidden">{{ i + 1 }}</span></span>
+                            <span class="text-[12px]" :class="step === i + 1 ? 'font-semibold' : ''"><span class="hidden sm:inline">{{ i + 1 }}. {{ l }}</span><span class="sm:hidden">{{ i + 1 }}</span></span>
                         </li>
                     </ol>
 
@@ -111,7 +111,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
 
                     <!-- Étape 1 : organisation -->
                     <div v-show="step === 1" class="flex flex-col gap-4">
-                        <h2 :id="`devis-step-1`" tabindex="-1" class="text-[26px] font-bold outline-none">Votre organisation</h2>
+                        <h2 :id="`devis-step-1`" tabindex="-1" class="text-[24px] font-bold outline-none">Votre organisation</h2>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div class="field"><label for="o1">Nom de l’organisation *</label><input id="o1" v-model="form.organization_name" class="input" :class="{ 'is-err': err('organization_name') }" placeholder="Ex. Mutuelle sociale Wend-Panga" /><span class="err-t">{{ err('organization_name') }}</span></div>
                             <div class="field"><label for="o0">Type d’organisation *</label><select id="o0" v-model="form.organization_type" class="select"><option v-for="o in organizationTypes" :key="o.value" :value="o.value">{{ o.label }}</option></select><span class="err-t">{{ err('organization_type') }}</span></div>
@@ -123,7 +123,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
 
                     <!-- Étape 2 : besoins -->
                     <div v-show="step === 2" class="flex flex-col gap-4">
-                        <h2 :id="`devis-step-2`" tabindex="-1" class="text-[26px] font-bold outline-none">Vos besoins</h2>
+                        <h2 :id="`devis-step-2`" tabindex="-1" class="text-[24px] font-bold outline-none">Vos besoins</h2>
                         <div v-if="prefill.formula_slug || prefill.items.length" class="goldsoft p-4 text-sm">
                             <b>Sélection reçue de l’offre :</b>
                             <span v-if="prefill.formula_slug"> formule « {{ prefill.formula_name ?? prefill.formula_slug }} »</span>
@@ -144,7 +144,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
 
                     <!-- Étape 3 : coordonnées -->
                     <div v-show="step === 3" class="flex flex-col gap-4">
-                        <h2 :id="`devis-step-3`" tabindex="-1" class="text-[26px] font-bold outline-none">Vos coordonnées</h2>
+                        <h2 :id="`devis-step-3`" tabindex="-1" class="text-[24px] font-bold outline-none">Vos coordonnées</h2>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div class="field"><label for="p1">Nom et prénom *</label><input id="p1" v-model="form.contact_name" class="input" :class="{ 'is-err': err('contact_name') }" autocomplete="name" /><span class="err-t">{{ err('contact_name') }}</span></div>
                             <div class="field"><label for="p2">Fonction *</label><select id="p2" v-model="form.contact_role" class="select"><option v-for="r in roles" :key="r" :value="r">{{ r }}</option></select><span class="err-t">{{ err('contact_role') }}</span></div>
@@ -155,7 +155,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
 
                     <!-- Étape 4 : créneau -->
                     <div v-show="step === 4" class="flex flex-col gap-4">
-                        <h2 :id="`devis-step-4`" tabindex="-1" class="text-[26px] font-bold outline-none">Entretien de cadrage offert</h2>
+                        <h2 :id="`devis-step-4`" tabindex="-1" class="text-[24px] font-bold outline-none">Entretien de cadrage offert</h2>
                         <p class="muted">Choisissez un créneau (heure de Ouagadougou, GMT) : en ligne, ou dans vos locaux à Ouagadougou (environ 45 min). Notre équipe vous confirme le rendez-vous.</p>
                         <fieldset class="m-0 flex flex-wrap gap-2.5 border-0 p-0">
                             <legend class="sr-only">Modalité</legend>
@@ -173,7 +173,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
                             </div>
                         </fieldset>
                         <span class="err-t">{{ err('meeting_at') }}</span>
-                        <label class="check text-[13px]"><input v-model="form.consent" type="checkbox" /> J’accepte d’être recontacté(e) par WhatsApp et par e-mail pour traiter ma demande (<Link :href="routeOr('pages.privacy')">confidentialité</Link>).</label>
+                        <label class="check text-[12px]"><input v-model="form.consent" type="checkbox" /> J’accepte d’être recontacté(e) par WhatsApp et par e-mail pour traiter ma demande (<Link :href="routeOr('pages.privacy')">confidentialité</Link>).</label>
                         <span class="err-t">{{ err('consent') }}</span>
                     </div>
 
@@ -185,7 +185,7 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
 
                 <aside class="flex flex-[1_1_320px] flex-col gap-4">
                     <div class="goldsoft flex flex-col gap-3 p-6">
-                        <b class="text-[17px]">Ce qui se passe ensuite</b>
+                        <b class="text-[16px]">Ce qui se passe ensuite</b>
                         <span class="flex gap-2.5 text-sm"><CalendarCheck class="size-5 flex-none text-gold-700" aria-hidden="true" /> Entretien de cadrage, en ligne ou sur place</span>
                         <span class="flex gap-2.5 text-sm"><FileText class="size-5 flex-none text-gold-700" aria-hidden="true" /> Devis personnalisé sous 72 h</span>
                         <span class="flex gap-2.5 text-sm"><Wallet class="size-5 flex-none text-gold-700" aria-hidden="true" /> Acceptation en ligne, paiement 50/50</span>

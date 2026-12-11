@@ -68,7 +68,7 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
             <span aria-hidden="true" class="absolute -top-20 -right-15 size-80 rounded-full border-[44px] border-navy-100" />
             <span aria-hidden="true" class="absolute bottom-7 left-[6%] size-[18px] rotate-45 bg-gold" />
             <div class="wrap relative flex flex-wrap items-end justify-between gap-5 pt-16">
-                <h1 class="pb-10 text-[34px] font-bold md:text-[46px]">Mon panier</h1>
+                <h1 class="pb-10 text-[31px] font-bold md:text-[42px]">Mon panier</h1>
                 <nav aria-label="Fil d’Ariane" class="flex gap-2 pb-10 text-sm">
                     <Link :href="route('home')" class="text-muted no-underline">Accueil</Link><span class="text-gold" aria-hidden="true">•</span><span class="font-medium text-navy">Panier</span>
                 </nav>
@@ -94,7 +94,7 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
                         <span class="flex h-20 w-[120px] shrink-0 items-end rounded-xl p-2.5 text-xs font-semibold" :class="palettes[i % palettes.length]" aria-hidden="true">{{ line.type }}</span>
                         <div class="flex min-w-[200px] flex-1 flex-col gap-1">
                             <component :is="line.url ? 'a' : 'b'" :href="line.url ?? undefined" class="font-semibold text-ink no-underline">{{ line.title }}</component>
-                            <span class="text-[13px] muted">{{ formatFcfa(line.unit_price) }} l’unité</span>
+                            <span class="text-[12px] muted">{{ formatFcfa(line.unit_price) }} l’unité</span>
                             <span v-if="!line.available" class="chip c-err self-start">{{ line.reason }}</span>
                         </div>
                         <div class="flex items-center rounded-full border border-line">
@@ -107,7 +107,7 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
                             </button>
                         </div>
                         <span class="min-w-[110px] text-right">
-                            <template v-if="line.discount > 0"><s class="text-[13px] muted">{{ formatFcfa(line.subtotal) }}</s><br /></template>
+                            <template v-if="line.discount > 0"><s class="text-[12px] muted">{{ formatFcfa(line.subtotal) }}</s><br /></template>
                             <b class="text-navy">{{ formatFcfa(line.total) }}</b>
                         </span>
                         <button type="button" class="icon-btn" :aria-label="`Retirer ${line.title} du panier`" @click="remove(line)"><Trash2 class="size-4" aria-hidden="true" /></button>
@@ -124,7 +124,7 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
                 </div>
 
                 <aside class="soft flex flex-[1_1_340px] flex-col gap-3.5 p-[26px]" aria-label="Récapitulatif">
-                    <b class="text-[19px]">Récapitulatif</b>
+                    <b class="text-[17px]">Récapitulatif</b>
                     <form class="flex gap-2" @submit.prevent="applyCoupon">
                         <label for="cp" class="sr-only">Code promo</label>
                         <input id="cp" v-model="couponForm.code" class="input pill uppercase" placeholder="Code promo" autocomplete="off" :class="{ 'is-err': errors.coupon }" />

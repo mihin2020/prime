@@ -14,8 +14,8 @@ import { routeOr } from '../types';
         <div class="wrap relative flex flex-wrap items-center gap-12 pt-14 pb-20 md:pt-[72px] md:pb-[88px]">
             <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
                 <span class="tag self-start border-gold-100 bg-gold-100 text-gold-700"><Heart class="size-3.5" aria-hidden="true" /> Le bien-être de l’équipe d’abord</span>
-                <h1 class="text-[34px] leading-[1.12] font-bold md:text-[52px]">Des équipes épanouies servent mieux leurs adhérents et leurs patients</h1>
-                <p class="text-[17px] muted">Relations humaines, cohésion d’équipe et coaching : nous aidons les mutuelles, les structures de santé et les entreprises à mieux communiquer et à travailler ensemble.</p>
+                <h1 class="text-[31px] leading-[1.12] font-bold md:text-[48px]">Des équipes épanouies servent mieux leurs adhérents et leurs patients</h1>
+                <p class="text-[16px] muted">Relations humaines, cohésion d’équipe et coaching : nous aidons les mutuelles, les structures de santé et les entreprises à mieux communiquer et à travailler ensemble.</p>
                 <div class="flex flex-wrap gap-3.5">
                     <Link :href="routeOr('devis')" class="btn btn-navy">Organiser un team building</Link>
                     <a href="#quiz" class="btn btn-ghost">Faire le quiz de l’équipe</a>

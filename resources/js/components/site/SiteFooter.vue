@@ -25,7 +25,7 @@ const href = (name: string, fallback = '#') => (has(name) ? route(name) : fallba
                 </div>
             </div>
             <div class="flex flex-col gap-3">
-                <b class="mb-1.5 text-[17px] text-white">Domaines</b>
+                <b class="mb-1.5 text-[16px] text-white">Domaines</b>
                 <Link :href="href('services.index')">Mutualité sociale</Link>
                 <Link :href="href('services.index')">Protection sociale et CSU</Link>
                 <Link :href="href('services.index')">Comptabilité des mutuelles</Link>
@@ -34,7 +34,7 @@ const href = (name: string, fallback = '#') => (has(name) ? route(name) : fallba
                 <Link :href="href('services.index')">Accompagnement des organisations</Link>
             </div>
             <div class="flex flex-col gap-3">
-                <b class="mb-1.5 text-[17px] text-white">Académie</b>
+                <b class="mb-1.5 text-[16px] text-white">Académie</b>
                 <Link :href="href('pages.about')">À propos</Link>
                 <Link :href="href('programmes.index')">Programmes certifiants</Link>
                 <Link :href="href('catalogue.index')">Formations en ligne</Link>
@@ -44,21 +44,21 @@ const href = (name: string, fallback = '#') => (has(name) ? route(name) : fallba
                 <Link :href="href('certificates.verify.form')">Vérifier un certificat</Link>
             </div>
             <div class="flex flex-col gap-3.5">
-                <b class="text-[17px] text-white">Restez informé</b>
+                <b class="text-[16px] text-white">Restez informé</b>
                 <p class="text-sm">Dates des prochaines cohortes et conseils pratiques, une fois par mois.</p>
                 <slot name="newsletter" />
                 <span class="inline-flex items-center gap-2 text-sm"><Phone class="size-4" aria-hidden="true" /> {{ site.phone }}</span>
             </div>
         </div>
         <div class="border-t border-[#16375e]">
-            <div class="wrap flex flex-wrap justify-between gap-4 py-5 text-[13px]">
+            <div class="wrap flex flex-wrap justify-between gap-4 py-5 text-[12px]">
                 <span>© {{ new Date().getFullYear() }} {{ site.name }}. Tous droits réservés.</span>
                 <span class="flex flex-wrap gap-5">
                     <Link :href="href('pages.legal', '#')">Mentions légales</Link>
                     <Link :href="href('pages.privacy', '#')">Confidentialité</Link>
                     <Link :href="href('pages.terms', '#')">CGV</Link>
                     <Link :href="href('pages.cookies', '#')">Cookies</Link>
-                    <button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-[13px] text-[#c9d5e6] hover:text-white" @click="openConsentPanel">Gérer mes cookies</button>
+                    <button type="button" class="cursor-pointer border-0 bg-transparent p-0 text-[12px] text-[#c9d5e6] hover:text-white" @click="openConsentPanel">Gérer mes cookies</button>
                 </span>
             </div>
         </div>

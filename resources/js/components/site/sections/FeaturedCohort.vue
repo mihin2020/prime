@@ -38,11 +38,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </div>
             </div>
             <div class="grid flex-[0_1_380px] grid-cols-4 gap-2.5 text-center" role="timer" aria-live="off" :aria-label="`Démarrage dans ${parts.d} jours, ${parts.h} heures et ${parts.m} minutes`">
-                <div class="rounded-[14px] bg-navy-700 px-1 py-4"><b class="block text-[30px] text-gold">{{ parts.d }}</b><span class="text-xs text-[#c9d5e6]">jours</span></div>
-                <div class="rounded-[14px] bg-navy-700 px-1 py-4"><b class="block text-[30px] text-gold">{{ pad(parts.h) }}</b><span class="text-xs text-[#c9d5e6]">heures</span></div>
-                <div class="rounded-[14px] bg-navy-700 px-1 py-4"><b class="block text-[30px] text-gold">{{ pad(parts.m) }}</b><span class="text-xs text-[#c9d5e6]">min</span></div>
+                <div class="rounded-[14px] bg-navy-700 px-1 py-4"><b class="block text-[28px] text-gold">{{ parts.d }}</b><span class="text-xs text-[#c9d5e6]">jours</span></div>
+                <div class="rounded-[14px] bg-navy-700 px-1 py-4"><b class="block text-[28px] text-gold">{{ pad(parts.h) }}</b><span class="text-xs text-[#c9d5e6]">heures</span></div>
+                <div class="rounded-[14px] bg-navy-700 px-1 py-4"><b class="block text-[28px] text-gold">{{ pad(parts.m) }}</b><span class="text-xs text-[#c9d5e6]">min</span></div>
                 <div class="rounded-[14px] bg-navy-700 px-1 py-4">
-                    <b class="block text-[30px] text-gold">{{ cohort.seats_left ?? '—' }}</b><span class="text-xs text-[#c9d5e6]">places</span>
+                    <b class="block text-[28px] text-gold">{{ cohort.seats_left ?? '—' }}</b><span class="text-xs text-[#c9d5e6]">places</span>
                 </div>
             </div>
         </div>

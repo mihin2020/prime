@@ -27,7 +27,7 @@ function submit() {
             <div class="field">
                 <div class="flex items-center justify-between">
                     <label for="password">Mot de passe</label>
-                    <Link :href="route('password.request')" class="text-[13px]">Mot de passe oublié ?</Link>
+                    <Link :href="route('password.request')" class="text-[12px]">Mot de passe oublié ?</Link>
                 </div>
                 <div class="relative">
                     <input id="password" v-model="form.password" :type="show ? 'text' : 'password'" class="input pr-12" :class="{ 'is-err': form.errors.password }" autocomplete="current-password" required />

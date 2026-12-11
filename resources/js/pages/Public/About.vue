@@ -36,7 +36,7 @@ const values = [
                 <div class="grid w-full flex-[1_1_440px] grid-cols-2 gap-4">
                     <Placeholder label="Photo : formation en salle" class="row-span-2 min-h-[320px] rounded-3xl md:min-h-[420px]" />
                     <Placeholder label="Photo : coaching" tone="gold" class="aspect-square rounded-3xl" />
-                    <div class="flex flex-col justify-center rounded-3xl bg-navy p-[22px] text-white"><b class="text-[40px] text-gold">17</b><span class="text-sm text-[#c9d5e6]">années d’expérience</span></div>
+                    <div class="flex flex-col justify-center rounded-3xl bg-navy p-[22px] text-white"><b class="text-[37px] text-gold">17</b><span class="text-sm text-[#c9d5e6]">années d’expérience</span></div>
                 </div>
                 <div class="flex flex-[1_1_480px] flex-col gap-[18px]">
                     <span class="eyebrow">Notre mission</span>
@@ -44,8 +44,8 @@ const values = [
                     <p class="muted">PRIME RISE ACADEMY est un cabinet de formation, d’accompagnement et de transformation basé au Burkina Faso. Nous intervenons en Afrique de l’Ouest, en ligne et en présentiel, auprès des mutuelles sociales, des acteurs de la protection sociale et de la CSU, des structures de santé et des organisations.</p>
                     <p class="muted">Nos domaines : mutualité sociale, protection sociale et couverture sanitaire universelle, comptabilité des mutuelles, relations humaines et accompagnement des équipes. Chaque intervention part d’un diagnostic et se termine par une mesure des résultats.</p>
                     <div class="grid gap-3.5 sm:grid-cols-2">
-                        <div class="soft flex flex-col gap-1.5 p-[18px]"><Target class="size-6 text-navy" aria-hidden="true" /><b>Notre promesse</b><span class="text-[13px] muted">Former, accompagner, transformer.</span></div>
-                        <div class="soft flex flex-col gap-1.5 p-[18px]"><Compass class="size-6 text-navy" aria-hidden="true" /><b>Notre méthode</b><span class="text-[13px] muted">Diagnostiquer, intervenir, mesurer.</span></div>
+                        <div class="soft flex flex-col gap-1.5 p-[18px]"><Target class="size-6 text-navy" aria-hidden="true" /><b>Notre promesse</b><span class="text-[12px] muted">Former, accompagner, transformer.</span></div>
+                        <div class="soft flex flex-col gap-1.5 p-[18px]"><Compass class="size-6 text-navy" aria-hidden="true" /><b>Notre méthode</b><span class="text-[12px] muted">Diagnostiquer, intervenir, mesurer.</span></div>
                     </div>
                 </div>
             </div>
@@ -92,7 +92,7 @@ const values = [
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-5">
                     <article class="card overflow-hidden">
                         <Placeholder label="Photo de la fondatrice" class="aspect-square" />
-                        <div class="p-[18px]"><b class="block">Aissata A. BELEM ép. SOULAMA</b><span class="text-[13px] muted">Fondatrice, formatrice, coach</span></div>
+                        <div class="p-[18px]"><b class="block">Aissata A. BELEM ép. SOULAMA</b><span class="text-[12px] muted">Fondatrice, formatrice, coach</span></div>
                     </article>
                     <article class="card flex flex-col justify-center gap-2 p-6">
                         <b>Formateurs associés</b>

@@ -48,10 +48,10 @@ function restart() {
             </div>
             <div class="flex flex-[1_1_460px] flex-col gap-3.5 rounded-3xl bg-white p-7 text-ink">
                 <template v-if="!done">
-                    <div class="flex justify-between text-[13px] muted"><span>Question {{ step + 1 }} sur {{ questions.length }}</span><span>{{ progress }} %</span></div>
+                    <div class="flex justify-between text-[12px] muted"><span>Question {{ step + 1 }} sur {{ questions.length }}</span><span>{{ progress }} %</span></div>
                     <div class="bar" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Progression du quiz"><span class="!bg-gold" :style="{ width: `${progress}%` }" /></div>
                     <fieldset class="m-0 flex flex-col gap-2.5 border-0 p-0">
-                        <legend class="mb-2.5 text-[17px] font-semibold">{{ questions[step].q }}</legend>
+                        <legend class="mb-2.5 text-[16px] font-semibold">{{ questions[step].q }}</legend>
                         <label
                             v-for="(a, i) in questions[step].a"
                             :key="a"

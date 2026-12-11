@@ -42,7 +42,7 @@ function destroy() {
                 <div class="field"><label for="f-excerpt">Extrait</label><textarea id="f-excerpt" v-model="form.excerpt" class="textarea !min-h-[80px]" maxlength="500" /><FieldError :message="form.errors.excerpt" /></div>
                 <div class="field">
                     <label for="f-body">Contenu (HTML) *</label>
-                    <textarea id="f-body" v-model="form.body" class="textarea !min-h-[420px] font-mono text-[13px]" aria-describedby="f-body-help" />
+                    <textarea id="f-body" v-model="form.body" class="textarea !min-h-[420px] font-mono text-[12px]" aria-describedby="f-body-help" />
                     <span id="f-body-help" class="help">Balises autorisées : h2, h3, p, strong, em, ul, ol, li, a, blockquote, img. Les titres h2 et h3 forment le sommaire automatique. Tout le reste est retiré à l’enregistrement.</span>
                     <FieldError :message="form.errors.body" />
                 </div>

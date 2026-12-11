@@ -27,7 +27,7 @@ const spaceHref = () => (user.value ? route(user.value.home) : route('login'));
 <template>
     <header class="sticky top-0 z-40 border-b border-line bg-white">
         <a href="#contenu" class="sr-only-focusable absolute top-2 left-2 z-50 rounded bg-white px-3 py-2">Aller au contenu</a>
-        <div class="bg-navy-900 text-[13px] text-navy-100">
+        <div class="bg-navy-900 text-[12px] text-navy-100">
             <div class="wrap flex min-h-[42px] flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-5">
                     <a :href="`mailto:${site.email}`" class="inline-flex items-center gap-2 text-navy-100 no-underline hover:text-white"><Mail class="size-[15px]" aria-hidden="true" /> {{ site.email }}</a>
@@ -45,7 +45,7 @@ const spaceHref = () => (user.value ? route(user.value.home) : route('login'));
             <Link :href="route('home')" class="flex items-center gap-2.5 no-underline">
                 <img src="/images/logo.png" alt="" width="52" height="49" class="h-[49px] w-[52px] object-contain" />
                 <span class="flex flex-col leading-[1.1]">
-                    <b class="text-[19px] tracking-[.02em] text-navy">PRIME RISE</b>
+                    <b class="text-[17px] tracking-[.02em] text-navy">PRIME RISE</b>
                     <span class="text-[11px] font-semibold tracking-[.32em] text-gold-700">ACADEMY</span>
                 </span>
             </Link>

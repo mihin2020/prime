@@ -22,8 +22,8 @@ const filter = () => router.get(route('admin.pages.quotes.index'), { status: sta
                 <thead><tr><th scope="col">Référence</th><th scope="col">Organisation</th><th scope="col">Personnes</th><th scope="col">Contact</th><th scope="col">Cadrage souhaité</th><th scope="col">Statut</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                     <tr v-for="q in quotes.data" :key="q.id">
-                        <td class="whitespace-nowrap"><b>{{ q.reference }}</b><span class="block text-[13px] muted">{{ formatDate(q.created_at, { dateStyle: 'medium' }) }}</span></td>
-                        <td><b class="block">{{ q.organization }}</b><span class="text-[13px] muted">{{ q.type }}</span></td>
+                        <td class="whitespace-nowrap"><b>{{ q.reference }}</b><span class="block text-[12px] muted">{{ formatDate(q.created_at, { dateStyle: 'medium' }) }}</span></td>
+                        <td><b class="block">{{ q.organization }}</b><span class="text-[12px] muted">{{ q.type }}</span></td>
                         <td>{{ q.participants }}</td>
                         <td>{{ q.contact }}</td>
                         <td class="whitespace-nowrap">{{ formatDate(q.meeting_at, { dateStyle: 'medium', timeStyle: 'short' }) }}</td>

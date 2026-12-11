@@ -33,12 +33,12 @@ const { site } = useShared();
             <Link :href="href ?? routeOr('devis')" class="btn btn-gold">{{ cta }} <ArrowRight class="size-4" aria-hidden="true" /></Link>
         </div>
         <div v-else-if="variant === 'warm'" class="wrap flex flex-wrap items-center justify-between gap-6 rounded-[36px] bg-gold-100 !px-8 py-14 md:!px-14">
-            <h2 class="h2 flex-[1_1_460px] md:!text-[32px]">{{ title }}</h2>
+            <h2 class="h2 flex-[1_1_460px] md:!text-[29px]">{{ title }}</h2>
             <Link :href="href ?? routeOr('devis')" class="btn btn-navy">{{ cta }} <ArrowRight class="size-4" aria-hidden="true" /></Link>
         </div>
         <div v-else class="wrap flex flex-wrap items-center justify-between gap-8 rounded-[28px] border border-gold-100 bg-gold-50 !px-6 py-12 md:!px-12">
             <div class="flex flex-[1_1_480px] flex-col gap-3">
-                <h2 class="h2 md:!text-[32px]">{{ title }}</h2>
+                <h2 class="h2 md:!text-[29px]">{{ title }}</h2>
                 <p class="muted">{{ text }}</p>
             </div>
             <div class="flex flex-wrap gap-3">

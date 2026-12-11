@@ -30,7 +30,7 @@ defineProps<{
                 <p v-if="!cohorts.length" class="soft p-6 text-sm">Aucune cohorte ne vous est encore attribuée. L’équipe PRIME RISE vous ajoute comme formateur d’un programme depuis l’administration.</p>
                 <article v-for="c in cohorts" :key="c.ulid" class="card flex flex-col gap-3 p-5">
                     <div class="flex flex-wrap items-start justify-between gap-2">
-                        <span><b class="block text-[17px]">{{ c.programme }}</b><span class="text-sm muted">{{ c.name }}</span></span>
+                        <span><b class="block text-[16px]">{{ c.programme }}</b><span class="text-sm muted">{{ c.name }}</span></span>
                         <span class="chip" :class="c.status_tone">{{ c.status_label }}</span>
                     </div>
                     <div class="flex flex-wrap gap-4 text-sm muted">
