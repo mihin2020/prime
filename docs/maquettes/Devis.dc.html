@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Demande de devis et rendez-vous (4 étapes)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+.slot{min-height:44px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;font:500 14px Poppins;cursor:pointer}.slot.on{background:#0A325D;color:#fff;border-color:#0A325D}.svc{display:flex;gap:10px;align-items:center;padding:14px;border-radius:14px;border:1px solid #E2E8F0;font-size:14px}
+</style>
+</helmet>
+<div style="width:100%;font-family:'Poppins',sans-serif">
+<dc-import name="SiteHeader" active="" hint-size="100%,124px"></dc-import>
+<section class="pagehead"><span aria-hidden="true" style="position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;border:44px solid #DCE6F2"></span><span aria-hidden="true" style="position:absolute;left:6%;bottom:28px;width:18px;height:18px;background:#C19537;transform:rotate(45deg)"></span><div class="wrap" style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;padding-top:64px"><h1 style="font-size:46px;font-weight:700;padding-bottom:40px">Demander un devis</h1><nav aria-label="Fil d’Ariane" class="crumb"><a href="Main.dc.html" style="text-decoration:none;color:#55627A">Accueil</a><span style="color:#C19537">•</span><span style="color:#0A325D;font-weight:500">Devis</span></nav></div></section>
+<section class="sec">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+    <div class="card" style="flex:999 1 620px;min-width:0;padding:36px;display:flex;flex-direction:column;gap:26px">
+      <ol aria-label="Étapes" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><li style="display:flex;flex-direction:column;gap:8px"><span class="bar" style="height:6px"><span style="width:{{s.w}};background:#0A325D"></span></span><span style="font-size:13px;font-weight:{{s.fw}}">{{s.label}}</span></li></sc-for>
+      </ol>
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+        <h2 style="font-size:26px">Votre organisation</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+          <div class="field"><label for="o1">Nom de l’organisation *</label><input id="o1" class="input" placeholder="Ex. Mutuelle …"></div><div class="field"><label for="o0">Type d’organisation *</label><select id="o0" class="select"><option>Mutuelle sociale ou union</option><option>Organisme de protection sociale ou de CSU</option><option>Pharmacie ou structure de santé</option><option>Entreprise ou ONG</option><option>Particulier</option></select></div>
+          <div class="field"><label for="o2">Pays et ville *</label><input id="o2" class="input" value="Burkina Faso, Ouagadougou"></div>
+          
+          <div class="field"><label for="o4">Nombre de personnes à former *</label><input id="o4" class="input" type="number" placeholder="Ex. 9"></div>
+          <div class="field"><label for="o5">Sites ou structures concernés</label><input id="o5" class="input" type="number" value="1"><span class="help">Tarifs de groupe selon l’offre choisie.</span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+        <h2 style="font-size:26px">Vos besoins</h2>
+        <span class="lbl">Ce qui vous intéresse</span>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <label class="svc" style="border:2px solid #0A325D;background:#EEF3F9"><input type="checkbox" checked> Inscrire une équipe à un certificat</label><label class="svc"><input type="checkbox"> Formation sur mesure (intra)</label><label class="svc"><input type="checkbox"> Accompagnement (création, agrément, comptabilité…)</label><label class="svc"><input type="checkbox"> Une formule de l’offre sectorielle</label>
+        </div>
+        <div class="field"><label for="b1">Objectifs prioritaires</label><textarea id="b1" class="textarea" placeholder="Ex. faire agréer notre mutuelle, fiabiliser la comptabilité, former nos agents…"></textarea></div>
+        <div class="field"><label for="b2">Contraintes de calendrier</label><input id="b2" class="input" placeholder="Ex. formation après 18 h, période de clôture des comptes"></div>
+      </sc-if>
+      <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+        <h2 style="font-size:26px">Vos coordonnées</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+          <div class="field"><label for="p1">Nom et prénom *</label><input id="p1" class="input"></div>
+          <div class="field"><label for="p2">Fonction *</label><select id="p2" class="select"><option>Président(e) ou dirigeant(e)</option><option>Gestionnaire ou comptable</option><option>Responsable RH ou formation</option><option>Autre</option></select></div>
+          <div class="field"><label for="p3">Téléphone WhatsApp *</label><input id="p3" class="input" value="+226 "></div>
+          <div class="field"><label for="p4">E-mail *</label><input id="p4" class="input" type="email"></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+        <h2 style="font-size:26px">Entretien de cadrage offert</h2><p class="muted">Choisissez un créneau : en ligne, ou dans vos locaux à Ouagadougou (environ 45 min).</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag" style="border-color:#0A325D;color:#0A325D">Lun. 14 déc.</span><span class="tag">Mar. 15 déc.</span><span class="tag">Mer. 16 déc.</span><span class="tag">Jeu. 17 déc.</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><button type="button" class="slot">7 h 30</button><button type="button" class="slot on">9 h 00</button><button type="button" class="slot">11 h 00</button><button type="button" class="slot" disabled style="opacity:.4">14 h 00</button></div>
+        <label class="check" style="font-size:13px"><input type="checkbox" checked> J’accepte d’être recontacté(e) par WhatsApp et par e-mail.</label>
+      </sc-if>
+      <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:28px 0"><span style="width:76px;height:76px;border-radius:50%;background:#E6F4EC;color:#17703F;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h2 style="font-size:26px">Demande envoyée</h2><p class="muted" style="max-width:460px">Rendez-vous confirmé le lundi 14 décembre à 9 h. Un e-mail et un message WhatsApp de confirmation vous ont été envoyés.</p><div style="display:flex;gap:10px"><a href="#" class="btn btn-ghost btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Ajouter à mon agenda</a><a href="Main.dc.html" class="btn btn-navy btn-sm">Retour à l’accueil</a></div></div>
+      </sc-if>
+      <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #E2E8F0;padding-top:20px"><button type="button" class="btn btn-ghost" onClick="{{prev}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Retour</button><button type="button" class="btn btn-navy" onClick="{{next}}">{{nextLabel}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </sc-if>
+    </div>
+    <aside style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
+      <div class="goldsoft" style="padding:24px;display:flex;flex-direction:column;gap:12px"><b style="font-size:17px">Ce qui se passe ensuite</b><span style="display:flex;gap:10px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8A6516"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Entretien de cadrage, en ligne ou sur place</span><span style="display:flex;gap:10px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8A6516"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg> Devis personnalisé sous 72 h</span><span style="display:flex;gap:10px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8A6516"><path d="M20 6 9 17l-5-5"/></svg> Acceptation en ligne, paiement 50/50</span></div>
+      <div class="soft" style="padding:24px;display:flex;flex-direction:column;gap:10px"><b>Une question ?</b><a href="#" class="btn btn-ghost btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.9z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 2 1-.4 1.5c-3 .5-7.6-3.8-7.1-7l1.5-.4 1 2z"/></svg> +226 66 37 94 84</a></div>
+    </aside>
+  </div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1 }; }
+  renderVals() {
+    const st = this.state.step;
+    const labels = ['Officine', 'Besoins', 'Coordonnées', 'Rendez-vous'];
+    return {
+      steps: labels.map((l, i) => ({ label: (i + 1) + '. ' + l, w: st > i ? '100%' : '0%', fw: st === i + 1 ? 600 : 400 })),
+      s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4, done: st === 5, showNav: st < 5,
+      nextLabel: st === 4 ? 'Envoyer ma demande' : 'Continuer',
+      next: () => this.setState({ step: Math.min(5, st + 1) }),
+      prev: () => this.setState({ step: Math.max(1, st - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Organisation – indicateurs d’impact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="org" active="impact" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Indicateurs d’impact" user="Dr (Nom)" initials="DN" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span class="muted" style="font-size:14px">Mesure avant (oct. 2026) et actuelle (janv. 2027)</span><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg> QR code enquête patients</button><button class="btn btn-navy btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Rapport d’impact PDF</button></span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+        <span class="muted" style="font-size:13px">{{k.label}}</span>
+        <div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:28px">{{k.now}}</b><span class="chip c-ok">{{k.delta}}</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px"><span style="display:flex;gap:8px;align-items:center"><span style="width:52px" class="muted">Avant</span><span class="bar" style="flex:1"><span style="width:{{k.wb}};background:#9DB2CE"></span></span><span style="width:46px;text-align:right">{{k.before}}</span></span><span style="display:flex;gap:8px;align-items:center"><span style="width:52px" class="muted">Actuel</span><span class="bar" style="flex:1"><span style="width:{{k.wn}};background:#0A325D"></span></span><span style="width:46px;text-align:right;font-weight:600">{{k.now}}</span></span></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:1 1 440px;padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:18px">Diagnostic 360° par axe (sur 100)</h2>
+      <sc-for list="{{axes}}" as="a" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:6px;font-size:13px"><span style="display:flex;justify-content:space-between"><span>{{a.n}}</span><b>{{a.v}}</b></span><span class="bar"><span style="width:{{a.w}};background:{{a.c}}"></span></span></div></sc-for>
+    </section>
+    <section class="card" style="flex:1 1 440px;padding:24px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:18px">Visites mystère · score d’accueil</h2>
+      <div style="display:flex;align-items:flex-end;gap:14px;height:180px;border-bottom:1px solid #E2E8F0;padding:0 6px">
+        <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px"><b>48</b><span style="width:100%;height:48%;background:#9DB2CE;border-radius:8px 8px 0 0"></span></span>
+        <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px"><b>53</b><span style="width:100%;height:53%;background:#9DB2CE;border-radius:8px 8px 0 0"></span></span>
+        <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px"><b>52</b><span style="width:100%;height:52%;background:#9DB2CE;border-radius:8px 8px 0 0"></span></span>
+        <span style="width:2px;height:100%;background:repeating-linear-gradient(#C19537 0 6px,transparent 6px 12px)" aria-hidden="true"></span>
+        <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px"><b>79</b><span style="width:100%;height:79%;background:#0A325D;border-radius:8px 8px 0 0"></span></span>
+        <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px"><b>84</b><span style="width:100%;height:84%;background:#0A325D;border-radius:8px 8px 0 0"></span></span>
+        <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px"><b>83</b><span style="width:100%;height:83%;background:#0A325D;border-radius:8px 8px 0 0"></span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px" class="muted"><span>Visites 1 à 3 · avant formation</span><span>Visites 4 à 6 · après</span></div>
+    </section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {
+    kpis: [
+      { label:'Satisfaction des patients (/5)', before:'3,7', now:'4,6', delta:'+0,9', wb:'74%', wn:'92%' },
+      { label:'Score d’accueil visites mystère', before:'51', now:'82', delta:'+31', wb:'51%', wn:'82%' },
+      { label:'Réclamations par mois', before:'12', now:'3', delta:'−75 %', wb:'100%', wn:'25%' },
+      { label:'Délai de traitement des réclamations', before:'6 j', now:'2 j', delta:'−4 j', wb:'100%', wn:'33%' },
+      { label:'Rejets de factures tiers payant', before:'11 %', now:'4 %', delta:'−7 pts', wb:'100%', wn:'36%' },
+      { label:'Climat d’équipe (/10)', before:'5,8', now:'7,9', delta:'+2,1', wb:'58%', wn:'79%' }
+    ],
+    axes: [['Accueil et relation patient',81,'#0A325D'],['Communication interne',74,'#0A325D'],['Esprit d’équipe',78,'#0A325D'],['Situations difficiles',62,'#C19537'],['Motivation et engagement',70,'#0A325D'],['Management et leadership',58,'#C19537']].map(x => ({ n:x[0], v:x[1], w:x[1]+'%', c:x[2] }))
+  }; }
+}
+</script>
+</body>
+</html>

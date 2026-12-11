@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – éditeur de devis</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="crm" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Devis DV-2026-0121 · brouillon" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <form class="card" style="flex:3 1 640px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><div class="field"><label for="d1">Client</label><select id="d1" class="select"><option>Pharmacie [Nom 4]</option></select></div><div class="field"><label for="d2">Formule</label><select id="d2" class="select"><option>Essentiel</option><option>À la carte</option></select></div><div class="field"><label for="d3">Validité</label><input id="d3" class="input" value="30 jours"></div></div>
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:680px"><thead><tr><th scope="col" style="width:4%"><br></th><th scope="col" style="width:46%">Ligne</th><th scope="col" style="width:12%">Qté</th><th scope="col" style="width:18%">PU HT</th><th scope="col" style="width:16%">Total</th><th scope="col" style="width:4%"><br></th></tr></thead><tbody>
+        <tr><td><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg></td><td><b style="font-size:14px">Diagnostic Pharmacie 360°</b><br><span class="muted" style="font-size:12px">Catalogue · à partir de 250 000</span></td><td><input class="input" value="1" aria-label="Quantité" style="min-height:36px"></td><td><input class="input" value="250 000" aria-label="Prix unitaire" style="min-height:36px"></td><td>250 000</td><td><button class="icon-btn" type="button" aria-label="Retirer" style="width:30px;height:30px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></td></tr>
+        <tr><td><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg></td><td><b style="font-size:14px">Formation Excellence de l’accueil</b><br><span class="muted" style="font-size:12px">Jours de formation</span></td><td><input class="input" value="3" aria-label="Quantité" style="min-height:36px"></td><td><input class="input" value="300 000" aria-label="Prix unitaire" style="min-height:36px"></td><td>900 000</td><td><button class="icon-btn" type="button" aria-label="Retirer" style="width:30px;height:30px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></td></tr>
+        <tr><td><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg></td><td><b style="font-size:14px">Charte d’accueil</b></td><td><input class="input" value="1" aria-label="Quantité" style="min-height:36px"></td><td><input class="input" value="200 000" aria-label="Prix unitaire" style="min-height:36px"></td><td>200 000</td><td><button class="icon-btn" type="button" aria-label="Retirer" style="width:30px;height:30px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></td></tr>
+        <tr><td><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg></td><td><b style="font-size:14px">Salle et pause-café (en sus)</b><br><span class="muted" style="font-size:12px">Option</span></td><td><input class="input" value="3" aria-label="Quantité" style="min-height:36px"></td><td><input class="input" value="35 000" aria-label="Prix unitaire" style="min-height:36px"></td><td>105 000</td><td><button class="icon-btn" type="button" aria-label="Retirer" style="width:30px;height:30px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></td></tr>
+      </tbody></table></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Service du catalogue</button><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Ligne libre</button><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg> Remise</button></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div class="field"><label for="d4">Conditions de paiement</label><select id="d4" class="select"><option>50 % à la signature, 50 % à la fin</option><option>Paiement en 3 fois</option></select></div><div class="field"><label for="d5">Moyens acceptés</label><input id="d5" class="input" value="Orange Money, virement"></div></div>
+      <div class="field"><label for="d6">Message d’accompagnement</label><textarea id="d6" class="textarea" style="min-height:80px">Bonjour Docteur, suite à notre rendez-vous de cadrage, voici notre proposition…</textarea></div>
+    </form>
+    <aside style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
+      <div class="soft" style="padding:22px;display:flex;flex-direction:column;gap:10px;font-size:14px"><b style="font-size:16px">Total</b>
+        <span style="display:flex;justify-content:space-between"><span>Sous-total</span><span>1 455 000</span></span>
+        <span style="display:flex;justify-content:space-between;color:#17703F"><span>Remise formule</span><span>−100 000</span></span>
+        <span style="display:flex;justify-content:space-between;font-weight:700;font-size:18px;border-top:1px solid #DCE6F2;padding-top:10px"><span>Total HT</span><span>1 355 000</span></span>
+        <span class="chip c-warn" style="align-self:flex-start">Remise manuelle &gt; 10 % : validation requise</span>
+      </div>
+      <button class="btn btn-ghost" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Aperçu PDF</button>
+      <a href="DevisClient.dc.html" class="btn btn-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> Envoyer par e-mail et WhatsApp</a>
+      <button class="btn btn-ghost" type="button">Enregistrer le brouillon</button>
+      <div class="card" style="padding:16px;font-size:13px;display:flex;flex-direction:column;gap:8px"><b>Historique</b><span class="muted">v1 · envoyé le 2 déc. · consulté 3 fois</span><span class="muted">v2 · brouillon en cours</span></div>
+    </aside>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

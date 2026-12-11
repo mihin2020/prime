@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – éditeur de modèles d’e-mail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="settings" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Modèles d’e-mail" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:1 1 280px;padding:12px;display:flex;flex-direction:column;gap:2px;font-size:13px">
+      <b style="padding:8px 10px;font-size:14px">Modèles (22)</b>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">registration_welcome</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">password_reset</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#0A325D;background:#EEF3F9;font-weight:600">enrollment_confirmation</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">payment_success</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">payment_failed</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">certificate_issued</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">session_reminder</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">quote_sent</a>
+      <a href="#" style="padding:10px;border-radius:10px;text-decoration:none;color:#13213A">installment_due</a>
+      <a href="#" class="muted" style="padding:10px;text-decoration:none">+ 13 autres</a>
+    </section>
+    <form class="card" style="flex:2 1 460px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="font-size:18px">Confirmation d’inscription</h2><select class="select" aria-label="Langue" style="width:130px;min-height:36px;border-radius:999px"><option>Français</option><option>English</option></select></div>
+      <div class="field"><label for="e1">Objet</label><input id="e1" class="input" value="Bienvenue dans « {course_name} » !"></div>
+      <div class="field"><span class="lbl">Contenu</span><div style="border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="display:flex;gap:4px;padding:8px;border-bottom:1px solid #E2E8F0;background:#F6F8FB"><button type="button" class="icon-btn" style="width:32px;height:32px;font-weight:700" aria-label="Gras">B</button><button type="button" class="icon-btn" style="width:32px;height:32px;font-style:italic" aria-label="Italique">I</button><button type="button" class="icon-btn" style="width:32px;height:32px" aria-label="Lien"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></button><button type="button" class="icon-btn" style="width:32px;height:32px" aria-label="Bouton"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></button></div>
+        <div style="padding:16px;font-size:14px;line-height:1.7">Bonjour <span class="chip c-gold">{student_name}</span>,<br><br>Votre inscription à <span class="chip c-gold">{course_name}</span> est confirmée. Vous pouvez commencer dès maintenant.<br><br>[Bouton : Commencer ma formation → <span class="chip c-gold">{course_url}</span>]</div></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px"><span class="muted">Variables :</span><span class="tag">{student_name}</span><span class="tag">{course_name}</span><span class="tag">{course_url}</span><span class="tag">{amount}</span><span class="tag">{site_name}</span><span class="tag">{login_url}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E2E8F0;padding-top:14px"><button class="btn btn-ghost btn-sm" type="button">Envoyer un test à moi-même</button><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button">Rétablir le modèle d’origine</button><button class="btn btn-navy btn-sm" type="button">Enregistrer</button></span></div>
+    </form>
+    <section style="flex:2 1 400px;display:flex;flex-direction:column;gap:10px"><span class="lbl">Aperçu</span>
+      <div style="background:#EEF3F9;border-radius:16px;padding:20px"><div style="background:#fff;border-radius:12px;overflow:hidden;font-size:14px"><div style="background:#0A325D;padding:18px;display:flex;gap:10px;align-items:center"><span style="background:#fff;border-radius:8px;padding:4px;display:inline-flex"><img src="/_blob/ea8ccc7bfa4dfe7499b63c2bb02d27f3" alt="" style="width:30px;height:28px;object-fit:contain"></span><b style="color:#fff;font-size:14px">PRIME RISE ACADEMY</b></div><div style="padding:22px;display:flex;flex-direction:column;gap:12px"><b style="font-size:18px">Bienvenue dans « Accueillir et fidéliser le patient » !</b><p>Bonjour Awa,</p><p class="muted">Votre inscription est confirmée. Vous pouvez commencer dès maintenant.</p><span class="btn btn-gold btn-sm" style="align-self:flex-start">Commencer ma formation</span></div></div></div>
+    </section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

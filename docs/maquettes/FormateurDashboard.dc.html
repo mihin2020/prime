@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formateur – tableau de bord</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="instructor" active="dash" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Tableau de bord formateur" user="Aissata B." initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Apprenants inscrits</span><b>642</b><span class="chip c-ok" style="align-self:flex-start">+38 ce mois</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Revenus de mes cours (déc.)</span><b>1 245 000</b><span class="muted" style="font-size:12px">FCFA</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Note moyenne</span><b>4,8 <span class="stars" style="font-size:14px">★</span></b><span class="muted" style="font-size:12px">sur 312 avis</span></div>
+    <div class="kpi" style="border-color:#F2D2A9;background:#FEF8F0"><span class="muted" style="font-size:13px">À traiter</span><b>9</b><span class="muted" style="font-size:12px">6 devoirs · 3 questions</span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:2 1 520px;padding:24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Inscriptions (6 derniers mois)</h2><select class="select" aria-label="Cours" style="width:200px;min-height:36px;border-radius:999px;font-size:13px"><option>Tous mes cours</option></select></div>
+      <div style="display:flex;align-items:flex-end;gap:18px;height:200px;border-bottom:1px solid #E2E8F0;padding:0 8px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:11px" class="muted">62</span><span style="width:100%;height:42%;background:#9DB2CE;border-radius:8px 8px 0 0"></span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:11px" class="muted">71</span><span style="width:100%;height:48%;background:#9DB2CE;border-radius:8px 8px 0 0"></span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:11px" class="muted">88</span><span style="width:100%;height:60%;background:#9DB2CE;border-radius:8px 8px 0 0"></span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:11px" class="muted">96</span><span style="width:100%;height:66%;background:#0A325D;border-radius:8px 8px 0 0"></span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:11px" class="muted">121</span><span style="width:100%;height:83%;background:#0A325D;border-radius:8px 8px 0 0"></span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:11px;font-weight:600">138</span><span style="width:100%;height:95%;background:#C19537;border-radius:8px 8px 0 0"></span></div>
+      </div>
+      <div style="display:flex;gap:18px;padding:0 8px;font-size:12px" class="muted"><span style="flex:1;text-align:center">Juil.</span><span style="flex:1;text-align:center">Août</span><span style="flex:1;text-align:center">Sept.</span><span style="flex:1;text-align:center">Oct.</span><span style="flex:1;text-align:center">Nov.</span><span style="flex:1;text-align:center">Déc.</span></div>
+    </section>
+    <section class="card" style="flex:1 1 320px;padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:18px">Prochaines séances</h2>
+      <div class="goldsoft" style="padding:14px;display:flex;gap:12px;align-items:center"><b style="font-size:20px;color:#8A6516;min-width:36px;text-align:center">25<br><span style="font-size:11px;font-weight:500">JANV.</span></b><span style="flex:1;font-size:14px"><b>Certificat · séance 5/24</b><br><span class="muted" style="font-size:12px">19 h GMT · 18 inscrits · Zoom</span></span><a href="FormateurSalle.dc.html" class="btn btn-navy btn-sm">Animer</a></div>
+      <div class="soft" style="padding:14px;display:flex;gap:12px;align-items:center"><b style="font-size:20px;color:#0A325D;min-width:36px;text-align:center">27<br><span style="font-size:11px;font-weight:500">JANV.</span></b><span style="flex:1;font-size:14px"><b>Coaching · Dr [Nom]</b><br><span class="muted" style="font-size:12px">7 h · séance 6/24 · en ligne</span></span></div>
+    </section>
+  </div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">À corriger</h2><a href="FormateurCorrections.dc.html" style="font-size:14px">Tout voir</a></div>
+    <table class="tbl"><thead><tr><th scope="col" style="width:30%">Apprenant</th><th scope="col" style="width:34%">Devoir</th><th scope="col" style="width:18%">Remis le</th><th scope="col" style="width:18%">Action</th></tr></thead><tbody>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:32px;height:32px;font-size:12px">AO</span>Awa Ouédraogo</span></td><td>Ma charte personnelle d’accueil</td><td>Aujourd’hui</td><td><a href="FormateurCorrections.dc.html" class="btn btn-ghost btn-sm">Corriger</a></td></tr>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:32px;height:32px;font-size:12px">MK</span>Moussa Kaboré</span></td><td>Étude de cas : cotisation d’équilibre</td><td>Hier <span class="chip c-warn">En retard</span></td><td><a href="FormateurCorrections.dc.html" class="btn btn-ghost btn-sm">Corriger</a></td></tr>
+    </tbody></table>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

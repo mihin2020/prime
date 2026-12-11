@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mobile – grille du visiteur mystère (hors connexion)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F6F8FB;font-family:'Poppins',sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <header style="background:#061E3A;color:#fff;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><button class="icon-btn" aria-label="Retour" style="background:#0F2E52;border:0;color:#fff;width:36px;height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="chip" style="background:#9A4A07;color:#fff">Hors connexion · synchro auto</span></div><b style="font-size:18px;color:#fff">Visite 4 · Pharmacie [Nom]</b><span style="font-size:12px;color:#C9D5E6">Scénario : patient âgé, ordonnance AMU</span></header>
+  <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:hidden">
+    <div class="card" style="padding:14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px"><b>Temps d’attente</b><br><span class="muted" style="font-size:12px">Chronomètre lancé à l’entrée</span></span><b style="font-size:24px;color:#0A325D;font-variant-numeric:tabular-nums">03:42</b></div>
+    <nav style="display:flex;gap:6px" aria-label="Critères"><span class="chip c-ok">Accueil</span><span class="chip" style="background:#0A325D;color:#fff">Conseil</span><span class="chip c-mute">Confidentialité</span><span class="chip c-mute">Congé</span></nav>
+    <fieldset class="card" style="margin:0;padding:14px;display:flex;flex-direction:column;gap:10px"><legend style="font-weight:600;font-size:14px;padding:0 4px">Le vendeur a reformulé la demande</legend>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><button type="button" class="btn btn-ghost btn-sm" style="padding:0">Non</button><button type="button" class="btn btn-ghost btn-sm" style="padding:0">Partiel</button><button type="button" class="btn btn-navy btn-sm" style="padding:0">Oui</button><button type="button" class="btn btn-ghost btn-sm" style="padding:0">N/A</button></div></fieldset>
+    <fieldset class="card" style="margin:0;padding:14px;display:flex;flex-direction:column;gap:10px"><legend style="font-weight:600;font-size:14px;padding:0 4px">Explication de la posologie</legend>
+      <div style="display:flex;gap:6px;justify-content:space-between"><button type="button" class="icon-btn" aria-label="1 sur 5">1</button><button type="button" class="icon-btn" aria-label="2 sur 5">2</button><button type="button" class="icon-btn" aria-label="3 sur 5">3</button><button type="button" class="icon-btn" aria-label="4 sur 5" style="background:#0A325D;color:#fff">4</button><button type="button" class="icon-btn" aria-label="5 sur 5">5</button></div></fieldset>
+    <div class="field"><label for="obs">Observation</label><textarea id="obs" class="textarea" style="min-height:86px;font-size:13px">A vérifié la carte AMU sans que je le demande.</textarea></div>
+  </div>
+  <footer style="padding:14px 16px 22px;background:#fff;border-top:1px solid #E2E8F0;display:flex;gap:10px"><button class="btn btn-ghost" type="button" style="flex:1">Précédent</button><button class="btn btn-gold" type="button" style="flex:1">Suivant</button></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – mes formations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="student" active="courses" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Mes formations" user="Awa Ouédraogo" initials="AO" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><nav class="tabs" aria-label="Filtrer"><a href="#" class="on">En cours (3)</a><a href="#">Terminées (2)</a><a href="#">À venir (1)</a><a href="#">Expirées (0)</a><a href="#">Liste de souhaits (4)</a></nav><a href="Catalogue.dc.html" class="btn btn-gold btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Trouver une formation</a></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+    <sc-for list="{{items}}" as="c" hint-placeholder-count="6">
+      <article class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px">
+        <div style="height:130px;border-radius:12px;background:{{c.bg}};padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff"><span class="chip" style="align-self:flex-start;background:rgba(255,255,255,.16);color:#fff">{{c.mode}}</span><b style="font-size:18px">{{c.short}}</b></div>
+        <b style="font-size:15px;line-height:1.35">{{c.title}}</b>
+        <div style="display:flex;justify-content:space-between;font-size:12px" class="muted"><span>{{c.state}}</span><span>{{c.pct}}</span></div>
+        <div class="bar"><span style="width:{{c.pct}}"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px" class="muted"><span style="display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {{c.access}}</span><a href="ApprenantLecteur.dc.html" class="btn btn-navy btn-sm">{{c.cta}}</a></div>
+      </article>
+    </sc-for>
+  </div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px">Historique des inscriptions</h2>
+    <table class="tbl"><thead><tr><th scope="col" style="width:40%">Formation</th><th scope="col" style="width:20%">Date</th><th scope="col" style="width:20%">Source</th><th scope="col" style="width:20%">Accès jusqu’au</th></tr></thead>
+      <tbody><tr><td>Accueillir et fidéliser le patient</td><td>2 déc. 2026</td><td><span class="chip c-info">Achat</span></td><td>2 déc. 2027</td></tr><tr><td>Communication verbale et non verbale</td><td>15 nov. 2026</td><td><span class="chip c-mute">Gratuite</span></td><td>Illimité</td></tr><tr><td>Certificat Créer et faire agréer une mutuelle sociale</td><td>5 janv. 2027</td><td><span class="chip c-gold">Inscrite par ma pharmacie</span></td><td>30 avr. 2027</td></tr></tbody></table>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  renderVals() { return { items: [
+    { short:'Accueil patient', title:'Accueillir et fidéliser le patient au comptoir', mode:'En ligne', bg:'#0A325D', pct:'58%', state:'7 leçons sur 12', access:'Accès jusqu’au 2 déc. 2027', cta:'Continuer' },
+    { short:'Protection sociale', title:'AMU et tiers payant : sécuriser la facturation', mode:'En ligne', bg:'#1F4E5F', pct:'12%', state:'2 leçons sur 14', access:'Accès jusqu’au 2 déc. 2027', cta:'Continuer' },
+    { short:'Certificat', title:'Certificat « Créer et faire agréer une mutuelle sociale »', mode:'En direct', bg:'#6E5013', pct:'33%', state:'Séance 4 sur 24', access:'Prochaine séance le 25 janv.', cta:'Ouvrir' }
+  ] }; }
+}
+</script>
+</body>
+</html>

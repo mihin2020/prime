@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mot de passe oublié, réinitialisation, 2FA, vérification d’e-mail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:1440px;height:1240px;box-sizing:border-box;padding:56px;background:#EEF3F9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;font-family:'Poppins',sans-serif">
+  <form class="card" style="padding:36px;display:flex;flex-direction:column;gap:16px">
+    <span style="width:56px;height:56px;border-radius:16px;background:#F7EEDA;color:#8A6516;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+    <h2 style="font-size:24px">Mot de passe oublié</h2><p class="muted" style="font-size:14px">Saisissez votre e-mail : nous vous envoyons un lien valable 60 minutes.</p>
+    <div class="field"><label for="r1">Adresse e-mail</label><input id="r1" class="input" type="email" value="awa.ouedraogo@exemple.bf"></div>
+    <button class="btn btn-navy" type="submit">Envoyer le lien</button>
+    <div class="toast" role="status" style="box-shadow:none;background:#E6F4EC;border-color:#B7DEC6"><span style="color:#17703F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><span style="font-size:13px">Si un compte existe pour cette adresse, vous recevrez un e-mail dans quelques minutes.</span></div>
+    <a href="AuthConnexion.dc.html" style="font-size:14px;display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Retour à la connexion</a>
+  </form>
+  <form class="card" style="padding:36px;display:flex;flex-direction:column;gap:16px">
+    <span style="width:56px;height:56px;border-radius:16px;background:#EEF3F9;color:#0A325D;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></span>
+    <h2 style="font-size:24px">Choisir un nouveau mot de passe</h2>
+    <div class="field"><label for="r2">Nouveau mot de passe</label><input id="r2" class="input" type="password" value="nouveaumotdepasse"></div>
+    <div class="field"><label for="r3">Confirmer le mot de passe</label><input id="r3" class="input is-err" type="password" value="nouveaumotdepas"><span class="err-t" style="display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg> Les deux mots de passe ne correspondent pas.</span></div>
+    <ul class="muted" style="font-size:13px;margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px"><li style="color:#17703F">12 caractères minimum</li><li style="color:#17703F">Différent de l’ancien</li><li>Toutes vos sessions seront déconnectées</li></ul>
+    <button class="btn btn-navy" type="submit">Enregistrer</button>
+  </form>
+  <form class="card" style="padding:36px;display:flex;flex-direction:column;gap:16px">
+    <span style="width:56px;height:56px;border-radius:16px;background:#EEF3F9;color:#0A325D;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+    <h2 style="font-size:24px">Double authentification</h2><p class="muted" style="font-size:14px">Saisissez le code à 6 chiffres affiché dans votre application d’authentification.</p>
+    <fieldset style="border:0;padding:0;margin:0"><legend class="lbl" style="margin-bottom:8px">Code de vérification</legend><div style="display:flex;gap:10px"><input aria-label="Chiffre 1" class="input" value="4" style="width:56px;text-align:center;font-size:22px;font-weight:600;padding:0"><input aria-label="Chiffre 2" class="input" value="8" style="width:56px;text-align:center;font-size:22px;font-weight:600;padding:0"><input aria-label="Chiffre 3" class="input" value="1" style="width:56px;text-align:center;font-size:22px;font-weight:600;padding:0"><input aria-label="Chiffre 4" class="input" value="9" style="width:56px;text-align:center;font-size:22px;font-weight:600;padding:0;border-color:#0A325D;outline:2px solid #0A325D"><input aria-label="Chiffre 5" class="input" style="width:56px;text-align:center;font-size:22px;padding:0"><input aria-label="Chiffre 6" class="input" style="width:56px;text-align:center;font-size:22px;padding:0"></div></fieldset>
+    <label class="check" style="font-size:13px"><input type="checkbox"> Faire confiance à cet appareil pendant 30 jours</label>
+    <button class="btn btn-navy" type="submit">Vérifier</button>
+    <a href="#" style="font-size:13px">Utiliser un code de secours</a>
+  </form>
+  <div class="card" style="padding:36px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;justify-content:center">
+    <span style="width:84px;height:84px;border-radius:50%;background:#F7EEDA;color:#8A6516;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+    <h2 style="font-size:24px">Vérifiez votre adresse e-mail</h2>
+    <p class="muted" style="font-size:14px;max-width:420px">Nous avons envoyé un lien à <b style="color:#13213A">awa.ouedraogo@exemple.bf</b>. Cliquez dessus pour activer votre compte avant tout achat.</p>
+    <button class="btn btn-ghost" type="button">Renvoyer l’e-mail (disponible dans 0:42)</button>
+    <a href="#" style="font-size:13px">Modifier l’adresse e-mail</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

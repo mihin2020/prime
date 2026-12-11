@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – utilisateurs + fiche de modification</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="users" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Utilisateurs" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><nav class="tabs" aria-label="Type"><a href="#" class="on">Apprenants (312)</a><a href="#">Formateurs (4)</a><a href="#">Organisations (21)</a><a href="#">Personnel (3)</a><a href="#">Corbeille</a></nav><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Exporter</button><button class="btn btn-gold btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Ajouter</button></span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <div style="flex:2 1 600px;min-width:0;overflow-x:auto"><table class="tbl" style="min-width:720px;background:#fff"><thead><tr><th scope="col" style="width:34%">Utilisateur</th><th scope="col" style="width:20%">Organisation</th><th scope="col" style="width:14%">Inscriptions</th><th scope="col" style="width:12%">Actif</th><th scope="col" style="width:12%">2FA</th><th scope="col" style="width:8%">…</th></tr></thead><tbody>
+      <tr style="background:#EEF3F9"><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">AO</span><span><b style="font-size:14px">Awa Ouédraogo</b><br><span class="muted" style="font-size:12px">awa.ouedraogo@exemple.bf</span></span></span></td><td>Pharmacie [Nom]</td><td>3</td><td><span class="switch" role="img" aria-label="Actif"></span></td><td><span class="chip c-ok">Oui</span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">MK</span><span><b style="font-size:14px">Moussa Kaboré</b><br><span class="muted" style="font-size:12px">moussa.k@exemple.bf</span></span></span></td><td>Pharmacie [Nom]</td><td>2</td><td><span class="switch" role="img" aria-label="Actif"></span></td><td><span class="chip c-mute">Non</span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">SY</span><span><b style="font-size:14px">Salif Yaméogo</b><br><span class="muted" style="font-size:12px">salif.y@exemple.bf</span></span></span></td><td>—</td><td>1</td><td><span class="switch off" role="img" aria-label="Désactivé"></span></td><td><span class="chip c-mute">Non</span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+    </tbody></table></div>
+    <form class="card" style="flex:1 1 380px;padding:24px;display:flex;flex-direction:column;gap:14px;border-color:#0A325D;box-shadow:0 18px 40px rgba(6,30,58,.12)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Modifier · Awa Ouédraogo</h2><button class="icon-btn" type="button" aria-label="Fermer" style="width:34px;height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <nav class="tabs" style="padding:4px" aria-label="Fiche"><a href="#" class="on">Profil</a><a href="#">Inscriptions</a><a href="#">Achats</a><a href="#">Activité</a></nav>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="field"><label for="u1">Prénom</label><input id="u1" class="input" value="Awa"></div><div class="field"><label for="u2">Nom</label><input id="u2" class="input" value="Ouédraogo"></div></div>
+      <div class="field"><label for="u3">E-mail</label><input id="u3" class="input" value="awa.ouedraogo@exemple.bf"></div>
+      <div class="field"><label for="u4">Organisation</label><select id="u4" class="select"><option>Pharmacie [Nom]</option></select></div>
+      <div class="field"><label for="u5">Inscrire manuellement à un cours</label><div style="display:flex;gap:8px"><select id="u5" class="select"><option>Choisir un cours…</option></select><button class="btn btn-ghost btn-sm" type="button">Inscrire</button></div></div>
+      <div class="soft" style="padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px"><b>Actions de support</b><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button">Envoyer un lien de réinitialisation</button><button class="btn btn-ghost btn-sm" type="button">Réinitialiser la 2FA</button><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Se connecter en tant que</button></span><span class="muted" style="font-size:12px">Toutes ces actions sont journalisées.</span></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E2E8F0;padding-top:14px"><a href="Modales.dc.html" class="btn btn-sm" style="color:#B42318"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg> Mettre à la corbeille</a><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button">Annuler</button><button class="btn btn-navy btn-sm" type="button">Enregistrer</button></span></div>
+    </form>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – commandes, paiements et validation de virement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="orders" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Commandes et paiements" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><nav class="tabs" aria-label="Statut"><a href="#">Toutes</a><a href="#" class="on">À valider (2)</a><a href="#">Payées</a><a href="#">Échéances</a><a href="#">Remboursées</a><a href="#">Échouées</a></nav><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Export comptable</button></span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <div style="flex:2 1 600px;min-width:0;overflow-x:auto"><table class="tbl" style="min-width:760px;background:#fff"><thead><tr><th scope="col" style="width:18%">Commande</th><th scope="col" style="width:24%">Client</th><th scope="col" style="width:16%">Moyen</th><th scope="col" style="width:16%">Montant</th><th scope="col" style="width:14%">Statut</th><th scope="col" style="width:12%">Date</th></tr></thead><tbody>
+      <tr style="background:#EEF3F9"><td><b>PRA-2026-00031</b></td><td>Salif Yaméogo</td><td>Virement</td><td>100 000</td><td><span class="chip c-warn">Preuve reçue</span></td><td>28 nov.</td></tr>
+      <tr><td><b>PRA-2026-00030</b></td><td>Pharmacie [Nom 2]</td><td>Virement</td><td>1 250 000</td><td><span class="chip c-warn">Preuve reçue</span></td><td>27 nov.</td></tr>
+      <tr><td><b>PRA-2027-00042</b></td><td>Awa Ouédraogo</td><td>Orange Money</td><td>155 500</td><td><span class="chip c-ok">Payée</span></td><td>11 déc.</td></tr>
+      <tr><td><b>PRA-2026-00029</b></td><td>Moussa Kaboré</td><td>Orange Money</td><td>45 000</td><td><span class="chip c-err">Échouée</span></td><td>26 nov.</td></tr>
+    </tbody></table></div>
+    <section class="card" style="flex:1 1 380px;padding:24px;display:flex;flex-direction:column;gap:14px;border-color:#0A325D;box-shadow:0 18px 40px rgba(6,30,58,.12)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">PRA-2026-00031</h2><span class="chip c-warn">À valider</span></div>
+      <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px"><div><dt class="muted">Client</dt><dd style="margin:0;font-weight:500">Salif Yaméogo</dd></div><div><dt class="muted">Montant attendu</dt><dd style="margin:0;font-weight:500">100 000 FCFA</dd></div><div><dt class="muted">Référence</dt><dd style="margin:0;font-weight:500">PRA-2026-00031</dd></div><div><dt class="muted">Contenu</dt><dd style="margin:0;font-weight:500">Certificat Créer et faire agréer une mutuelle sociale</dd></div></dl>
+      <div style="aspect-ratio:4/3;border-radius:12px;background:#F6F8FB;border:1px solid #E2E8F0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#55627A;font-size:13px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>preuve-virement.pdf<a href="#" style="font-size:12px">Ouvrir dans un nouvel onglet</a></div>
+      <div class="field"><label for="n">Note interne</label><input id="n" class="input" placeholder="Ex. montant vérifié sur le relevé du 28/11"></div>
+      <div style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button" style="flex:1;color:#B42318"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Refuser</button><button class="btn btn-navy btn-sm" type="button" style="flex:1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Valider le paiement</button></div>
+      <span class="muted" style="font-size:12px">La validation ouvre l’accès, génère la facture et envoie l’e-mail « paiement réussi ».</span>
+    </section>
+  </div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:18px">Moyens de paiement</h2>
+    <table class="tbl"><thead><tr><th scope="col" style="width:30%">Moyen</th><th scope="col" style="width:22%">Mode</th><th scope="col" style="width:22%">Dernier webhook</th><th scope="col" style="width:12%">Actif</th><th scope="col" style="width:14%">Réglages</th></tr></thead><tbody>
+      <tr><td><b>Orange Money</b> <span class="muted" style="font-size:12px">via agrégateur</span></td><td><span class="chip c-ok">Production</span></td><td>il y a 4 min · OK</td><td><span class="switch" role="img" aria-label="Actif"></span></td><td><button class="btn btn-ghost btn-sm" type="button">Modifier</button></td></tr>
+      <tr><td><b>Moov Money</b></td><td><span class="chip c-warn">Test</span></td><td>—</td><td><span class="switch off" role="img" aria-label="Inactif"></span></td><td><button class="btn btn-ghost btn-sm" type="button">Modifier</button></td></tr>
+      <tr><td><b>Virement bancaire</b></td><td>Manuel</td><td>—</td><td><span class="switch" role="img" aria-label="Actif"></span></td><td><button class="btn btn-ghost btn-sm" type="button">Modifier</button></td></tr>
+    </tbody></table>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

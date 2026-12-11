@@ -1,0 +1,268 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/400-italic.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.{js,ts,vue}';
+
+/* Jetons de design PRIME RISE ACADEMY (docs/maquettes/prime.css, CDC §5.3) */
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #0a325d;
+    --color-navy-900: #061e3a;
+    --color-navy-700: #0f4479;
+    --color-navy-100: #dce6f2;
+    --color-navy-50: #eef3f9;
+    --color-gold: #c19537;
+    --color-gold-700: #8a6516;
+    --color-gold-100: #f7eeda;
+    --color-gold-50: #fbf7ee;
+    --color-ink: #13213a;
+    --color-muted: #55627a;
+    --color-line: #e2e8f0;
+    --color-soft: #f6f8fb;
+    --color-ok: #17703f;
+    --color-ok-bg: #e6f4ec;
+    --color-err: #b42318;
+    --color-err-bg: #fdecea;
+    --color-warn: #9a4a07;
+    --color-warn-bg: #fef2e2;
+    --color-info: #175cd3;
+    --color-info-bg: #e8f0fc;
+
+    --radius-card: 14px;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        @apply bg-white font-sans text-[15px] leading-[1.6] text-ink antialiased;
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply leading-tight text-ink;
+    }
+    a {
+        @apply text-navy;
+    }
+    a:hover {
+        @apply text-gold-700;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-navy);
+        outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* Classes reprises des maquettes, utilisables directement dans les gabarits */
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-[1200px] px-6;
+    }
+    .eyebrow {
+        @apply text-[13px] font-semibold tracking-[.08em] text-gold-700 uppercase;
+    }
+    .h2 {
+        @apply text-[28px] font-bold tracking-[-.01em] md:text-[38px];
+    }
+    .sec {
+        @apply py-14 md:py-[88px];
+    }
+    .muted {
+        @apply text-muted;
+    }
+    .btn {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-[22px] text-sm leading-none font-semibold whitespace-nowrap no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-45;
+    }
+    .btn-navy {
+        @apply bg-navy text-white hover:bg-navy-700 hover:text-white;
+    }
+    .btn-gold {
+        @apply bg-gold text-navy-900 hover:bg-[#b0852b] hover:text-navy-900;
+    }
+    .btn-ghost {
+        @apply border-navy-100 bg-white text-navy hover:border-navy hover:text-navy;
+    }
+    .btn-danger {
+        @apply bg-err text-white hover:bg-[#912018] hover:text-white;
+    }
+    .btn-sm {
+        @apply min-h-9 px-3.5 text-[13px];
+    }
+    .icon-btn {
+        @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-soft text-navy;
+    }
+    .tag {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold;
+    }
+    .chip::before {
+        content: '';
+        @apply size-1.5 rounded-full bg-current;
+    }
+    .c-ok {
+        @apply bg-ok-bg text-ok;
+    }
+    .c-err {
+        @apply bg-err-bg text-err;
+    }
+    .c-warn {
+        @apply bg-warn-bg text-warn;
+    }
+    .c-info {
+        @apply bg-info-bg text-info;
+    }
+    .c-mute {
+        @apply bg-soft text-muted;
+    }
+    .c-gold {
+        @apply bg-gold-100 text-gold-700;
+    }
+    .lvl {
+        @apply inline-block rounded-full bg-gold px-3 py-[3px] text-xs font-semibold text-navy-900;
+    }
+    .card {
+        @apply rounded-card border border-line bg-white;
+    }
+    .soft {
+        @apply rounded-card bg-navy-50;
+    }
+    .goldsoft {
+        @apply rounded-card bg-gold-50;
+    }
+    .field {
+        @apply flex flex-col gap-1.5;
+    }
+    .field > label,
+    .lbl {
+        @apply text-[13px] font-medium text-ink;
+    }
+    .input,
+    .select,
+    .textarea {
+        @apply min-h-[46px] w-full rounded-xl border border-line bg-white px-[18px] py-2.5 text-sm text-ink focus:border-navy focus:outline-2 focus:outline-offset-1 focus:outline-navy;
+    }
+    .input.pill {
+        @apply rounded-full;
+    }
+    .textarea {
+        @apply min-h-[120px] resize-y;
+    }
+    .input.is-err,
+    .select.is-err,
+    .textarea.is-err {
+        @apply border-err bg-[#fffbfa];
+    }
+    .help {
+        @apply text-xs text-muted;
+    }
+    .err-t {
+        @apply text-xs text-err;
+    }
+    .check {
+        @apply flex items-center gap-2.5 text-sm;
+    }
+    .check input {
+        @apply size-[18px] accent-navy;
+    }
+    .stars {
+        @apply text-[13px] tracking-[2px] text-[#b57f10];
+    }
+    .av {
+        @apply inline-flex size-10 flex-none items-center justify-center rounded-full bg-navy-100 text-sm font-semibold text-navy;
+    }
+    .bar {
+        @apply h-2 overflow-hidden rounded-full bg-navy-100;
+    }
+    .bar > span {
+        @apply block h-full rounded-full bg-navy;
+    }
+    .tbl {
+        @apply w-full border-separate border-spacing-0 overflow-clip rounded-card border border-line text-sm;
+    }
+    .tbl th {
+        @apply border-b border-line bg-navy-50 px-4 py-3.5 text-left text-[13px] font-semibold text-ink;
+    }
+    .tbl td {
+        @apply border-b border-line px-4 py-3.5 align-middle;
+    }
+    .tbl tbody tr:last-child td {
+        @apply border-b-0;
+    }
+    .kpi {
+        @apply flex flex-col gap-1.5 rounded-card border border-line bg-white p-5;
+    }
+    .kpi b {
+        @apply text-[28px] font-bold text-ink;
+    }
+    .tabs {
+        @apply flex flex-wrap gap-2 rounded-full bg-navy-50 p-2;
+    }
+    .tabs a,
+    .tabs button {
+        @apply rounded-full bg-white px-[18px] py-2 text-sm font-medium text-ink no-underline;
+    }
+    .tabs .on {
+        @apply bg-navy text-white;
+    }
+    .pagehead {
+        @apply relative overflow-hidden bg-navy-50;
+    }
+    .modal {
+        @apply flex flex-col gap-4 rounded-[20px] bg-white p-7 shadow-[0_24px_60px_rgba(6,30,58,.22)];
+    }
+    .toast {
+        @apply flex items-start gap-3.5 rounded-card border border-line bg-white px-4 py-3.5 text-sm shadow-[0_12px_30px_rgba(6,30,58,.12)];
+    }
+    .underline-gold {
+        background: linear-gradient(transparent 70%, var(--color-gold-100) 70%);
+    }
+    .stepdot {
+        @apply inline-flex size-8 items-center justify-center rounded-full bg-navy-100 text-[13px] font-semibold text-navy;
+    }
+    .stepdot.on {
+        @apply bg-navy text-white;
+    }
+    .stepdot.done {
+        @apply bg-ok text-white;
+    }
+    .side-link {
+        @apply flex items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-sm text-[#c9d5e6] no-underline hover:bg-white/5 hover:text-white;
+    }
+    .side-link.on {
+        @apply bg-gold font-semibold text-navy-900 hover:bg-gold hover:text-navy-900;
+    }
+    .side-grp {
+        @apply px-3.5 pt-3.5 pb-1.5 text-[11px] tracking-[.1em] text-[#8ea3c0] uppercase;
+    }
+    .nv-link {
+        @apply py-1 text-[15px] font-medium text-ink no-underline hover:text-gold-700;
+    }
+    .nv-link.on {
+        @apply text-navy shadow-[inset_0_-2px_0_var(--color-gold)];
+    }
+    .sr-only-focusable:not(:focus) {
+        @apply sr-only;
+    }
+}

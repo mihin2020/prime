@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – tableau de bord</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="dash" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Tableau de bord" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><nav class="tabs" style="padding:4px" aria-label="Période"><a href="#">7 jours</a><a href="#" class="on">30 jours</a><a href="#">12 mois</a></nav><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Optimiser le cache</button><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Exporter</button></span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Chiffre d’affaires</span><b>4 850 000</b><span class="chip c-ok" style="align-self:flex-start">+12 %</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Inscriptions</span><b>186</b><span class="chip c-ok" style="align-self:flex-start">+24 %</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Apprenants actifs</span><b>312</b><span class="chip c-info" style="align-self:flex-start">48 nouveaux</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Demandes de devis</span><b>14</b><span class="chip c-warn" style="align-self:flex-start">5 sans réponse</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Missions en cours</span><b>6</b><span class="muted" style="font-size:12px">2 en suivi</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Tickets ouverts</span><b>7</b><span class="muted" style="font-size:12px">1re réponse : 3 h</span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:2 1 560px;padding:24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Revenus par source (FCFA)</h2><span style="display:flex;gap:14px;font-size:12px"><span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#0A325D"></span>Missions</span><span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#C19537"></span>Formations en ligne</span><span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#9DB2CE"></span>Sessions</span></span></div>
+      <div style="display:flex;align-items:flex-end;gap:16px;height:220px;border-bottom:1px solid #E2E8F0;padding:0 6px">
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="6"><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:0"><span style="height:{{b.c}};background:#9DB2CE"></span><span style="height:{{b.b}};background:#C19537"></span><span style="height:{{b.a}};background:#0A325D;border-radius:0 0 0 0"></span></div></sc-for>
+      </div>
+      <div style="display:flex;gap:16px;padding:0 6px;font-size:12px" class="muted"><span style="flex:1;text-align:center">Juil.</span><span style="flex:1;text-align:center">Août</span><span style="flex:1;text-align:center">Sept.</span><span style="flex:1;text-align:center">Oct.</span><span style="flex:1;text-align:center">Nov.</span><span style="flex:1;text-align:center">Déc.</span></div>
+    </section>
+    <section class="card" style="flex:1 1 320px;padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:18px">À traiter</h2>
+      <a href="AdminCommandes.dc.html" class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#13213A;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span style="flex:1">2 virements à valider</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="AdminCRM.dc.html" class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#13213A;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span style="flex:1">5 demandes de devis sans réponse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="AdminCours.dc.html" class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#13213A;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></svg><span style="flex:1">1 cours en attente de validation</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="AdminUtilisateurs.dc.html" class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#13213A;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span style="flex:1">1 compte formateur à approuver</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="AdminTickets.dc.html" class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#13213A;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span style="flex:1">3 tickets urgents</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:1 1 440px;padding:22px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px">Top 5 des formations</h2>
+      <table class="tbl"><thead><tr><th scope="col" style="width:60%">Formation</th><th scope="col" style="width:20%">Ventes</th><th scope="col" style="width:20%">CA</th></tr></thead><tbody><tr><td>Accueillir et fidéliser le patient</td><td>64</td><td>2 880 000</td></tr><tr><td>AMU et tiers payant</td><td>38</td><td>1 900 000</td></tr><tr><td>Certificat Créer et faire agréer une mutuelle sociale</td><td>18</td><td>1 650 000</td></tr></tbody></table></section>
+    <section class="card" style="flex:1 1 440px;padding:22px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px">Activité récente</h2>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:13px">
+        <li style="display:flex;gap:10px"><span class="chip c-ok">Paiement</span><span style="flex:1">Awa O. · commande PRA-2027-00042 · 155 500 FCFA</span><span class="muted">il y a 5 min</span></li>
+        <li style="display:flex;gap:10px"><span class="chip c-gold">Devis</span><span style="flex:1">DV-2026-0118 accepté par Pharmacie [Nom]</span><span class="muted">il y a 1 h</span></li>
+        <li style="display:flex;gap:10px"><span class="chip c-info">Inscription</span><span style="flex:1">9 collaborateurs ajoutés par Pharmacie [Nom 2]</span><span class="muted">il y a 3 h</span></li>
+      </ul></section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1300}}'>
+class Component extends DCLogic {
+  renderVals() { return { bars: [[30,14,8],[34,16,10],[40,18,9],[46,22,12],[52,25,12],[60,28,14]].map(x => ({ a: x[0]+'%', b: x[1]+'%', c: x[2]+'%' })) }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – achats et factures</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="student" active="orders" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Achats et factures" user="Awa Ouédraogo" initials="AO" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Total payé en 2026</span><b>210 500 FCFA</b></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Commandes</span><b>4</b></div>
+    <div class="kpi" style="border-color:#F2D2A9;background:#FEF8F0"><span class="muted" style="font-size:13px">En attente de validation</span><b>1</b><span class="chip c-warn" style="align-self:flex-start">Virement en cours de vérification</span></div>
+  </div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2 style="font-size:18px">Mes commandes</h2><select class="select" aria-label="Année" style="width:140px;min-height:38px;border-radius:999px"><option>2026</option></select></div>
+    <div style="overflow-x:auto"><table class="tbl" style="min-width:820px">
+      <thead><tr><th scope="col" style="width:18%">N° de commande</th><th scope="col" style="width:30%">Contenu</th><th scope="col" style="width:14%">Date</th><th scope="col" style="width:14%">Montant</th><th scope="col" style="width:12%">Statut</th><th scope="col" style="width:12%">Facture</th></tr></thead>
+      <tbody>
+        <tr><td><b>PRA-2027-00042</b></td><td>2 formations, 2 places de session</td><td>11 déc. 2026</td><td>155 500 FCFA</td><td><span class="chip c-ok">Payée</span></td><td><a href="#" style="display:flex;gap:6px;align-items:center;font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> PDF</a></td></tr>
+        <tr><td><b>PRA-2026-00031</b></td><td>Certificat Créer et faire agréer une mutuelle sociale</td><td>28 nov. 2026</td><td>100 000 FCFA</td><td><span class="chip c-warn">En vérification</span></td><td><span class="muted" style="font-size:13px">Après validation</span></td></tr>
+        <tr><td><b>PRA-2026-00019</b></td><td>Gestion du stress et des émotions</td><td>14 oct. 2026</td><td>30 000 FCFA</td><td><span class="chip c-info">Remboursée</span></td><td><a href="#" style="display:flex;gap:6px;align-items:center;font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Avoir</a></td></tr>
+        <tr><td><b>PRA-2026-00012</b></td><td>Communication verbale et non verbale</td><td>15 nov. 2026</td><td>0 FCFA</td><td><span class="chip c-mute">Gratuite</span></td><td><span class="muted" style="font-size:13px">—</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

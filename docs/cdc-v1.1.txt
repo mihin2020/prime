@@ -1,0 +1,3110 @@
+
+
+
+
+CAHIER DES CHARGES
+FONCTIONNEL ET TECHNIQUE
+Site institutionnel, constructeur de pages et plateforme LMS modulaire
+Laravel 13 • Vue.js 3 • Inertia.js 3 • Tailwind CSS 4
+Maître d’ouvrage : PRIME RISE ACADEMY – Ouagadougou, Burkina Faso
+Version : 1.1 – identité, programmes et offres configurables
+Date : 11 décembre 2026
+Statut : Pour validation
+
+Élever l’expertise africaine en protection sociale
+Former • Accompagner • Transformer
+
+Sommaire
+ TOC \o "1-2" \h1. Présentation du document	5
+1.1 Objet	5
+1.2 Conventions	5
+1.3 Glossaire	5
+1.4 Documents de référence	6
+2. Contexte	7
+2.1 PRIME RISE ACADEMY	7
+2.2 Offre de formation et de services	7
+2.3 Démarche d’accompagnement en 5 étapes	9
+2.4 Publics cibles	9
+3. Objectifs et périmètre	11
+3.1 Objectifs	11
+3.2 Périmètre inclus	11
+3.3 Exclusions explicites	11
+3.4 Contraintes	12
+4. Acteurs, rôles et permissions	13
+4.1 Rôles	13
+4.2 Modèle de permissions	13
+4.3 Matrice simplifiée	13
+5. Site institutionnel (vitrine)	15
+5.1 Arborescence	15
+5.2 Composants communs à toutes les pages	16
+5.3 Direction artistique	16
+6. Les cinq pages d’accueil	18
+6.1 Accueil 1 « Institutionnel » (inspiré du thème Default)	18
+6.2 Accueil 2 « E-learning » (inspiré du thème E-learning)	19
+6.3 Accueil 3 « Digital Education » (inspiré du thème Digital Education)	19
+6.4 Accueil 4 « Académie » (inspiré du thème LMS Education)	19
+6.5 Accueil 5 « Chaleureux » (inspiré du thème Kinder Garden)	20
+7. Constructeur de pages	21
+7.1 Structure d’une page	21
+7.2 Exigences de l’éditeur	21
+7.3 Bibliothèque de blocs	22
+7.4 Constructeur de formulaires	22
+7.5 Menus, médias et redirections	23
+7.6 Stockage et sécurité du constructeur	23
+8. LMS : catalogue, cours et apprentissage	24
+8.1 Référentiels	24
+8.2 Création d’un cours (assistant en 8 étapes)	24
+8.3 Curriculum : chapitres et leçons	25
+8.4 Packs de cours (bundles)	26
+8.5 Page publique d’un cours	26
+8.6 Catalogue et recherche	26
+8.7 Lecteur de cours	26
+8.8 Inscriptions et accès	27
+8.9 Avis et liste de souhaits	27
+9. Évaluations, progression et certificats	28
+9.1 Quiz	28
+9.2 Devoirs	29
+9.3 Progression et achèvement	29
+9.4 Badges et gamification (complément)	29
+9.5 Certificats et attestations	29
+10. E-commerce et paiements	31
+10.1 Panier et commande	31
+10.2 Coupons	31
+10.3 Moyens de paiement	31
+10.4 Factures et fiscalité	32
+10.5 Rapports de revenus	32
+11. Espaces et tableaux de bord par rôle	33
+11.1 Administration	33
+11.2 Espace organisation (client B2B)	33
+11.3 Espace formateur	34
+11.4 Espace apprenant	34
+12. Communication, notifications et support	35
+12.1 Notifications	35
+12.2 E-mails transactionnels	35
+12.3 Tableau d’annonces (Notice Board)	36
+12.4 Tickets de support et questions de cours	36
+13. Contenus, localisation et paramètres	37
+13.1 Blog	37
+13.2 FAQ, pages et autres contenus	37
+13.3 Localisation et multilingue	37
+13.4 Paramètres généraux	37
+14. Architecture modulaire	39
+14.1 Exigences du gestionnaire de modules	39
+14.2 Liste des modules	39
+15. Modules optionnels issus d’EduLab	41
+15.1 LiveClass : classes en direct	41
+15.2 Subscription : abonnements aux formations	42
+15.3 Tenanta : SaaS multi-instances (marque blanche)	42
+15.4 CourseAI : intelligence artificielle	43
+16. Modules métier PRIME RISE ACADEMY	45
+16.1 CRM, rendez-vous de cadrage et devis	45
+16.2 Missions et démarche en 5 étapes	45
+16.3 Diagnostic 360° (modèles par secteur)	46
+16.4 Visite mystère (exemple d’usage : offre pharmacies, transposable à tout service d’accueil)	46
+16.5 Coaching individuel et Programme Leadership	46
+16.6 Sessions en présentiel et team building	47
+16.7 Chartes et standards de service	47
+16.8 Enquêtes et mesure d’impact	47
+16.9 Secteurs, offres et formules configurables	48
+16.10 Programmes certifiants et cohortes	48
+17. Architecture technique	50
+17.1 Pile technologique	50
+17.2 Organisation du code	51
+17.3 Infrastructure cible	51
+17.4 Tâches planifiées et files	51
+18. Modèle de données	52
+18.1 Conventions	52
+18.2 Entités principales par domaine	52
+19. API	54
+20. Sécurité	55
+20.1 Principes	55
+20.2 Authentification et sessions	55
+20.3 Autorisations	55
+20.4 Validation et injections	56
+20.5 En-têtes et transport	56
+20.6 Fichiers et médias	56
+20.7 Paiements	57
+20.8 Secrets et chiffrement	57
+20.9 Constructeur de pages, IA et multi-location	57
+20.10 Journalisation, surveillance et réponse aux incidents	57
+20.11 Sécurité du cycle de développement et de l’exploitation	58
+20.12 Protection des données personnelles	58
+21. Performance, référencement et accessibilité	60
+21.1 Performance	60
+21.2 Référencement naturel	60
+21.3 Accessibilité et compatibilité	61
+22. Qualité, tests, déploiement et exploitation	62
+22.1 Qualité du code	62
+22.2 Intégration et déploiement continus	62
+22.3 Exploitation	62
+23. Lots, planning et recette	63
+23.1 Découpage en lots	63
+23.2 Livrables	63
+23.3 Recette	64
+24. Hypothèses et points ouverts	65
+Annexe A. Traçabilité des fonctions EduLab	66
+Annexe B. Couverture de l’offre PRIME RISE ACADEMY	67
+
+Pour mettre à jour le sommaire dans Word : clic droit sur le sommaire, puis « Mettre à jour les champs ».
+1. Présentation du document
+1.1 Objet
+Ce cahier des charges définit le site institutionnel et la plateforme d’apprentissage en ligne (LMS) de PRIME RISE ACADEMY, ainsi que les exigences techniques et de sécurité qui les encadrent. Il sert de référence contractuelle à l’équipe de développement, au chef de projet et à la maîtrise d’ouvrage, de la conception jusqu’à la recette.
+La plateforme reprend l’intégralité du périmètre fonctionnel documenté du LMS de référence EduLab LMS (CodexShaper, version 3.0.0 du 18 mars 2026) : quatre espaces utilisateurs, gestion complète des cours, e-commerce, et les modules Tenanta (SaaS), Subscription, CourseAI et LiveClass. Elle y ajoute ce que la documentation EduLab ne couvre pas : un constructeur de pages visuel, cinq pages d’accueil modifiables et des modules métier propres à l’offre de PRIME RISE ACADEMY. L’application est développée de zéro, en Laravel 13 et Vue.js 3 : aucun code ni visuel d’EduLab n’est copié.
+1.2 Conventions
+Identifiants d’exigence : chaque exigence porte un code unique (ex. LMS-CRS-04) utilisé pour les tickets, les tests et le procès-verbal de recette.
+Priorité MoSCoW : Must = obligatoire pour la mise en production ; Should = attendu, livrable dans le lot ou au lot suivant ; Could = souhaitable si le budget le permet ; Won’t = exclu de cette version.
+Origine : les exigences issues de la documentation EduLab sont reprises fidèlement. Quand cette documentation est muette (champs non décrits, captures d’écran uniquement), le présent document les complète selon les pratiques du marché. Ces compléments sont signalés par la mention « complément ».
+Vocabulaire : « apprenant » désigne le rôle Student d’EduLab, « formateur » le rôle Instructor, « organisation » le rôle Organization (pour PRIME RISE : une mutuelle, une union, une institution, une entreprise, une pharmacie ou tout autre client B2B).
+1.3 Glossaire
+Terme
+ | Définition
+ | LMS
+ | Learning Management System : plateforme de création, de vente et de suivi de formations.
+ | Cours
+ | Unité de formation vendable, composée de chapitres puis de leçons (topics).
+ | Chapitre
+ | Section d’un cours qui regroupe des leçons ordonnées.
+ | Leçon (topic)
+ | Élément d’un chapitre de type Vidéo, Lecture, Supplément, Devoir, Quiz ou Classe en direct.
+ | Pack (bundle)
+ | Lot de plusieurs cours vendus ensemble à un prix dédié.
+ | Session
+ | Occurrence datée d’une formation en présentiel (lieu, horaires, capacité).
+ | Programme certifiant
+ | Formation longue (ex. 12 semaines) délivrant un certificat selon des règles de présence et de validation.
+ | Cohorte
+ | Édition datée d’un programme : dates, créneaux hebdomadaires, séances en direct, enregistrements, inscrits, règles de certificat.
+ | Secteur
+ | Marché servi (mutuelles, protection sociale, pharmacies, entreprises…) disposant de son catalogue et de ses formules.
+ | Formule
+ | Offre packagée, propre à un secteur, composée de modules de formation et de services, avec son prix (ex. Découverte, Essentiel, Excellence pour les pharmacies).
+ | Mission
+ | Accompagnement d’un client B2B selon la démarche en 5 étapes.
+ | Constructeur de pages
+ | Éditeur visuel par glisser-déposer qui compose une page à partir de sections et de blocs.
+ | Module
+ | Ensemble fonctionnel autonome (code, base de données, écrans, droits) activable ou désactivable.
+ | Tenant
+ | Instance LMS isolée d’un client dans le module SaaS (Tenanta).
+ | RBAC
+ | Contrôle d’accès par rôles et permissions.
+ | 2FA
+ | Authentification à deux facteurs.
+ | AMU
+ | Assurance maladie universelle (Burkina Faso).
+ | CSU
+ | Couverture sanitaire universelle.
+ | PCMS
+ | Plan Comptable des Mutuelles Sociales (espace UEMOA).
+ | UEMOA
+ | Union économique et monétaire ouest-africaine ; le règlement n°07/2009/CM/UEMOA régit la mutualité sociale.
+ | GMT
+ | Temps moyen de Greenwich, heure légale du Burkina Faso (UTC+0).
+ | FCFA / XOF
+ | Franc CFA d’Afrique de l’Ouest, devise par défaut, sans décimales.
+ | HT / TTC
+ | Hors taxes / toutes taxes comprises.
+ | 
+1.4 Documents de référence
+Logo officiel de PRIME RISE ACADEMY.
+Affiches des trois certificats en ligne 2027 (création et agrément de mutuelle, PCMS, protection sociale et CSU).
+Catalogue 2027 « Services aux pharmacies » (8 pages), exemple d’offre sectorielle.
+Règlement n°07/2009/CM/UEMOA portant réglementation de la mutualité sociale au sein de l’UEMOA.
+Documentation EduLab LMS : docs.codexshaper.com/edulab (vue d’ensemble, tableaux de bord Admin, Organisation, Formateur et Étudiant, modules Tenanta, Subscription, CourseAI et LiveClass, pages Avancé sur la performance, la sécurité et les tâches planifiées, notes de version).
+Documentation officielle Laravel 13, Inertia.js 3 et Vue.js 3.
+OWASP ASVS (Application Security Verification Standard) et OWASP Top 10.
+WCAG 2.2 (accessibilité des contenus web).
+Législation burkinabè sur la protection des données personnelles (voir section 20.12).
+2. Contexte
+2.1 PRIME RISE ACADEMY
+PRIME RISE ACADEMY est un cabinet de formation, d’accompagnement et de transformation basé à Ouagadougou (Burkina Faso). Il intervient en Afrique de l’Ouest, en ligne et en présentiel. Sa raison d’être : « Élever l’expertise africaine en protection sociale par la formation, l’accompagnement et la transformation ». Sa devise : « Former • Accompagner • Transformer ».
+Élément
+ | Contenu à valoriser sur le site
+ | Fondatrice
+ | Aissata Aisha BELEM épouse SOULAMA, fondatrice et gérante. Spécialiste de la mutualité sociale et de la protection sociale, professionnelle de la mutualisation, des mutuelles et des relations humaines, formatrice et coach professionnelle.
+ | Expérience
+ | 17 ans en mutualité sociale, protection sociale et plaidoyer au Burkina Faso et en Afrique de l’Ouest ; formatrice depuis 2013.
+ | Domaines d’expertise
+ | Mutualité sociale (création, agrément, gouvernance, gestion) ; comptabilité des mutuelles (PCMS) ; protection sociale et couverture sanitaire universelle (CSU, AMU) ; relations humaines, cohésion d’équipe et coaching ; accompagnement des organisations.
+ | Coaching
+ | Animé par la fondatrice, en cours de certification ICF (International Coaching Federation).
+ | Différenciation
+ | Double expertise rare : protection sociale et relations humaines. Programmes conformes au cadre réglementaire régional (règlement n°07/2009/CM/UEMOA). Approche sur mesure, mesurée par des indicateurs.
+ | Contact
+ | WhatsApp et téléphone +226 66 37 94 84 ; aishabelem2022@gmail.com ; premier entretien de cadrage offert.
+ | Identité visuelle
+ | Logo bleu marine (#0A325D) et or (#C19537), silhouette ascendante ; police Poppins ; registre premium, humain et professionnel.
+ | 
+Le catalogue 2027 « Services aux pharmacies » fourni au démarrage est une offre commerciale adressée à un secteur (les pharmacies d’officine). Il sert d’exemple d’offre sectorielle ; il ne définit ni l’identité de l’entreprise ni les limites de la plateforme.
+2.2 Offre de formation et de services
+L’offre est large et appelée à s’étendre : nombreux modules de formation, programmes certifiants, services d’accompagnement et offres adaptées à chaque secteur. Rien n’est figé dans le code : programmes, cohortes, secteurs, formules, modules inclus, prix, échéanciers et remises se paramètrent dans l’administration (sections 16.9 et 16.10).
+Programmes certifiants en ligne 2027 (lancement)
+Format commun : 100 % en ligne ; 12 semaines ; 2 séances d’1 h par semaine, soit 24 h en direct sur Zoom ; toutes les séances sont enregistrées et restent consultables en mode asynchrone ; inscription par QR code ou lien ; contact WhatsApp +226 66 37 94 84. Formatrice : Aissata Aisha BELEM épouse SOULAMA.
+Certificat
+ | Cohorte
+ | Créneaux (GMT)
+ | Résultats attendus
+ | Créer et faire agréer une mutuelle sociale (conforme au règlement n°07/2009/CM/UEMOA)
+ | Du lundi 11 janvier au 2 avril 2027
+ | Lundi et mercredi, 19 h – 20 h
+ | Réaliser l’étude de faisabilité et calculer la cotisation d’équilibre ; rédiger statuts et règlement intérieur conformes UEMOA ; monter et déposer un dossier d’agrément complet.
+ | Comptabilité des mutuelles sociales : le Plan Comptable des Mutuelles Sociales (PCMS)
+ | Du lundi 22 mars au 9 juin 2027
+ | Lundi et mercredi, 19 h – 20 h
+ | Tenir la comptabilité conformément au PCMS ; produire bilan, compte de résultat et annexe recevables par la tutelle ; repérer et corriger les erreurs d’imputation.
+ | Fondamentaux de la protection sociale et couverture sanitaire universelle (conforme au règlement n°07/2009/CM/UEMOA)
+ | Du mardi 23 mars au 10 juin 2027
+ | Mardi et jeudi, 19 h – 20 h
+ | Maîtriser le vocabulaire (assurance, assistance, services sociaux) ; savoir qui est couvert et pourquoi ; cartographier le système de son pays et en dégager les priorités. 12 outils pratiques.
+ | 
+Règle de certification annoncée (programme Protection sociale et CSU) : certificat délivré sous réserve de 80 % de présence et d’une validation finale. Ces règles sont paramétrables par programme et par cohorte. Les tarifs ne figurent pas sur les affiches : ils sont saisis dans l’administration.
+Domaines et secteurs servis
+Secteur
+ | Exemples de publics
+ | Exemples d’offres
+ | Mutuelles sociales et unions
+ | Élus, gérants, gestionnaires, comptables, porteurs de projets de mutuelle
+ | Certificats « Créer et faire agréer » et PCMS, diagnostic de la mutuelle, accompagnement à l’agrément, formation des élus et agents
+ | Protection sociale et CSU
+ | Ministères, caisses de sécurité sociale, organismes de gestion de l’AMU, ONG, partenaires techniques et financiers, étudiants
+ | Certificat « Fondamentaux de la protection sociale et CSU », formations intra, appui à la cartographie et aux priorités
+ | Pharmacies et structures de santé (exemple : catalogue 2027)
+ | Titulaires, assistants, préparateurs, caissiers, personnel d’accueil
+ | Diagnostic 360°, accueil et relation patient, AMU et tiers payant, visites mystère, charte d’accueil, formules Découverte, Essentiel, Excellence
+ | Entreprises et organisations
+ | Directions, RH, managers, équipes
+ | Relations humaines, cohésion d’équipe, team building, coaching, leadership
+ | Particuliers
+ | Professionnels en reconversion ou en montée en compétence
+ | Achat individuel de certificats et de modules en autonomie
+ | 
+Exemple d’offre sectorielle : services aux pharmacies (catalogue 2027)
+Prix « à partir de », hors taxes, pour une officine de 12 personnes au plus. Cette offre illustre ce que la plateforme doit savoir modéliser pour n’importe quel secteur : un catalogue de services, des formules composées de ces services, des prix de base ajustables et des modalités commerciales propres.
+N°
+ | Service
+ | Format
+ | Livrable / résultat
+ | À partir de (HT)
+ | 01
+ | Diagnostic Pharmacie 360°
+ | 3 à 5 jours : observation, entretiens, questionnaires
+ | Rapport, recommandations, plan d’amélioration
+ | 250 000 FCFA
+ | 02
+ | Excellence de l’accueil et relation patient
+ | 2 à 4 jours, ou modules de 3 h
+ | Équipe orientée patient ; attestation
+ | 300 000 FCFA / jour
+ | 03
+ | Team building « Cohésion et esprit d’équipe »
+ | 1 journée ou 2 demi-journées
+ | Meilleure collaboration
+ | 400 000 FCFA / journée
+ | 04
+ | Coaching individuel et professionnel
+ | 6 séances d’1 h
+ | Plan de développement
+ | 180 000 FCFA / cycle
+ | 05
+ | Pharmacie et protection sociale (AMU)
+ | 1 à 2 jours
+ | Fiche réflexe du comptoir
+ | 300 000 FCFA / jour
+ | 06
+ | Visite mystère « Patient mystère »
+ | 3 à 5 visites, avant et après
+ | Score d’accueil
+ | 150 000 FCFA / 3 visites
+ | 07
+ | Programme Leadership du titulaire
+ | 4 ateliers de 3 h + 2 coachings
+ | Plan de management
+ | 450 000 FCFA / titulaire
+ | 08
+ | Charte d’accueil et standards de service
+ | 2 ateliers de 3 h
+ | Charte signée
+ | 200 000 FCFA
+ | 09
+ | Formation en ligne sur l’accueil patient
+ | Séances en direct
+ | Certificat
+ | 100 000 FCFA / participant
+ | 
+Formules de cette offre : Découverte (dès 350 000 FCFA, 1 à 2 semaines), Essentiel (dès 1 400 000 FCFA, 3 mois), Excellence (dès 2 500 000 FCFA, 6 mois, paiement en 3 fois). Modalités : sessions inter-structures à prix réduit, remise de 10 % dès 3 établissements, paiement 50 % / 50 %, Orange Money ou virement, frais de salle et de déplacement en sus.
+Ce que la plateforme doit permettre de configurer
+Secteurs illimités, chacun avec sa page publique, son catalogue et ses formules.
+Modules de formation (cours en autonomie, programmes certifiants, ateliers) et services (diagnostic, accompagnement, coaching…), réutilisables d’une formule à l’autre.
+Formules composées de modules et de services, inclus ou en option, avec leur propre prix : forfait, par participant, par jour, somme des modules, sur devis ; affichage « à partir de », prix exact ou « sur devis ».
+Programmes et leurs cohortes : dates, créneaux hebdomadaires, fuseau, visioconférence, enregistrements, accès asynchrone, capacité, tarif, échéancier, règles de certificat, QR code d’inscription.
+Modalités commerciales : échéanciers, remises de groupe et par volume, coupons, moyens de paiement, TVA, mentions de facturation.
+2.3 Démarche d’accompagnement en 5 étapes
+Cadrage : entretien avec le commanditaire (objectifs, contraintes de calendrier, publics).
+Diagnostic : observation, entretiens, questionnaires, revue documentaire ou comptable et, selon l’offre, visite mystère.
+Intervention : formation, accompagnement technique, team building, coaching.
+Plan d’action : engagements individuels et collectifs, livrables (dossier d’agrément, états financiers, charte…), un responsable du suivi chez le client.
+Suivi et évaluation : coaching de suivi, nouvelle mesure et rapport d’impact.
+Les indicateurs de résultat sont paramétrables par secteur. Exemples : taux de réussite au certificat, dossiers d’agrément déposés et acceptés, états financiers produits dans les délais, erreurs d’imputation corrigées ; pour l’offre pharmacies, satisfaction des patients, score des visites mystère, taux de rejet des factures de tiers payant ; pour les équipes, climat social, absentéisme et atteinte des objectifs de coaching.
+2.4 Publics cibles
+Public
+ | Besoins principaux sur la plateforme
+ | Professionnels des mutuelles sociales (élus, gérants, gestionnaires, comptables)
+ | S’inscrire à un certificat ou à un module, suivre les séances en direct ou en différé, déposer des exercices, obtenir un certificat vérifiable.
+ | Porteurs de projets de mutuelle
+ | Suivre le parcours de création et d’agrément, être accompagnés jusqu’au dépôt du dossier.
+ | Acteurs de la protection sociale et de la CSU (ministères, caisses, organismes AMU, ONG, partenaires)
+ | Former des équipes, inscrire des groupes, obtenir des attestations, commander des formations sur mesure.
+ | Organisations clientes (mutuelles, unions, pharmacies, entreprises)
+ | Demander un devis, inscrire et suivre leurs collaborateurs, consulter missions, indicateurs et factures.
+ | Pharmacies et structures de santé
+ | Bénéficier de l’offre sectorielle (diagnostic, formations, visites mystère, formules).
+ | Particuliers
+ | Acheter un certificat ou un module, payer en plusieurs fois par mobile money.
+ | Formateurs associés
+ | Animer des cohortes, publier des contenus, corriger, suivre la présence.
+ | 
+3. Objectifs et périmètre
+3.1 Objectifs
+Crédibilité et visibilité : un site institutionnel moderne, vivant et riche en informations, qui présente l’expertise, l’offre et les résultats, et convertit les visiteurs (rendez-vous de cadrage, devis, inscriptions).
+Autonomie éditoriale : modifier ou créer n’importe quelle page sans développeur, grâce à un constructeur de pages comparable à WordPress.
+Formation à distance : vendre et diffuser des formations en ligne, des parcours hybrides et des séances en direct, avec évaluations et certificats vérifiables.
+Pilotage commercial et des missions : gérer les demandes, devis, échéanciers, missions en 5 étapes, diagnostics et visites mystère.
+Mesure d’impact : suivre les indicateurs avant/après pour chaque client et produire les rapports d’impact.
+Évolutivité : architecture par modules activables, prête pour l’IA, la marque blanche (SaaS) et d’autres secteurs.
+Sécurité de niveau professionnel : conformité OWASP ASVS niveau 2, protection des données personnelles et confidentialité du coaching.
+3.2 Périmètre inclus
+Domaine
+ | Contenu
+ | Sections
+ | Socle
+ | Authentification, rôles et permissions, paramètres, médias, multilingue, gestion des modules, audit
+ | 4, 13, 14, 20
+ | Site vitrine
+ | Arborescence complète, 5 pages d’accueil, pages services, contact, devis, blog, FAQ, pages légales
+ | 5, 6
+ | Constructeur de pages
+ | Éditeur visuel, bibliothèque de blocs, modèles, menus, formulaires, révisions
+ | 7
+ | LMS cœur
+ | Catalogue, cours, curriculum, lecteur, quiz, devoirs, progression, certificats, avis
+ | 8, 9
+ | E-commerce
+ | Panier, coupons, paiement, échéanciers, factures, rapports de revenus
+ | 10
+ | Espaces par rôle
+ | Tableaux de bord Admin, Organisation, Formateur, Apprenant
+ | 11
+ | Communication
+ | Notifications, e-mails, tableau d’annonces, tickets de support, questions-réponses
+ | 12
+ | Modules optionnels
+ | LiveClass, Subscription, Tenanta (SaaS), CourseAI
+ | 15
+ | Modules métier
+ | Secteurs, offres et formules ; programmes certifiants et cohortes ; devis et CRM, missions, diagnostic, visite mystère, sessions, coaching, charte, impact
+ | 16
+ | Exigences transverses
+ | Architecture, données, API, sécurité, performance, SEO, accessibilité, qualité
+ | 17 à 22
+ | 
+3.3 Exclusions explicites
+ID
+ | Exigence
+ | Priorité
+ | EXC-01
+ | Aucun système de licence : pas de code d’achat, pas d’activation ou de désactivation de licence par module, pas d’installation depuis une place de marché (Envato ou autre), pas de vérification de licence auprès d’un serveur tiers. Les fonctions EduLab correspondantes (License Activation du Module Manager, champ License, état lms_app_cfg lié à la licence) ne sont pas reproduites.
+ | Won’t
+ | EXC-02
+ | Aucun assistant d’installation web : pas d’installateur au premier lancement (contrôle du serveur, des permissions, de l’environnement, saisie de la base de données) et pas d’import de données de démonstration avec mots de passe par défaut. La plateforme est déployée par l’équipe technique via le pipeline CI/CD (section 22). Le premier compte super-administrateur est créé par une commande console, avec un mot de passe fort choisi à ce moment-là et la 2FA imposée à la première connexion.
+ | Won’t
+ | EXC-03
+ | Pas d’installation de module par téléversement de ZIP ou par URL depuis l’interface : un module est livré dans le code et déployé, puis activé depuis l’administration (raison de sécurité : exécution de code arbitraire).
+ | Won’t
+ | EXC-04
+ | Applications mobiles natives iOS/Android (l’API et la PWA les préparent).
+ | Won’t
+ | EXC-05
+ | Rédaction des contenus (textes, photos, vidéos de cours) : fournis par PRIME RISE ACADEMY ; le prestataire intègre des contenus provisoires réalistes.
+ | Won’t
+ | 
+3.4 Contraintes
+Technologie imposée : Laravel 13 (dernière version majeure, PHP 8.3 minimum, PHP 8.4 recommandé) et Vue.js 3 (branche stable 3.5.x), via Inertia.js 3, Vite et Tailwind CSS 4. Les versions exactes sont figées au démarrage du projet (composer.lock et package-lock.json) sur les dernières versions stables publiées.
+Contexte réseau : une part importante des utilisateurs se connecte sur mobile Android en 3G/4G avec une bande passante variable. L’approche est mobile d’abord, avec des pages légères et un streaming vidéo adaptatif.
+Langue et devise : français par défaut (anglais en seconde langue), FCFA (XOF) sans décimales, formats de date français, fuseau Africa/Ouagadougou (UTC+0).
+Paiement local : Orange Money obligatoire, Moov Money et virement bancaire ; la carte bancaire est facultative.
+Confidentialité : les comptes rendus de coaching, les diagnostics et les rapports de visites mystère sont des données sensibles et confidentielles.
+4. Acteurs, rôles et permissions
+4.1 Rôles
+Rôle
+ | Description
+ | Garde d’authentification
+ | Visiteur
+ | Consulte le site, le catalogue, le blog ; remplit les formulaires de contact, de devis et de cadrage.
+ | Aucune
+ | Apprenant
+ | Achète ou reçoit des formations, suit les cours, passe les quiz, dépose les devoirs, obtient les certificats, ouvre des tickets.
+ | web
+ | Formateur / coach
+ | Crée et anime ses cours, quiz, devoirs, packs et séances ; suit ses apprenants ; répond au support de cours ; rédige les comptes rendus de coaching.
+ | admin (espace dédié)
+ | Organisation (client B2B)
+ | Mutuelle, union, institution, entreprise, pharmacie ou réseau : gère ses formateurs internes, ses cours, ses apprenants (collaborateurs), son tableau d’annonces et ses tickets ; consulte missions, devis, factures et indicateurs.
+ | admin (espace dédié)
+ | Personnel (staff)
+ | Collaborateurs de PRIME RISE dotés de rôles personnalisés (commercial, gestionnaire pédagogique, comptable, support, éditeur web).
+ | admin
+ | Super-administrateur
+ | Tous les droits, y compris la gestion des modules, des rôles et des paramètres sensibles.
+ | admin
+ | Visiteur mystère
+ | Intervenant externe qui remplit les grilles de visite assignées (module Visite mystère).
+ | web (rôle restreint)
+ | Propriétaire de tenant
+ | Uniquement avec le module Tenanta : gère l’abonnement et la facturation de son instance.
+ | tenant
+ | 
+4.2 Modèle de permissions
+ID
+ | Exigence
+ | Priorité
+ | RBAC-01
+ | Contrôle d’accès par rôles et permissions granulaires (nommage module.ressource.action, ex. lms.course.update), avec un catalogue de permissions déclaré par chaque module.
+ | Must
+ | RBAC-02
+ | Gestion du personnel (Staff Manage) reprise d’EduLab : liste et création des permissions, création de rôles personnalisés par cases à cocher groupées par module, création d’utilisateurs du personnel avec un ou plusieurs rôles.
+ | Must
+ | RBAC-03
+ | Portée des données (scoping) : un formateur ne voit que ses cours, ses apprenants et ses devoirs ; une organisation ne voit que ses membres, ses cours et ses documents ; un apprenant ne voit que ses inscriptions. Ces règles sont appliquées côté serveur par des Policies Laravel, jamais par la seule interface.
+ | Must
+ | RBAC-04
+ | Refus par défaut : toute route d’administration exige une permission explicite. Les permissions d’un module désactivé sont masquées et inopérantes.
+ | Must
+ | RBAC-05
+ | Les champs sensibles (role, permissions, is_admin, guard, tenant_id, is_verify) ne peuvent jamais être modifiés par affectation de masse (liste d’exclusion globale, reprise d’EduLab).
+ | Must
+ | RBAC-06
+ | Journal d’audit de toute modification de rôle ou de permission (auteur, date, avant/après).
+ | Must
+ | RBAC-07
+ | Emprunt d’identité (impersonation) pour le support : réservé au super-administrateur, tracé, signalé par un bandeau, interdit sur les comptes super-administrateur.
+ | Should
+ | 
+4.3 Matrice simplifiée
+Légende : G = gestion complète ; P = sur son propre périmètre ; L = lecture ; – = aucun accès. Les rôles du personnel sont configurables.
+Fonction
+ | Super-admin
+ | Organisation
+ | Formateur
+ | Apprenant
+ | Visiteur
+ | Pages, menus, thèmes, constructeur
+ | G
+ | –
+ | –
+ | –
+ | L
+ | Référentiels (catégories, niveaux, langues…)
+ | G
+ | L
+ | L
+ | –
+ | L
+ | Cours, curriculum, leçons, quiz, packs
+ | G
+ | P
+ | P
+ | L (inscrit)
+ | L (aperçu)
+ | Devoirs : création, correction
+ | G
+ | P
+ | P
+ | Dépôt
+ | –
+ | Apprenants
+ | G
+ | P
+ | P (ses cours)
+ | –
+ | –
+ | Formateurs
+ | G
+ | P
+ | –
+ | –
+ | L (profil public)
+ | Organisations
+ | G
+ | P (la sienne)
+ | –
+ | –
+ | –
+ | Coupons, paiements, revenus
+ | G
+ | L (ses factures)
+ | L (ses ventes)
+ | L (ses achats)
+ | –
+ | Certificats (modèles)
+ | G
+ | –
+ | –
+ | Téléchargement
+ | Vérification
+ | Annonces et notifications
+ | G
+ | P
+ | P
+ | L
+ | –
+ | Tickets de support
+ | G
+ | P
+ | P (support de cours)
+ | Création
+ | –
+ | Blog, FAQ, témoignages
+ | G
+ | –
+ | –
+ | –
+ | L
+ | Devis, missions, diagnostics, visites mystère
+ | G
+ | L (les siens)
+ | P (assignés)
+ | –
+ | Demande
+ | Modules, paramètres, sécurité
+ | G
+ | –
+ | –
+ | –
+ | –
+ | 
+5. Site institutionnel (vitrine)
+Le site est la porte d’entrée commerciale de PRIME RISE ACADEMY. Toutes ses pages sont construites avec le constructeur de pages (section 7) à partir de blocs, et restent modifiables par l’administrateur. Les blocs dynamiques (services, formations, sessions, témoignages, articles, chiffres) se mettent à jour automatiquement depuis la base de données.
+5.1 Arborescence
+Page
+ | URL
+ | Contenu principal
+ | Appel à l’action
+ | Accueil (5 variantes)
+ | /
+ | Voir section 6
+ | S’inscrire à un certificat / entretien de cadrage offert
+ | À propos
+ | /a-propos
+ | Histoire, raison d’être (« Élever l’expertise africaine en protection sociale »), devise, domaines, valeurs, fondatrice (Aissata Aisha BELEM épouse SOULAMA), chiffres clés, double expertise, partenaires
+ | Prendre rendez-vous
+ | Notre démarche
+ | /demarche
+ | Les 5 étapes en frise animée, indicateurs mesurés, exemple de rapport d’impact
+ | Demander un diagnostic
+ | Services (liste)
+ | /services
+ | Tous les services et programmes en cartes, filtrables par secteur (mutuelles, protection sociale et CSU, pharmacies et santé, relations humaines…) et par type (certificat, formation, accompagnement, diagnostic, coaching)
+ | Voir le service
+ | Service (détail)
+ | /services/{slug}
+ | Objectif, contenus, format, livrable, prix « à partir de », public, FAQ, témoignages liés, sessions à venir
+ | Demander un devis / s’inscrire
+ | Offres et formules
+ | /offres
+ | Formules par secteur (onglets), générées depuis le configurateur d’offres (section 16.9) : modules inclus et options, prix ou « à partir de » ou « sur devis », échéancier ; simulateur d’estimation selon les modules et le nombre de participants
+ | Choisir une formule / demander un devis
+ | Secteurs
+ | /secteurs/{slug}
+ | Page par secteur (mutuelles sociales, protection sociale et CSU, pharmacies et santé, entreprises…), créée depuis l’administration sans développement
+ | Demander un devis
+ | Formations en ligne (catalogue)
+ | /formations
+ | Catalogue LMS avec recherche et filtres (section 8.6)
+ | S’inscrire
+ | Fiche formation
+ | /formations/{slug}
+ | Page de cours publique (section 8.5)
+ | Acheter / s’inscrire
+ | Agenda
+ | /agenda
+ | Calendrier et liste des cohortes, séances en direct et sessions en présentiel (programme, date, heure GMT et heure locale du visiteur, places restantes)
+ | S’inscrire
+ | Programmes certifiants
+ | /certificats et /certificats/{slug}
+ | Liste des programmes certifiants, puis page par programme : résultats attendus, formatrice, conformité réglementaire, cohortes et calendrier, créneaux (GMT), modalités (direct, enregistrements, asynchrone), règles de certificat, tarif et échéancier, QR code d’inscription, contact WhatsApp
+ | S’inscrire à la cohorte
+ | Résultats et études de cas
+ | /resultats
+ | Indicateurs avant/après anonymisés, études de cas, logos clients (avec accord)
+ | Obtenir les mêmes résultats
+ | Témoignages
+ | /temoignages
+ | Témoignages texte et vidéo, note, fonction, organisation, pays
+ | –
+ | Formateurs et coachs
+ | /equipe
+ | Profils publics des formateurs
+ | Voir les formations
+ | Blog / actualités
+ | /blog
+ | Articles par catégorie et tag, recherche, auteur
+ | Newsletter
+ | Ressources
+ | /ressources
+ | Fiches pratiques téléchargeables, éventuellement contre une adresse e-mail (aimant à prospects)
+ | Télécharger
+ | FAQ
+ | /faq
+ | Questions par thème, recherche instantanée
+ | Nous contacter
+ | Contact
+ | /contact
+ | Formulaire, WhatsApp, téléphone, e-mail, carte (Ouagadougou), horaires
+ | Envoyer
+ | Rendez-vous de cadrage
+ | /rendez-vous
+ | Formulaire de prise de rendez-vous avec choix de créneaux
+ | Réserver
+ | Demande de devis
+ | /devis
+ | Formulaire en plusieurs étapes (section 16.1)
+ | Recevoir mon devis
+ | Vérification de certificat
+ | /verifier/{code}
+ | Contrôle public d’authenticité (section 9.5)
+ | –
+ | Connexion, inscription
+ | /connexion, /inscription
+ | Authentification (section 20.2)
+ | –
+ | Pages légales
+ | /mentions-legales, /confidentialite, /cgv, /cookies
+ | Mentions légales, politique de confidentialité, conditions générales de vente, politique cookies
+ | –
+ | Plan du site, erreurs
+ | /plan-du-site, 404, 500, maintenance
+ | Pages d’erreur personnalisées à l’image de la marque, avec recherche et liens utiles
+ | Retour à l’accueil
+ | 
+5.2 Composants communs à toutes les pages
+ID
+ | Exigence
+ | Priorité
+ | SV-COM-01
+ | Barre supérieure : WhatsApp, téléphone, e-mail, villes, sélecteur de langue, liens réseaux sociaux.
+ | Must
+ | SV-COM-02
+ | En-tête fixe au défilement, avec logo, méga-menu (services, formations, ressources), recherche globale, bouton « Rendez-vous de cadrage offert », accès « Mon espace » et panier.
+ | Must
+ | SV-COM-03
+ | Menu mobile plein écran accessible au clavier et aux lecteurs d’écran.
+ | Must
+ | SV-COM-04
+ | Bouton WhatsApp flottant avec message prérempli selon la page visitée (ex. « Bonjour, je souhaite un devis pour la formation Accueil »).
+ | Must
+ | SV-COM-05
+ | Pied de page multi-colonnes : présentation, liens, services, contact, newsletter, réseaux sociaux, mentions, devise « Former • Accompagner • Transformer ».
+ | Must
+ | SV-COM-06
+ | Bandeau de consentement aux cookies (réglage « GDPR Cookie » d’EduLab) : accepter, refuser, personnaliser par catégorie ; aucun traceur non essentiel avant consentement.
+ | Must
+ | SV-COM-07
+ | Discussion en ligne Tawk.to activable (réglage « Tawk Chat » d’EduLab), chargée seulement après consentement.
+ | Should
+ | SV-COM-08
+ | Fil d’Ariane sur toutes les pages internes, avec balisage schema.org.
+ | Must
+ | SV-COM-09
+ | Inscription à la newsletter avec double confirmation par e-mail.
+ | Should
+ | SV-COM-10
+ | Fenêtres surgissantes (popups) paramétrables : déclenchement à l’intention de sortie, au défilement ou par délai, avec limite de fréquence.
+ | Could
+ | 
+5.3 Direction artistique
+Palette issue du logo : bleu marine #0A325D (principal), or #C19537 (accent, appels à l’action), blanc et gris très clair pour les fonds, plus une teinte de bleu clair pour les sections alternées. Toutes les combinaisons texte/fond respectent un contraste WCAG AA d’au moins 4,5:1.
+Typographie : Poppins pour l’ensemble du site, des espaces connectés et des e-mails (titres en 600–700, texte en 400–500), auto-hébergées (aucun appel à Google Fonts, pour la confidentialité et la performance).
+Iconographie : jeu d’icônes linéaires cohérent (Lucide ou Remix Icon) ; icônes et visuels personnalisables par catégorie (réglage « Icon & Provider » d’EduLab).
+Photographie : scènes réelles de formation, d’accompagnement et de structures clientes (mutuelles, institutions, structures de santé) en Afrique de l’Ouest, chaleureuses et professionnelles ; pas de banques d’images génériques en premier plan.
+Animations : apparition au défilement, compteurs animés, carrousels, effet de parallaxe léger, micro-interactions sur les boutons et les cartes, transitions entre pages. Elles sont désactivées automatiquement si l’utilisateur a choisi « réduire les animations » (prefers-reduced-motion).
+Système de design : jetons (couleurs, typographies, espacements, rayons, ombres) centralisés et modifiables depuis l’administration ; une bibliothèque de composants Vue documentée, utilisée par le site, les espaces et le constructeur.
+Mode sombre pour les espaces connectés (Should) ; le site public reste en mode clair.
+6. Les cinq pages d’accueil
+EduLab propose cinq thèmes de page d’accueil (Default, E-learning, Digital Education, LMS Education, Kinder Garden), activables depuis Admin → Theme. La plateforme PRIME RISE reproduit ce principe : cinq modèles d’accueil complets, dont la structure s’inspire de ces thèmes et le contenu est adapté à l’offre PRIME RISE. Chaque modèle est une page du constructeur : l’administrateur choisit l’accueil actif, prévisualise les autres, puis peut modifier, dupliquer ou réorganiser chaque section.
+Note sur la reproduction : la structure, l’enchainement des sections et l’ergonomie des accueils EduLab peuvent être reproduits à l’identique. En revanche, les visuels, illustrations, textes et le code source d’EduLab appartiennent à leur éditeur : la plateforme utilise des visuels, textes et composants originaux.
+ID
+ | Exigence
+ | Priorité
+ | HOME-01
+ | Cinq modèles d’accueil fournis, entièrement construits en blocs éditables, avec contenus PRIME RISE réalistes.
+ | Must
+ | HOME-02
+ | Choix de l’accueil actif dans Admin → Apparence → Accueil ; prévisualisation de chaque modèle avant activation.
+ | Must
+ | HOME-03
+ | Chaque modèle peut être dupliqué pour créer une variante (campagne, saison, secteur).
+ | Must
+ | HOME-04
+ | Programmation d’un changement d’accueil à une date donnée (ex. ouverture des inscriptions d’une nouvelle cohorte).
+ | Could
+ | HOME-05
+ | Test A/B entre deux accueils avec répartition du trafic et mesure de conversion (rendez-vous, devis, inscriptions).
+ | Could
+ | 
+6.1 Accueil 1 « Institutionnel » (inspiré du thème Default)
+Modèle recommandé par défaut : il présente le cabinet, ses domaines et ses programmes, et convertit vers l’inscription et le devis.
+Héros plein écran : accroche « Élever l’expertise africaine en protection sociale », devise « Former • Accompagner • Transformer », sous-titre, deux boutons (Voir les certificats, Demander un devis), photo ou vidéo d’ambiance, badges « Ouagadougou • Bobo-Dioulasso • en ligne et en présentiel ».
+Bande des domaines : Mutualité sociale, Protection sociale et CSU, Comptabilité des mutuelles, Relations humaines, Accompagnement (icônes cliquables).
+Problématique : « Assurance, assistance, services sociaux : des mots qui circulent partout, souvent confondus », texte et visuel.
+Programmes certifiants : cartes des certificats en cours d’inscription (dates, créneaux GMT, conformité UEMOA, bouton d’inscription).
+Offres par secteur : une carte par secteur (mutuelles et unions, protection sociale et CSU, pharmacies et santé, entreprises).
+Services : sélection de services mis en avant (format, prix « à partir de » ou « sur devis »).
+Démarche en 5 étapes : frise horizontale animée.
+Chiffres clés : compteurs animés (17 ans d’expérience, formatrice depuis 2013, organisations accompagnées, personnes formées).
+Formules : cartes issues du configurateur d’offres, filtrées par secteur.
+Fondatrice : portrait, biographie courte, certification ICF en cours, citation.
+Résultats mesurés : indicateurs avant/après.
+Témoignages : carrousel.
+Prochaines cohortes et sessions : 3 dates à venir.
+Articles récents : 3 articles du blog.
+Bandeau d’appel final : « Premier entretien de cadrage offert » avec formulaire court et bouton WhatsApp.
+6.2 Accueil 2 « E-learning » (inspiré du thème E-learning)
+Centré sur le catalogue de formations en ligne et le parcours de l’apprenant.
+Héros avec barre de recherche de formations, catégories populaires en pastilles et visuel d’apprenant sur mobile.
+Catégories principales en tuiles avec nombre de formations.
+Formations populaires : carrousel de cartes (note, durée, niveau, prix, badge Gratuit ou Nouveau).
+Onglets « En ligne / En direct / En présentiel » filtrant une grille de formations.
+Mise en avant du prochain programme certifiant (ex. « Créer et faire agréer une mutuelle sociale »), avec compte à rebours jusqu’au démarrage de la cohorte.
+Comment ça marche : 4 étapes (choisir, s’inscrire, apprendre, obtenir son certificat).
+Formateurs : cartes de profils.
+Avis des apprenants.
+Offre organisations : « Formez toute votre équipe », avec le tarif de groupe.
+Application mobile web (PWA) : « Apprenez où que vous soyez ».
+Newsletter et pied de page.
+6.3 Accueil 3 « Digital Education » (inspiré du thème Digital Education)
+Style moderne et technologique : fond bleu marine avec dégradés or, effets de verre dépoli, visuels de tableaux de bord.
+Héros sombre avec titre animé (mots qui défilent : « mutualité », « protection sociale », « cohésion »), capture du tableau de bord d’impact en perspective.
+Bande de logos partenaires et clients (défilement continu).
+Fonctionnalités de la plateforme en grille asymétrique (bento) : cours en ligne, classes en direct, quiz, certificats vérifiables, suivi d’équipe, rapports d’impact.
+Tableau de bord d’impact : maquette interactive des indicateurs avant/après.
+Parcours IA (si le module CourseAI est actif) : « Décrivez votre objectif, recevez votre parcours » (ex. « devenir gestionnaire comptable de ma mutuelle »).
+Formules sous forme de tableau tarifaire.
+FAQ en accordéon.
+Appel final avec dégradé.
+6.4 Accueil 4 « Académie » (inspiré du thème LMS Education)
+Style d’école ou d’institut de formation, centré sur les programmes, l’agenda et la crédibilité académique.
+Héros « L’académie africaine de la protection sociale », en carrousel (certificats, accompagnement, relations humaines).
+Encarts d’accès rapide : Programmes, Agenda, Certificats, Espace organisation.
+Programmes phares : les trois certificats 2027 (PCMS, protection sociale et CSU, création et agrément de mutuelle).
+Agenda : calendrier des cohortes et des sessions avec inscription.
+Pourquoi nous choisir : 5 arguments (17 ans d’expérience, conformité UEMOA, double expertise protection sociale et relations humaines, sur mesure, résultats mesurés).
+Galerie photos et vidéos de sessions.
+Chiffres et accréditations.
+Actualités et événements.
+Formulaire de contact avec carte.
+6.5 Accueil 5 « Chaleureux » (inspiré du thème Kinder Garden)
+Le thème Kinder Garden d’EduLab vise la petite enfance. Pour PRIME RISE, il est transposé en un accueil humain et chaleureux : formes arrondies, couleurs or et bleu adoucies, illustrations, ton très accessible. Il convient à la communication sur les relations humaines, la cohésion d’équipe et le team building.
+Héros illustré (équipe souriante), accroche « Des équipes épanouies servent mieux leurs adhérents et leurs patients ».
+Nos valeurs en bulles : écoute, empathie, cohésion, excellence.
+Team building : photos d’ateliers et de jeux collaboratifs.
+Témoignages vidéo courts.
+Quiz ludique « Quel est le style d’accueil de votre équipe ? », qui mène à une demande de diagnostic.
+Agenda des prochains ateliers.
+Appel final « Offrez à votre équipe un moment qui la transforme ».
+7. Constructeur de pages
+Le constructeur permet de créer une page de zéro, comme avec WordPress et un éditeur visuel de type Elementor : on glisse des sections, des colonnes et des blocs, on règle leur contenu et leur style, on prévisualise sur ordinateur, tablette et mobile, puis on publie. EduLab ne propose pas cette fonction (ses pages d’atterrissage se modifient dans le code) : c’est un complément central du projet.
+7.1 Structure d’une page
+Page : titre, slug, langue, statut, modèle de mise en page (pleine largeur, avec barre latérale, page d’atterrissage sans en-tête ni pied de page), réglages SEO.
+Section : bande horizontale avec fond (couleur, dégradé, image, vidéo, motif), marges, largeur (contenue ou pleine), ancre, visibilité par appareil.
+Rangée et colonnes : grille de 1 à 6 colonnes, proportions réglables, réorganisation et empilement propres à chaque taille d’écran.
+Bloc : élément de contenu (texte, image, formation…) avec ses réglages Contenu, Style et Avancé.
+7.2 Exigences de l’éditeur
+ID
+ | Exigence
+ | Priorité
+ | PB-01
+ | Éditeur visuel en Vue 3 : canevas à gauche, panneau de réglages à droite, ajout de blocs par glisser-déposer depuis une bibliothèque avec recherche, édition directe du texte dans le canevas.
+ | Must
+ | PB-02
+ | Arbre de navigation (calques) pour sélectionner, renommer, masquer, verrouiller, déplacer sections et blocs.
+ | Must
+ | PB-03
+ | Copier, coller, dupliquer et supprimer une section ou un bloc ; copier-coller du style d’un bloc à un autre.
+ | Must
+ | PB-04
+ | Annuler et rétablir sans limite pendant la session ; sauvegarde automatique du brouillon toutes les 30 secondes et à chaque modification importante.
+ | Must
+ | PB-05
+ | Aperçu responsive (ordinateur, tablette, mobile) avec réglages propres à chaque taille d’écran (marges, tailles, alignement, visibilité).
+ | Must
+ | PB-06
+ | Statuts : brouillon, en relecture, programmé (date et heure de publication), publié, archivé ; lien de prévisualisation privé à durée limitée.
+ | Must
+ | PB-07
+ | Historique des révisions : comparaison et restauration de chaque version publiée, avec auteur et date.
+ | Must
+ | PB-08
+ | Verrou d’édition : si un autre utilisateur modifie la page, affichage d’un avertissement et passage en lecture seule.
+ | Must
+ | PB-09
+ | Modèles : enregistrer une page ou une section comme modèle réutilisable ; bibliothèque d’au moins 30 sections prêtes à l’emploi (héros, services, tarifs, témoignages, FAQ, appel à l’action, contact…).
+ | Must
+ | PB-10
+ | Sections globales : un bloc partagé (ex. bandeau d’appel) modifié une fois est mis à jour sur toutes les pages qui l’utilisent.
+ | Must
+ | PB-11
+ | Éditeur d’en-tête et de pied de page : plusieurs variantes, attribution par page ou par type de page.
+ | Should
+ | PB-12
+ | Styles globaux : jetons de design (couleurs, typographies, boutons, espacements) appliqués à tous les blocs, modifiables dans un panneau dédié.
+ | Must
+ | PB-13
+ | Multilingue : chaque page a une version par langue, avec possibilité de dupliquer la structure d’une langue à l’autre pour ne traduire que les textes.
+ | Must
+ | PB-14
+ | Panneau SEO par page : titre, méta-description, URL canonique, indexation (index/noindex), image et texte de partage Open Graph, données structurées, aperçu Google et réseaux sociaux, score indicatif.
+ | Must
+ | PB-15
+ | Import et export d’une page ou d’un modèle au format JSON (avec vérification du schéma à l’import).
+ | Should
+ | PB-16
+ | Animations par bloc (apparition, délai, durée) et effets au survol.
+ | Should
+ | PB-17
+ | Règles d’affichage conditionnel : visiteur connecté ou non, rôle, langue, plage de dates.
+ | Could
+ | PB-18
+ | Le rendu public est généré côté serveur (rendu serveur Inertia ou Blade) pour le référencement et la vitesse ; aucune dépendance de l’éditeur n’est chargée sur le site public.
+ | Must
+ | PB-19
+ | Droits : créer, modifier, publier et supprimer sont des permissions distinctes (un éditeur peut rédiger sans publier).
+ | Must
+ | 
+7.3 Bibliothèque de blocs
+Famille
+ | Blocs
+ | Base
+ | Titre, paragraphe (texte riche), bouton, groupe de boutons, icône, liste à icônes, séparateur, espaceur, citation, alerte
+ | Médias
+ | Image, galerie (grille, maçonnerie), carrousel, avant/après, vidéo (hébergement interne, YouTube, Vimeo), audio, carte, icônes animées Lottie
+ | Mise en valeur
+ | Héros, bandeau d’appel à l’action, compteurs animés, barres de progression, frise chronologique, étapes, onglets, accordéon, comparatif, tableau tarifaire, grille de fonctionnalités (bento), compte à rebours, défilement de logos
+ | Social
+ | Témoignages (grille ou carrousel), avis, réseaux sociaux, partage, bouton WhatsApp
+ | Dynamiques (requêtes)
+ | Liste de services, formations (filtres catégorie, niveau, mode, tri, nombre), packs, sessions à venir, formateurs, articles, catégories, FAQ par thème, témoignages filtrés, formules, chiffres clés calculés, plans d’abonnement
+ | Formulaires
+ | Formulaire personnalisé (constructeur, section 7.4), newsletter, contact, demande de devis, rendez-vous, recherche
+ | Avancé
+ | HTML personnalisé (réservé au super-administrateur, filtré et journalisé), intégration (iframe d’une liste blanche de domaines), code court (shortcode) d’un module
+ | 
+Chaque bloc déclare un schéma de réglages (onglets Contenu, Style et Avancé) : marges internes et externes, couleurs, typographie, bordures, ombres, arrière-plan, identifiant et classes CSS, visibilité par appareil, animation. Un module peut ajouter ses propres blocs en les déclarant dans un registre ; ils apparaissent dans la bibliothèque seulement si le module est actif.
+7.4 Constructeur de formulaires
+ID
+ | Exigence
+ | Priorité
+ | FORM-01
+ | Types de champs : texte, e-mail, téléphone (indicatif +226 par défaut), nombre, liste déroulante, cases à cocher, boutons radio, date, heure, zone de texte, fichier, consentement, champ caché, sélection de service ou de formule.
+ | Must
+ | FORM-02
+ | Validation par champ (obligatoire, format, longueur, taille et type de fichier) côté client et côté serveur.
+ | Must
+ | FORM-03
+ | Formulaires en plusieurs étapes avec barre de progression ; logique conditionnelle (afficher un champ selon une réponse).
+ | Should
+ | FORM-04
+ | Actions après envoi : enregistrer, notifier par e-mail une ou plusieurs adresses, envoyer un accusé de réception, créer un prospect dans le CRM (section 16), rediriger.
+ | Must
+ | FORM-05
+ | Protection anti-spam : champ piège (honeypot), délai minimal de saisie, limitation de débit, et captcha respectueux de la vie privée (Cloudflare Turnstile) activable.
+ | Must
+ | FORM-06
+ | Consultation des réponses, filtres, export CSV/Excel, suppression conforme à la politique de conservation.
+ | Must
+ | 
+7.5 Menus, médias et redirections
+ID
+ | Exigence
+ | Priorité
+ | CMS-01
+ | Gestionnaire de menus : plusieurs emplacements (principal, méga-menu, pied de page, mobile), éléments par glisser-déposer sur 3 niveaux, liens vers pages, catégories, formations ou URL, icônes et badges.
+ | Must
+ | CMS-02
+ | Médiathèque : téléversement multiple, dossiers, recherche, texte alternatif obligatoire pour les images, recadrage, génération automatique de formats WebP/AVIF et de tailles adaptées, suppression des métadonnées EXIF.
+ | Must
+ | CMS-03
+ | Gestionnaire de redirections 301/302 et suivi des erreurs 404 pour corriger les liens cassés.
+ | Must
+ | CMS-04
+ | Gestionnaire de pages hérité d’EduLab (Page Manager) : liste, création, modification, suppression avec corbeille et restauration.
+ | Must
+ | 
+7.6 Stockage et sécurité du constructeur
+Le contenu d’une page est stocké en JSON versionné (numéro de version du schéma, liste ordonnée de sections, de colonnes et de blocs avec leurs réglages). Les migrations de schéma sont automatiques lors des mises à jour.
+Chaque bloc est validé côté serveur selon son schéma ; tout texte riche est filtré par une liste blanche HTML (HTMLPurifier) avant enregistrement et avant affichage.
+Aucun JavaScript saisi par un utilisateur n’est exécuté, sauf dans le bloc HTML personnalisé réservé au super-administrateur, soumis à la politique de sécurité du contenu (CSP) et journalisé.
+Les révisions conservent l’auteur, la date et le différentiel ; leur durée de conservation est paramétrable (par défaut : 50 dernières révisions par page).
+8. LMS : catalogue, cours et apprentissage
+8.1 Référentiels
+ID
+ | Exigence
+ | Priorité
+ | LMS-REF-01
+ | Catégories de cours hiérarchiques (2 niveaux) : nom traduisible, slug, icône, image, couleur, description, ordre, statut, métadonnées SEO.
+ | Must
+ | LMS-REF-02
+ | Matières (Subject), niveaux (Level : ex. Débutant, Intermédiaire, Avancé), langues de cours, étiquettes (tags) créables à la volée depuis la fiche cours.
+ | Must
+ | LMS-REF-03
+ | Fournisseurs d’icônes et de réunions (Icon & Provider, Meeting Provider) : liste, création, modification, suppression.
+ | Must
+ | LMS-REF-04
+ | Pays, régions, villes et fuseaux horaires (section 13.3), utilisés pour les profils, les sessions et la facturation.
+ | Must
+ | LMS-REF-05
+ | Chaque référentiel propose recherche, tri, pagination, activation/désactivation, traduction et suppression avec contrôle d’usage (impossible de supprimer une catégorie utilisée sans réaffectation).
+ | Must
+ | 
+8.2 Création d’un cours (assistant en 8 étapes)
+L’assistant reprend les 8 phases d’EduLab (Admin → Course Manage → Add New). Chaque étape s’enregistre avec « Enregistrer et continuer » ; le bouton Modifier de la liste ramène aux mêmes phases. Les étapes sont aussi accessibles par onglets.
+Étape
+ | Champs et réglages
+ | Règles
+ | 1. Informations de base
+ | Titre ; slug (auto, modifiable) ; catégorie ; matière ; formateur principal et co-formateurs ; organisation propriétaire ; niveau ; langue ; fuseau horaire ; durée annoncée ; mode (en ligne autonome, en direct, présentiel, hybride – complément) ; résumé ; description longue (éditeur riche) ; vignette ; vidéo de présentation
+ | Titre 5 à 150 caractères ; vignette JPG/PNG/WebP 2 Mo max, ratio 16:9 ; description filtrée (liste blanche HTML)
+ | 2. Curriculum
+ | Chapitres et leçons (section 8.3)
+ | Au moins un chapitre et une leçon pour publier
+ | 3. Informations complémentaires
+ | FAQ du cours (questions/réponses ordonnées) ; objectifs (ce que vous apprendrez) ; prérequis ; étiquettes (recherche, ajout d’une nouvelle étiquette)
+ | Listes réordonnables
+ | 4. Tarification
+ | Prix ; prix remisé (facultatif) ; période de remise (début et fin) ; tarif de groupe (complément : prix unitaire à partir de N inscrits)
+ | Prix remisé < prix ; remise appliquée uniquement pendant la période ; montants en FCFA entiers
+ | 5. Médias
+ | Vignette du cours ; aperçu (vidéo ou image)
+ | Formats et poids contrôlés
+ | 6. Tableau d’annonces
+ | Annonces envoyées aux acheteurs et aux inscrits : titre, message, date de publication, envoi par e-mail ou non
+ | Notification in-app et e-mail aux inscrits
+ | 7. Réglages
+ | Jours d’accès (durée de validité après inscription, vide = illimité) ; nombre de places ; support activé ; certificat activé ; formulaire d’inscription personnalisé ; inclus dans l’abonnement ; liste d’attente ; à venir ; cours gratuit ; téléchargeable
+ | Voir règles 8.8
+ | 8. Terminer
+ | Récapitulatif, contrôles de complétude, choix du statut (brouillon, soumis pour validation, publié), SEO (titre, description, image de partage)
+ | Retour à la liste des cours
+ | 
+ID
+ | Exigence
+ | Priorité
+ | LMS-CRS-01
+ | Liste des cours avec recherche, filtres (catégorie, formateur, organisation, statut, mode, gratuit/payant) et actions groupées.
+ | Must
+ | LMS-CRS-02
+ | Cycle de vie EduLab : supprimer = mise en corbeille après confirmation ; onglet Corbeille ; restaurer (et republier) ; suppression définitive après confirmation.
+ | Must
+ | LMS-CRS-03
+ | Flux de validation (complément) : un cours créé par un formateur ou une organisation peut exiger l’approbation de l’administrateur avant publication (réglage), avec commentaire de refus.
+ | Should
+ | LMS-CRS-04
+ | Duplication d’un cours complet (curriculum, quiz, réglages) pour créer une nouvelle session ou une variante.
+ | Should
+ | LMS-CRS-05
+ | Traduction des champs textuels du cours dans chaque langue active.
+ | Must
+ | LMS-CRS-06
+ | Prévisualisation du cours comme un apprenant, sans inscription.
+ | Must
+ | 
+8.3 Curriculum : chapitres et leçons
+ID
+ | Exigence
+ | Priorité
+ | LMS-CUR-01
+ | Liste des chapitres d’un cours ; ajout (titre, description courte, statut) ; modification ; réorganisation par glisser-déposer (bouton Sortable d’EduLab).
+ | Must
+ | LMS-CUR-02
+ | Suppression d’un chapitre après confirmation, qui supprime définitivement ses leçons (comportement EduLab), avec avertissement indiquant le nombre de leçons, de quiz et de soumissions concernés.
+ | Must
+ | LMS-CUR-03
+ | Ajout d’une leçon par une liste déroulante des types : Vidéo, Lecture, Supplément, Devoir, Quiz (types EduLab), plus Classe en direct si le module LiveClass est actif.
+ | Must
+ | LMS-CUR-04
+ | Réorganisation des leçons par glisser-déposer, y compris d’un chapitre à un autre ; suppression définitive après confirmation.
+ | Must
+ | LMS-CUR-05
+ | Leçon en aperçu gratuit, visible sans achat (complément).
+ | Must
+ | LMS-CUR-06
+ | Diffusion progressive (drip) : leçon disponible X jours après l’inscription ou à une date fixe (complément).
+ | Should
+ | LMS-CUR-07
+ | Progression séquentielle facultative : une leçon se débloque quand la précédente est terminée ou le quiz réussi (complément).
+ | Should
+ | 
+Champs par type de leçon (complément : non décrits dans EduLab)
+Type
+ | Champs
+ | Commun
+ | Titre, résumé, durée estimée, aperçu gratuit, obligatoire pour l’achèvement, ressources jointes, date de disponibilité
+ | Vidéo
+ | Source : téléversement (transcodage en HLS multi-débits 240p à 1080p), YouTube, Vimeo, URL externe ; vignette ; sous-titres (VTT, plusieurs langues) ; chapitrage ; seuil de visionnage pour l’achèvement (90 % par défaut) ; téléchargement autorisé ou non
+ | Lecture
+ | Contenu en texte riche (titres, listes, tableaux, images, encadrés, citations, code, formules), temps de lecture calculé ; bouton « Marquer comme terminé »
+ | Supplément
+ | Fichiers (PDF, DOCX, PPTX, XLSX, images, audio ; 50 Mo max par fichier, paramétrable) et liens externes ; aperçu PDF intégré ; téléchargement selon le réglage « téléchargeable » du cours
+ | Devoir
+ | Voir section 9.2
+ | Quiz
+ | Voir section 9.1
+ | Classe en direct
+ | Séance liée du module LiveClass (section 15.1), rediffusion publiée comme leçon vidéo après la séance
+ | 
+8.4 Packs de cours (bundles)
+ID
+ | Exigence
+ | Priorité
+ | LMS-BDL-01
+ | Création d’un pack : titre, description, vignette, sélection de cours, prix, prix remisé, période de remise, statut, SEO ; disponible pour l’administrateur, l’organisation et le formateur (sur ses cours).
+ | Must
+ | LMS-BDL-02
+ | L’achat d’un pack inscrit l’apprenant à tous ses cours ; un cours déjà possédé est signalé et déduit au prorata (réglage).
+ | Should
+ | LMS-BDL-03
+ | Page publique du pack avec économie réalisée et liste des cours.
+ | Must
+ | 
+8.5 Page publique d’un cours
+En-tête : titre, résumé, note moyenne et nombre d’avis, nombre d’inscrits, formateur, dernière mise à jour, langue, niveau, mode.
+Encart d’achat fixe : vidéo de présentation, prix et prix remisé avec compte à rebours de fin de remise, boutons Ajouter au panier, Acheter maintenant, S’inscrire gratuitement ou Rejoindre la liste d’attente, places restantes, ce que comprend le cours (durée, leçons, ressources, certificat, support, accès), coupon, partage, liste de souhaits.
+Objectifs, prérequis, description, curriculum en accordéon avec durées et leçons en aperçu, profil du formateur, avis avec répartition des notes, FAQ, cours similaires, sessions à venir pour les cours en présentiel.
+Données structurées schema.org Course et Review.
+8.6 Catalogue et recherche
+ID
+ | Exigence
+ | Priorité
+ | LMS-CAT-01
+ | Catalogue en grille ou en liste, avec filtres combinables : catégorie, matière, niveau, langue, mode (en ligne, en direct, présentiel), prix (gratuit, payant, fourchette), note, durée, formateur, ville pour le présentiel.
+ | Must
+ | LMS-CAT-02
+ | Tri : pertinence, plus récents, plus populaires, mieux notés, prix croissant ou décroissant.
+ | Must
+ | LMS-CAT-03
+ | Recherche plein texte tolérante aux fautes et aux accents, avec suggestions instantanées (moteur Meilisearch via Laravel Scout).
+ | Should
+ | LMS-CAT-04
+ | Pagination ou chargement progressif ; filtres conservés dans l’URL (partage et référencement).
+ | Must
+ | 
+8.7 Lecteur de cours
+ID
+ | Exigence
+ | Priorité
+ | LMS-PLY-01
+ | Page Mes formations : formations en cours, terminées, à venir et expirées, avec barre de progression et bouton Reprendre.
+ | Must
+ | LMS-PLY-02
+ | Lecteur avec curriculum en barre latérale (état de chaque leçon : non commencée, en cours, terminée, verrouillée), navigation précédent/suivant, reprise exacte à la dernière position vidéo.
+ | Must
+ | LMS-PLY-03
+ | Onglets sous le contenu : Aperçu, Ressources, Notes personnelles horodatées, Questions-réponses (support de cours), Annonces.
+ | Must
+ | LMS-PLY-04
+ | Suivi de progression côté serveur : temps de visionnage réel (pas de simple saut à la fin), achèvement selon les règles du type de leçon.
+ | Must
+ | LMS-PLY-05
+ | Lecture vidéo adaptative selon le débit, vitesse de lecture réglable, sous-titres, mode économie de données (qualité basse par défaut sur réseau mobile).
+ | Must
+ | LMS-PLY-06
+ | Protection des vidéos : URL signées à durée limitée, pas de lien direct de téléchargement, filigrane dynamique avec l’e-mail de l’apprenant.
+ | Should
+ | LMS-PLY-07
+ | Utilisation en mode mobile (PWA) avec téléchargement hors ligne des leçons de lecture et des PDF autorisés.
+ | Could
+ | 
+8.8 Inscriptions et accès
+ID
+ | Exigence
+ | Priorité
+ | LMS-ENR-01
+ | Modes d’inscription : achat, cours gratuit, inscription manuelle par l’administrateur (e-mail « enrollment_manual »), inscription en masse par une organisation (import CSV ou sélection de ses membres), pack, abonnement (module Subscription).
+ | Must
+ | LMS-ENR-02
+ | Jours d’accès : l’accès expire N jours après l’inscription ; rappel par e-mail 7 jours avant ; possibilité de prolongation payante (complément).
+ | Must
+ | LMS-ENR-03
+ | Nombre de places : inscription bloquée une fois la capacité atteinte ; si la liste d’attente est active, inscription en file avec notification automatique quand une place se libère (délai de 48 h pour confirmer).
+ | Must
+ | LMS-ENR-04
+ | Cours « à venir » : page visible, préinscription ou alerte de lancement, achat impossible avant la date d’ouverture (ou prévente si activée).
+ | Must
+ | LMS-ENR-05
+ | Formulaire d’inscription personnalisé (Has Course Form) : questions configurables (fonction, organisation, type de structure, pays, objectifs) remplies avant l’accès, réponses visibles par le formateur.
+ | Must
+ | LMS-ENR-06
+ | Historique des inscriptions de l’apprenant (Enrollment history) et de l’administrateur, avec source (achat, manuel, organisation…).
+ | Must
+ | 
+8.9 Avis et liste de souhaits
+ID
+ | Exigence
+ | Priorité
+ | LMS-REV-01
+ | Avis (note de 1 à 5 et commentaire) réservés aux inscrits ayant suivi au moins 20 % du cours ; un avis par cours, modifiable.
+ | Must
+ | LMS-REV-02
+ | Modération : publication automatique ou après validation (réglage), signalement, réponse publique du formateur.
+ | Must
+ | LMS-REV-03
+ | Liste de souhaits avec alerte de baisse de prix.
+ | Should
+ | LMS-REV-04
+ | Témoignages (Testimonial Manage) distincts des avis : nom, fonction, organisation, pays, photo, note, texte, vidéo facultative, ordre, statut ; utilisés par les blocs du site.
+ | Must
+ | 
+9. Évaluations, progression et certificats
+9.1 Quiz
+Repris d’EduLab : un quiz est une leçon de type Quiz (Cours → Curriculum → Leçon). Les quiz créés apparaissent dans une liste ; les questions s’ajoutent, se consultent (Question View), se modifient, se réordonnent et se suppriment définitivement après confirmation. Les réglages du quiz, absents de la documentation EduLab, sont complétés ci-dessous.
+Réglage du quiz
+ | Valeurs
+ | Instructions
+ | Texte riche affiché avant de commencer
+ | Durée limite
+ | Aucune ou N minutes ; chronomètre affiché ; envoi automatique à échéance ; temps calculé côté serveur
+ | Note de passage
+ | Pourcentage (70 % par défaut)
+ | Tentatives
+ | Illimitées ou N ; délai entre deux tentatives ; note retenue (meilleure, dernière, moyenne)
+ | Ordre
+ | Questions et réponses mélangées ou non ; tirage aléatoire de N questions dans une banque
+ | Affichage
+ | Une question par page ou toutes ; navigation libre ou linéaire
+ | Correction
+ | Résultat immédiat ou différé ; afficher les bonnes réponses (jamais, après réussite, après la dernière tentative) ; explications par question
+ | Effet
+ | Obligatoire pour l’achèvement du cours ; déverrouille la suite ; compte pour le certificat
+ | 
+Type de question
+ | Origine
+ | Comportement
+ | Choix unique
+ | EduLab
+ | Plusieurs réponses, une seule correcte
+ | Choix multiple
+ | EduLab
+ | Plusieurs réponses correctes ; notation tout-ou-rien ou partielle (réglage)
+ | Texte à trous
+ | EduLab
+ | Un ou plusieurs trous ; réponses acceptées multiples ; insensible à la casse et aux accents (réglage)
+ | Vrai / Faux
+ | Complément
+ | Variante du choix unique
+ | Réponse courte
+ | Complément
+ | Correction automatique par liste de réponses, sinon manuelle
+ | Association
+ | Complément
+ | Relier des paires (ex. terme et définition, compte et opération)
+ | Mise en ordre
+ | Complément
+ | Remettre des étapes dans l’ordre (ex. circuit de traitement d’une réclamation)
+ | Réponse libre
+ | Complément
+ | Correction manuelle par le formateur avec commentaire
+ | Mise en situation
+ | Complément
+ | Scénario (texte, image ou vidéo) suivi d’une question à choix
+ | 
+ID
+ | Exigence
+ | Priorité
+ | QZ-01
+ | Chaque question : énoncé riche, média facultatif, points, explication, catégorie de banque de questions, difficulté.
+ | Must
+ | QZ-02
+ | Les bonnes réponses ne sont jamais envoyées au navigateur avant correction ; la notation est faite uniquement côté serveur.
+ | Must
+ | QZ-03
+ | Pages Quiz du formateur et de l’organisation : tentatives par apprenant, scores, taux de réussite par question (repérer les questions mal comprises), correction manuelle des réponses libres.
+ | Must
+ | QZ-04
+ | Page Quiz de l’apprenant : quiz disponibles, tentatives, notes, statut réussi/échoué, revue de la copie selon les réglages.
+ | Must
+ | QZ-05
+ | Import et export des questions (CSV ou Excel, modèle fourni) ; import des questions générées par CourseAI.
+ | Should
+ | 
+9.2 Devoirs
+EduLab décrit côté formateur : la liste des devoirs de ses cours, la liste des apprenants concernés (View All), la consultation du résultat (View Result), le fichier déposé et la saisie d’une note. Le reste est complété.
+ID
+ | Exigence
+ | Priorité
+ | ASG-01
+ | Champs : titre, consignes riches, pièces jointes, date limite, note maximale, note de passage, types de fichiers autorisés, taille maximale, nombre de fichiers, réponse texte autorisée ou non.
+ | Must
+ | ASG-02
+ | Remise par l’apprenant depuis le lecteur : fichiers et/ou texte, accusé de réception, possibilité de remplacer avant la date limite.
+ | Must
+ | ASG-03
+ | Statuts : à faire, remis, en retard, corrigé, à refaire. Remise en retard autorisée ou non, avec pénalité paramétrable.
+ | Must
+ | ASG-04
+ | Correction : note, commentaire, fichier annoté en retour, grille d’évaluation (critères et barèmes) facultative ; demande de nouvelle remise.
+ | Must
+ | ASG-05
+ | Notification à l’apprenant à la correction ; rappel automatique 48 h avant la date limite.
+ | Must
+ | ASG-06
+ | Les fichiers déposés sont analysés par l’antivirus et stockés sur un disque privé (section 20.6).
+ | Must
+ | 
+9.3 Progression et achèvement
+ID
+ | Exigence
+ | Priorité
+ | PRG-01
+ | Un cours est terminé quand toutes les leçons obligatoires sont terminées, les quiz obligatoires réussis, les devoirs obligatoires validés et, pour les classes en direct, la présence minimale atteinte (70 % par défaut, règle LiveClass).
+ | Must
+ | PRG-02
+ | Les événements lms.topic.completed et lms.course.completed sont émis pour déclencher certificats, badges, e-mails et indicateurs.
+ | Must
+ | PRG-03
+ | Relevé de progression exportable (PDF/Excel) par apprenant, par cours et par organisation.
+ | Must
+ | 
+9.4 Badges et gamification (complément)
+ID
+ | Exigence
+ | Priorité
+ | GAM-01
+ | Badges attribués selon des critères (premier cours terminé, 5 quiz réussis, assiduité en direct) ; événement lms.badge.evaluate repris de LiveClass.
+ | Could
+ | GAM-02
+ | Points et classement par organisation (désactivable), pour stimuler les équipes d’une même organisation.
+ | Could
+ | 
+9.5 Certificats et attestations
+EduLab permet de choisir un modèle de certificat (Admin → Certificate) parmi deux modèles, et envoie l’e-mail « certificate_issued » avec le lien {certificate_url}. La plateforme complète avec un éditeur et un registre vérifiable.
+ID
+ | Exigence
+ | Priorité
+ | CRT-01
+ | Plusieurs modèles (au moins 3 fournis aux couleurs PRIME RISE : certificat, attestation de formation, attestation de présence) ; modèle par défaut et modèle par cours.
+ | Must
+ | CRT-02
+ | Éditeur visuel de modèle : fond, logo, signature numérisée, cachet, orientation (A4 paysage ou portrait), zones de texte positionnables.
+ | Must
+ | CRT-03
+ | Variables : {student_name}, {course_name}, {completion_date}, {hours}, {instructor_name}, {organization_name}, {grade}, {certificate_id}, {issue_date}, {qr_code}, {site_name}.
+ | Must
+ | CRT-04
+ | Génération automatique en PDF à l’achèvement (si le cours a le certificat activé), stockage, téléchargement depuis l’espace apprenant, e-mail de délivrance.
+ | Must
+ | CRT-05
+ | Numéro unique non devinable et QR code renvoyant à la page publique /verifier/{code} (nom, formation, date, statut valide ou révoqué) ; aucune autre donnée personnelle exposée.
+ | Must
+ | CRT-06
+ | Révocation et réémission par l’administrateur, avec motif journalisé.
+ | Must
+ | CRT-07
+ | Attestations de présence pour les sessions en présentiel, générées depuis la feuille d’émargement (section 16.6).
+ | Must
+ | CRT-08
+ | Partage du certificat sur LinkedIn (ajout à la section Licences et certifications).
+ | Should
+ | 
+10. E-commerce et paiements
+10.1 Panier et commande
+ID
+ | Exigence
+ | Priorité
+ | ECO-01
+ | Panier : ajout de cours, packs, places de session et plans d’abonnement ; quantité pour les achats de groupe par une organisation ; sauvegarde du panier pour l’utilisateur connecté.
+ | Must
+ | ECO-02
+ | Passage en caisse : connexion ou création de compte intégrée, coordonnées de facturation (nom, organisation, IFU facultatif, adresse, ville, pays), coupon, choix du moyen de paiement, acceptation des CGV.
+ | Must
+ | ECO-03
+ | Le prix est toujours recalculé côté serveur (remises, coupons, taxes) ; aucune valeur du navigateur n’est prise en compte.
+ | Must
+ | ECO-04
+ | Statuts de commande : en attente, en attente de preuve (virement), payée, partiellement payée (échéancier), échouée, annulée, remboursée, partiellement remboursée.
+ | Must
+ | ECO-05
+ | Inscription automatique aux cours dès la confirmation du paiement par le prestataire (webhook vérifié), jamais sur simple retour du navigateur.
+ | Must
+ | ECO-06
+ | Remboursement total ou partiel avec retrait de l’accès, avoir et écriture comptable.
+ | Must
+ | 
+10.2 Coupons
+Repris d’EduLab (Coupon Manage) puis complété.
+ID
+ | Exigence
+ | Priorité
+ | CPN-01
+ | Portée du coupon : global, par catégorie ou par cours (sélection multiple).
+ | Must
+ | CPN-02
+ | Type de remise : pourcentage ou montant fixe.
+ | Must
+ | CPN-03
+ | Nombre maximal d’utilisations par apprenant (Max Usable Time) ; montant minimal de commande ; date d’expiration ; statut actif/inactif.
+ | Must
+ | CPN-04
+ | Compléments : code personnalisé ou généré, plafond global d’utilisations, date de début, remise maximale pour un pourcentage, cumul interdit par défaut, réservation à une organisation ou à des utilisateurs, statistiques d’usage.
+ | Should
+ | CPN-05
+ | Remises automatiques sans code, définies par règle (portée : secteur, formule, programme ou cohorte) : remise par volume (ex. 10 % dès 3 établissements d’un même réseau), tarif de groupe à partir de N inscrits d’une même organisation, tarif anticipé avant une date.
+ | Must
+ | CPN-06
+ | Suppression définitive après confirmation (comportement EduLab), sauf si le coupon a déjà été utilisé : il est alors archivé pour conserver l’historique.
+ | Must
+ | 
+10.3 Moyens de paiement
+EduLab gère les moyens de paiement dans Admin → Payment Method (activation par interrupteur, modification, suppression). Le module Tenanta liste Stripe, PayPal, Razorpay, Paystack, PayU, Xendit et le virement. Pour le Burkina Faso, la priorité est le paiement mobile.
+Moyen
+ | Mise en œuvre
+ | Priorité
+ | Orange Money Burkina
+ | Via un agrégateur agréé (ex. CinetPay, PayDunya, FedaPay, Ligdicash) ou l’API marchande Orange ; choix à arrêter (section 24)
+ | Must
+ | Moov Money Burkina
+ | Via le même agrégateur
+ | Should
+ | Virement bancaire
+ | Coordonnées affichées, dépôt de la preuve de paiement, validation ou refus par l’administrateur (Complete Payment / Fail Payment, comme dans Tenanta)
+ | Must
+ | Carte bancaire
+ | Via l’agrégateur ou Stripe (page de paiement hébergée)
+ | Should
+ | PayPal
+ | Pour les participants à l’étranger
+ | Could
+ | Espèces ou chèque
+ | Enregistrement manuel d’un encaissement par un comptable, avec reçu
+ | Should
+ | 
+ID
+ | Exigence
+ | Priorité
+ | PAY-01
+ | Architecture par pilotes : une interface commune (initier, vérifier, rembourser, traiter un webhook) et un pilote par prestataire ; activation, mode test ou production et clés saisies dans l’administration, chiffrées en base.
+ | Must
+ | PAY-02
+ | Webhooks : vérification de signature, idempotence (un même événement ne crédite qu’une fois), journal des événements, rejeu manuel, réconciliation quotidienne automatique des paiements en attente.
+ | Must
+ | PAY-03
+ | Aucune donnée de carte stockée ni transmise par nos serveurs (paiement hébergé chez le prestataire).
+ | Must
+ | PAY-04
+ | Échéanciers : 50 % à la signature et 50 % à la fin ; paiement en 3 fois (formule Excellence) ; échéances datées, rappels automatiques, lien de paiement par échéance, statut par échéance.
+ | Must
+ | PAY-05
+ | Devise FCFA (XOF) par défaut, sans décimales, format « 250 000 FCFA » ; multi-devises (EUR, USD) avec taux paramétrable.
+ | Must / Could
+ | 
+10.4 Factures et fiscalité
+ID
+ | Exigence
+ | Priorité
+ | INV-01
+ | Facture PDF générée à chaque paiement : numérotation séquentielle continue par année (ex. PRA-2027-00042), mentions légales de l’entreprise (raison sociale, adresse, IFU, RCCM, régime fiscal), montants HT, taxe, TTC.
+ | Must
+ | INV-02
+ | Taux de taxe paramétrable (TVA du Burkina Faso, taux à confirmer par le comptable), par produit ou global ; mention d’exonération si applicable.
+ | Must
+ | INV-03
+ | Factures d’acompte et de solde pour les échéanciers ; avoirs pour les remboursements ; aucune facture émise ne peut être modifiée ni supprimée.
+ | Must
+ | INV-04
+ | Téléchargement par le client dans son espace ; export comptable CSV/Excel par période.
+ | Must
+ | 
+10.5 Rapports de revenus
+ID
+ | Exigence
+ | Priorité
+ | REP-01
+ | Rapport de revenus de l’administrateur (Admin Revenue Report) : chiffre d’affaires par période, par cours, par service, par formateur, par moyen de paiement, par ville ; remises accordées ; remboursements ; graphiques et export.
+ | Must
+ | REP-02
+ | Ventes du formateur sur ses cours ; commission des formateurs externes paramétrable (pourcentage par formateur ou par cours) avec relevé mensuel.
+ | Should
+ | REP-03
+ | Tableau des impayés et des échéances à venir.
+ | Must
+ | 
+11. Espaces et tableaux de bord par rôle
+11.1 Administration
+Menu
+ | Contenu (reprise EduLab et compléments)
+ | Tableau de bord
+ | Indicateurs : chiffre d’affaires, inscriptions, apprenants actifs, taux d’achèvement, demandes de devis, missions en cours, tickets ouverts ; top 10 catégories et top 10 cours ; activité récente ; bouton Optimiser le cache
+ | Localisation
+ | Langues, pays, régions, villes, fuseaux horaires, icônes et fournisseurs
+ | Gestion des cours
+ | Catégories, matières, niveaux, fournisseurs de réunion, cours, curriculum, leçons, quiz, packs, sessions
+ | Utilisateurs
+ | Apprenants, organisations, formateurs (approbation des comptes formateurs, e-mail « instructor_approved ») ; chaque liste avec activation, création, modification, fiche, corbeille, restauration, suppression définitive
+ | Personnel
+ | Permissions, rôles, utilisateurs du personnel
+ | Commerce
+ | Commandes, paiements, coupons, factures, échéanciers, rapports de revenus, moyens de paiement et réglages
+ | Contenus
+ | Pages (constructeur), menus, médiathèque, blog et catégories, FAQ, témoignages, tableau d’annonces, certificats, formulaires et réponses, redirections
+ | Métier PRIME RISE
+ | Prospects et devis, clients, missions, diagnostics, visites mystère, coaching, chartes, indicateurs d’impact (section 16)
+ | Support
+ | Tickets (plateforme et cours), catégories de support, modèles de réponse
+ | Apparence
+ | Thèmes et accueil actif, réglages du thème (général, logos, cookies, chat Tawk, réseaux sociaux, accueil, pied de page), styles globaux
+ | Paramètres
+ | Général, logos, SMTP, modèles d’e-mail, notifications, stockage, SEO, sécurité, intégrations, clés d’API, sauvegardes
+ | Modules
+ | Gestionnaire de modules (section 14)
+ | Système
+ | Journal d’audit, journal des e-mails, files d’attente, tâches planifiées, état de santé de l’application
+ | 
+11.2 Espace organisation (client B2B)
+Menu
+ | Contenu
+ | Tableau de bord
+ | Collaborateurs inscrits, progression moyenne, certificats obtenus, séances à venir, indicateurs d’impact de l’organisation, factures à régler
+ | Formateurs
+ | Gestion des formateurs internes de l’organisation (création, invitation, activation)
+ | Cours
+ | Cours, curriculum, leçons, quiz, packs propres à l’organisation (formations internes)
+ | Apprenants
+ | Collaborateurs : invitation par e-mail ou import CSV, groupes (services, sites, fonctions), affectation de formations, suivi individuel, relances
+ | Mes accompagnements
+ | Missions, étapes, documents (rapports de diagnostic, charte, plan d’action), devis, factures, échéances
+ | Communication
+ | Tableau d’annonces vers ses apprenants, notifications, tickets de support
+ | Multi-sites
+ | Pour un réseau ou une union : plusieurs sites ou structures rattachés (mutuelles d’une union, officines d’un groupement…), tableaux de bord consolidés et par site (complément)
+ | 
+11.3 Espace formateur
+Menu
+ | Contenu
+ | Tableau de bord
+ | Inscrits, revenus de ses cours, note moyenne, devoirs à corriger, questions sans réponse, prochaines séances
+ | Cours
+ | Ses cours, curriculum, leçons, quiz, packs (création selon ses droits)
+ | Apprenants
+ | Inscrits à ses cours, progression, résultats
+ | Quiz et devoirs
+ | Tentatives, corrections, notes
+ | Classes en direct
+ | Planification et animation (module LiveClass)
+ | Coaching
+ | Séances, objectifs, comptes rendus confidentiels (module métier)
+ | Communication
+ | Tableau d’annonces, notifications, support étudiant (questions sur les cours), tickets
+ | Profil public
+ | Photo, biographie, spécialités, réseaux sociaux
+ | 
+11.4 Espace apprenant
+Menu
+ | Contenu
+ | Tableau de bord
+ | Formations en cours, prochaine étape, séances à venir, derniers certificats, annonces
+ | Mes formations
+ | Lecteur de cours, progression, historique des inscriptions
+ | Quiz et devoirs
+ | Résultats, remises, retours
+ | Certificats
+ | Téléchargement, partage, lien de vérification
+ | Achats
+ | Commandes, factures, échéances, liste de souhaits
+ | Support
+ | Tickets (plateforme ou cours), questions-réponses de cours
+ | Notifications
+ | Centre de notifications et préférences
+ | Outils IA
+ | Parcours d’apprentissage personnalisé (module CourseAI)
+ | Profil et sécurité
+ | Informations, photo (modifiable et supprimable), mot de passe, 2FA, sessions actives, export et suppression de mes données
+ | 
+12. Communication, notifications et support
+12.1 Notifications
+ID
+ | Exigence
+ | Priorité
+ | NTF-01
+ | Centre de notifications dans chaque espace (cloche, compteur, marquer comme lu), mis à jour en temps réel par WebSocket (Laravel Reverb).
+ | Must
+ | NTF-02
+ | Canaux : in-app, e-mail, WhatsApp ou SMS (via un fournisseur à choisir) pour les rappels de séance et les échéances de paiement.
+ | Must / Should
+ | NTF-03
+ | Préférences par utilisateur et par type de notification ; les notifications de sécurité et de facturation ne sont pas désactivables.
+ | Must
+ | NTF-04
+ | Page Notifications de l’administration : envoi d’une notification à un rôle, une organisation, un cours ou une liste d’utilisateurs, immédiatement ou à une date programmée.
+ | Must
+ | NTF-05
+ | Tous les envois passent par la file d’attente (jamais en synchrone), avec 3 nouvelles tentatives et journal d’envoi.
+ | Must
+ | 
+12.2 E-mails transactionnels
+Modèles modifiables dans Admin → Email Template (sujet et corps en éditeur riche, par langue), avec les variables d’EduLab ({student_name}, {instructor_name}, {course_name}, {amount}, {site_name}, {site_url}, {login_url}, {reset_url}, {certificate_url}) et des variables supplémentaires.
+Modèle
+ | Origine
+ | Déclencheur
+ | registration_welcome
+ | EduLab
+ | Inscription d’un nouvel utilisateur
+ | password_reset
+ | EduLab
+ | Demande de réinitialisation du mot de passe (lien valable 60 min)
+ | enrollment_confirmation / enrollment_manual
+ | EduLab
+ | Inscription par achat / inscription manuelle
+ | payment_success / payment_failed
+ | EduLab
+ | Résultat d’un paiement
+ | certificate_issued
+ | EduLab
+ | Délivrance d’un certificat
+ | support_ticket_created / support_ticket_replied
+ | EduLab
+ | Création et réponse de ticket
+ | instructor_approved
+ | EduLab
+ | Approbation d’un compte formateur
+ | email_verification, new_device_login, 2fa_enabled
+ | Complément
+ | Sécurité du compte
+ | access_expiring, waitlist_available, course_launched
+ | Complément
+ | Accès et inscriptions
+ | assignment_graded, quiz_result, assignment_due
+ | Complément
+ | Évaluations
+ | session_reminder (J-1 et H-1), session_cancelled
+ | Complément
+ | Sessions et classes en direct
+ | quote_sent, quote_accepted, installment_due, invoice_issued
+ | Complément
+ | Devis et facturation
+ | appointment_confirmed
+ | Complément
+ | Rendez-vous de cadrage
+ | 
+ID
+ | Exigence
+ | Priorité
+ | MAIL-01
+ | Paramètres SMTP (pilote, hôte, port, chiffrement, identifiant, mot de passe chiffré), bouton « Envoyer un e-mail de test » ; prise en charge d’un service transactionnel (Mailgun, recommandé par EduLab, ou Brevo, Postmark, Amazon SES).
+ | Must
+ | MAIL-02
+ | Mise en page commune aux couleurs de la marque, version texte, lien de désinscription pour les e-mails non transactionnels.
+ | Must
+ | MAIL-03
+ | Configuration SPF, DKIM et DMARC du domaine d’envoi documentée et vérifiée avant la mise en production.
+ | Must
+ | MAIL-04
+ | Journal des e-mails envoyés (destinataire, modèle, statut, date), sans stocker les liens sensibles en clair.
+ | Should
+ | 
+12.3 Tableau d’annonces (Notice Board)
+ID
+ | Exigence
+ | Priorité
+ | NTB-01
+ | Annonces globales (administration), par organisation, par formateur et par cours : titre, message, pièce jointe, public cible, date de publication et d’expiration, envoi par e-mail facultatif.
+ | Must
+ | NTB-02
+ | Affichage dans le tableau de bord des destinataires, avec statut lu/non lu.
+ | Must
+ | 
+12.4 Tickets de support et questions de cours
+ID
+ | Exigence
+ | Priorité
+ | SUP-01
+ | Deux familles reprises d’EduLab : support plateforme (avec catégories de support) et support de cours (adressé au formateur du cours choisi).
+ | Must
+ | SUP-02
+ | Création (Add New) : type, catégorie ou cours, sujet, message, pièces jointes, priorité ; consultation des réponses (View) ; fermeture par le demandeur.
+ | Must
+ | SUP-03
+ | Statuts : ouvert, en attente de réponse client, répondu, fermé ; réouverture possible sous 7 jours ; fermeture automatique après 7 jours sans réponse du client.
+ | Must
+ | SUP-04
+ | Affectation à un membre du personnel, notes internes invisibles du client, modèles de réponse, délai de première réponse mesuré.
+ | Should
+ | SUP-05
+ | Questions-réponses dans le lecteur de cours (Student Support côté formateur) : question liée à une leçon, réponses du formateur et des autres apprenants, votes, question marquée résolue.
+ | Must
+ | 
+13. Contenus, localisation et paramètres
+13.1 Blog
+ID
+ | Exigence
+ | Priorité
+ | BLG-01
+ | Articles : titre, slug, image à la une, extrait, contenu (constructeur de pages ou éditeur riche), catégories (Blog Category), étiquettes, auteur, temps de lecture, statut, publication programmée, SEO, traduction.
+ | Must
+ | BLG-02
+ | Pages publiques : liste avec filtres, article avec sommaire automatique, partage, articles liés, appel à l’action en fin d’article.
+ | Must
+ | BLG-03
+ | Commentaires modérés avec anti-spam (désactivables).
+ | Could
+ | BLG-04
+ | Flux RSS.
+ | Should
+ | 
+13.2 FAQ, pages et autres contenus
+ID
+ | Exigence
+ | Priorité
+ | CNT-01
+ | FAQ (FAQ Manage) : questions par thème, ordre, traduction ; utilisées sur la page FAQ, les pages services et les fiches cours.
+ | Must
+ | CNT-02
+ | Pages institutionnelles et légales gérées par le constructeur (section 7).
+ | Must
+ | CNT-03
+ | Ressources téléchargeables, avec option de demander l’e-mail du visiteur avant le téléchargement (création d’un prospect).
+ | Should
+ | 
+13.3 Localisation et multilingue
+ID
+ | Exigence
+ | Priorité
+ | I18N-01
+ | Langues (Language) : ajout, activation, langue par défaut, icône de drapeau, sens d’écriture ; français par défaut, anglais livré.
+ | Must
+ | I18N-02
+ | Traduction des textes de l’interface (fichiers de langue, éditeur de traductions dans l’administration) et traduction dynamique des données (cours, catégories, pages, e-mails, FAQ…) stockées par champ et par langue, comme dans EduLab.
+ | Must
+ | I18N-03
+ | URL par langue (/en/…), balises hreflang, détection de la langue du navigateur à la première visite, choix mémorisé.
+ | Must
+ | I18N-04
+ | Langues d’interface distinctes pour l’administration et pour le site (amélioration demandée par des clients d’EduLab).
+ | Should
+ | I18N-05
+ | Pays, régions, villes, fuseaux : référentiel préchargé pour le Burkina Faso (13 régions, villes principales) et l’Afrique de l’Ouest ; ajout et modification par l’administrateur.
+ | Must
+ | I18N-06
+ | Prise en charge des écritures de droite à gauche.
+ | Could
+ | 
+13.4 Paramètres généraux
+Groupe
+ | Réglages
+ | Général
+ | Nom du site, slogan, coordonnées, adresse, devise et format, fuseau, formats de date et d’heure, mode maintenance avec message et accès autorisé par IP
+ | Logos
+ | Logo clair, logo sombre, logo e-mail, favicon, icônes de l’application web (PWA)
+ | Thème
+ | Général, logos, cookies (RGPD), chat Tawk, réseaux sociaux, accueil actif, pied de page (reprise des 7 groupes EduLab)
+ | E-mail
+ | SMTP, expéditeur, modèles
+ | Stockage
+ | Local ou compatible S3 (privé et public séparés), CDN, limites de taille, types autorisés
+ | Authentification
+ | Inscription ouverte ou sur invitation, vérification d’e-mail, connexion Google, 2FA obligatoire par rôle, durée de session, politique de mot de passe
+ | SEO
+ | Titres par défaut, image de partage par défaut, robots.txt, plan du site, identifiants Google Search Console et Bing
+ | Analyse d’audience
+ | Matomo ou Google Analytics 4 (chargés après consentement)
+ | Intégrations
+ | Paiement, SMS/WhatsApp, visioconférence, IA, captcha, clés d’API
+ | Conservation des données
+ | Durées par type (journaux, réponses de formulaires, comptes inactifs)
+ | 
+Les secrets (mots de passe SMTP, clés de paiement et d’IA) sont chiffrés en base, jamais réaffichés en clair dans l’interface (seuls les 4 derniers caractères sont visibles) ; les réglages saisis dans l’administration priment sur le fichier .env, comme dans EduLab.
+14. Architecture modulaire
+La plateforme est un monolithe modulaire. Le socle (authentification, utilisateurs, rôles, paramètres, médias, langues, audit, gestionnaire de modules) est toujours actif. Toutes les autres fonctions sont des modules activables et désactivables depuis l’administration, sans perte de données. Aucun module n’exige de licence.
+14.1 Exigences du gestionnaire de modules
+ID
+ | Exigence
+ | Priorité
+ | MOD-01
+ | Chaque module est un dossier autonome (Modules/NomDuModule) contenant : manifeste module.json (nom, version, description, dépendances, version minimale du socle), fournisseur de services, routes, contrôleurs, modèles, migrations, politiques, permissions, pages et composants Vue, blocs du constructeur, entrées de menu, widgets de tableau de bord, réglages, traductions, tâches planifiées, tests.
+ | Must
+ | MOD-02
+ | Liste des modules : nom, description, version, statut (activé, désactivé), dépendances, actions disponibles (reprise du Module Manager d’EduLab, sans colonne Licence).
+ | Must
+ | MOD-03
+ | Activer : vérifie les dépendances, exécute les migrations du module, enregistre son fournisseur de services ; routes, écrans, menus, permissions et blocs deviennent disponibles.
+ | Must
+ | MOD-04
+ | Désactiver : routes et fonctions inaccessibles (réponse 404), menus et blocs masqués, données et tables conservées ; refus si un module actif en dépend (message explicite).
+ | Must
+ | MOD-05
+ | Désinstaller : par défaut sans suppression des données ; suppression des tables et fichiers uniquement si le réglage « Autoriser la suppression des ressources » est actif et après saisie du mot SUPPRIMER (comportement EduLab), avec sauvegarde automatique préalable.
+ | Must
+ | MOD-06
+ | Les opérations s’exécutent en tâche de fond avec une console de suivi en temps réel (démarrer, suivre, résultat), comme la console du Module Manager.
+ | Should
+ | MOD-07
+ | Les modules sont livrés par déploiement du code ; aucun téléversement de ZIP, aucune installation par URL ou place de marché (exclusion EXC-03).
+ | Must
+ | MOD-08
+ | Indicateurs de fonction (feature flags) à l’intérieur d’un module (ex. les 14 fonctions de CourseAI, les 10 fonctions de LiveClass), réglables depuis l’administration.
+ | Must
+ | MOD-09
+ | Les modules communiquent par événements Laravel (ex. lms.course.completed) et par contrats d’interface, jamais en appelant directement les classes internes d’un autre module.
+ | Must
+ | MOD-10
+ | Toute action sur un module est journalisée (auteur, date, action, résultat).
+ | Must
+ | 
+14.2 Liste des modules
+Module
+ | Contenu
+ | Dépend de
+ | Priorité
+ | Socle (non désactivable)
+ | Authentification, utilisateurs, RBAC, paramètres, médias, langues, localisation, notifications, audit, modules
+ | –
+ | Must
+ | CMS et constructeur de pages
+ | Pages, modèles, menus, formulaires, redirections, thèmes et accueils
+ | Socle
+ | Must
+ | Blog
+ | Articles, catégories, étiquettes
+ | CMS
+ | Must
+ | Contenus annexes
+ | FAQ, témoignages, ressources
+ | CMS
+ | Must
+ | LMS
+ | Référentiels, cours, curriculum, lecteur, inscriptions, avis
+ | Socle
+ | Must
+ | Quiz
+ | Quiz et banques de questions
+ | LMS
+ | Must
+ | Devoirs
+ | Devoirs et corrections
+ | LMS
+ | Must
+ | Certificats
+ | Modèles, délivrance, vérification
+ | LMS
+ | Must
+ | Packs
+ | Bundles de cours
+ | LMS, E-commerce
+ | Must
+ | E-commerce
+ | Panier, commandes, paiements, factures, rapports
+ | Socle
+ | Must
+ | Coupons
+ | Codes et remises automatiques
+ | E-commerce
+ | Must
+ | Organisations
+ | Espace B2B, membres, multi-sites
+ | LMS
+ | Must
+ | Support
+ | Tickets et questions de cours
+ | Socle
+ | Must
+ | Tableau d’annonces
+ | Annonces ciblées
+ | Socle
+ | Must
+ | Sessions
+ | Formations en présentiel, émargement, attestations
+ | LMS
+ | Must
+ | Offres et formules
+ | Secteurs, catalogue de modules et services, formules, modes de prix, simulateur
+ | LMS, E-commerce
+ | Must
+ | Programmes et cohortes
+ | Programmes certifiants, cohortes, créneaux, séances en direct, enregistrements, présence, règles de certificat, QR codes
+ | LMS, Certificats, LiveClass (Zoom)
+ | Must
+ | CRM et devis
+ | Prospects, rendez-vous, devis, échéanciers
+ | E-commerce
+ | Must
+ | Missions
+ | Démarche en 5 étapes, plan d’action, charte
+ | CRM, Organisations
+ | Must
+ | Diagnostic 360°
+ | Questionnaires, scores, rapports
+ | Missions, Enquêtes
+ | Must
+ | Visite mystère
+ | Grilles, campagnes, scores
+ | Missions
+ | Must
+ | Coaching
+ | Cycles, séances, objectifs, comptes rendus
+ | Missions
+ | Must
+ | Enquêtes et impact
+ | Questionnaires, indicateurs, rapports d’impact
+ | Socle
+ | Must
+ | LiveClass
+ | Classes en direct
+ | LMS
+ | Should
+ | Subscription
+ | Abonnements aux formations
+ | LMS, E-commerce
+ | Should
+ | CourseAI
+ | IA de création de cours et parcours
+ | LMS
+ | Should
+ | Gamification
+ | Badges, points, classements
+ | LMS
+ | Could
+ | Tenanta (SaaS)
+ | Multi-instances en marque blanche
+ | Tous
+ | Could
+ | 
+15. Modules optionnels issus d’EduLab
+15.1 LiveClass : classes en direct
+Les programmes certifiants prévoient deux séances en direct d’une heure par semaine sur Zoom, toutes enregistrées (section 16.10). LiveClass permet de les animer via Zoom, dans la plateforme, ou via Google Meet ou Microsoft Teams, avec récupération des enregistrements, suivi de présence et achèvement automatique.
+Mode
+ | Prérequis
+ | Participants
+ | Enregistrement
+ | WebRTC natif (par défaut)
+ | Aucun
+ | 10 (paramétrable)
+ | Non (côté client seulement)
+ | LiveKit natif
+ | Serveur LiveKit auto-hébergé (open source, licence Apache 2.0)
+ | 100 et plus
+ | Oui, composite côté serveur (service Egress)
+ | Zoom
+ | Application Zoom Server-to-Server OAuth
+ | Limite du fournisseur
+ | Dans Zoom
+ | Google Meet
+ | API Google Calendar (OAuth)
+ | Limite du fournisseur
+ | Dans le compte Google
+ | Microsoft Teams
+ | Application Azure et API Graph (OnlineMeetings.ReadWrite)
+ | Limite du fournisseur
+ | Dans Teams
+ | 
+ID
+ | Exigence
+ | Priorité
+ | LIVE-01
+ | Planification (/instructor/live-classes/create et /admin/live-classes/create) : titre, description (rédaction IA si CourseAI), début et fin dans le fuseau du formateur, mode de diffusion, cours et leçon liés, co-animateurs, nombre maximal de participants, enregistrement, chat, partage d’écran, inscription obligatoire, synchronisation des inscrits.
+ | Must
+ | LIVE-02
+ | Récurrence hebdomadaire (complément : EduLab crée chaque séance séparément) pour générer les 6 séances du certificat en une fois.
+ | Should
+ | LIVE-03
+ | Statuts : planifiée, en direct, terminée, annulée. Modification possible seulement à l’état planifié ; suppression possible hors direct, qui efface présences et enregistrements après confirmation.
+ | Must
+ | LIVE-04
+ | Accès : ouverture 10 minutes avant le début et fermeture 15 minutes après la fin (paramétrables) ; rôles animateur, co-animateur, apprenant.
+ | Must
+ | LIVE-05
+ | Salle native : grille vidéo avec animateur épinglé, micro, caméra, partage d’écran (sur demande pour les apprenants, un seul partage à la fois), réactions, main levée, chat conservé en base, questions-réponses avec votes, sondages (4 options, résultats en direct), tableau blanc partagé, salles de sous-groupes (LiveKit).
+ | Must
+ | LIVE-06
+ | Contrôles de l’animateur : transférer le rôle, exclure un participant (LiveKit), couper un micro, terminer la séance.
+ | Must
+ | LIVE-07
+ | Présence : heures d’arrivée et de départ, durée ; à 70 % de présence (paramétrable), la leçon liée est marquée terminée (événements lms.topic.completed et lms.badge.evaluate). Présence saisie manuellement pour les fournisseurs externes.
+ | Must
+ | LIVE-08
+ | Enregistrement (LiveKit) : démarrage automatique facultatif, format mp4, stockage paramétrable, publication comme leçon de rediffusion du cours.
+ | Should
+ | LIVE-09
+ | Rappels automatiques J-1 et H-1 par e-mail et WhatsApp/SMS (complément : EduLab ne décrit pas ces notifications).
+ | Must
+ | LIVE-10
+ | IA (si CourseAI) : résumé du chat et des questions après la séance, suggestions de sondages.
+ | Could
+ | LIVE-11
+ | 10 indicateurs de fonction : partage d’écran, chat, réactions, main levée, modération, présence, rappels, questions-réponses et sondages, tableau blanc, sous-groupes.
+ | Must
+ | LIVE-12
+ | Sécurité : jetons d’accès à durée limitée, salle accessible aux seuls inscrits, aucun lien de salle réutilisable publiquement, serveurs STUN/TURN configurés.
+ | Must
+ | 
+15.2 Subscription : abonnements aux formations
+La documentation EduLab décrit seulement la gestion des plans (création, traduction, modification, suppression) et cinq vues frontales. Le fonctionnement est complété ci-dessous.
+ID
+ | Exigence
+ | Priorité
+ | SUB-01
+ | Plans : nom, description, prix, périodicité (mensuelle, trimestrielle, annuelle), période d’essai, contenu inclus (tous les cours marqués « inclus dans l’abonnement », par catégorie ou liste), nombre maximal de cours actifs, avantages affichés, plan mis en avant, ordre, statut, traduction.
+ | Must
+ | SUB-02
+ | Page publique des plans (bloc du constructeur) avec bascule mensuel/annuel et badge d’économie.
+ | Must
+ | SUB-03
+ | Souscription via le panier ; accès aux cours inclus tant que l’abonnement est actif.
+ | Must
+ | SUB-04
+ | Renouvellement : paiement mobile = rappel et lien de paiement avant l’échéance (pas de prélèvement automatique possible) ; carte = renouvellement automatique si le prestataire le permet ; délai de grâce paramétrable (7 jours par défaut).
+ | Must
+ | SUB-05
+ | Changement de plan, résiliation effective en fin de période, historique des abonnements et factures.
+ | Must
+ | SUB-06
+ | Abonnement d’organisation : N places pour ses collaborateurs.
+ | Should
+ | 
+15.3 Tenanta : SaaS multi-instances (marque blanche)
+Tenanta transforme le LMS en plateforme qui vend des instances isolées à des écoles, entreprises ou formateurs. Pour PRIME RISE, l’usage possible est de proposer à des unions de mutuelles, à des institutions de protection sociale ou à de grands réseaux leur propre académie en marque blanche. Le module est donc spécifié en entier mais classé « Could ».
+Concepts et architecture
+Tenant : instance LMS d’un client, avec sa base propre ou des données séparées par tenant_id, et un sous-domaine ou un domaine personnalisé.
+Propriétaire du tenant : celui qui s’inscrit et paie ; plan : niveau d’abonnement avec limites ; facturation, facture, paiement, essai.
+Domaine central : site d’atterrissage, tarifs, inscription, connexion, portail de facturation, administration Tenanta (garde séparée). Chaque sous-domaine exécute un LMS complet isolé.
+Identification par sous-domaine (DNS générique *.domaine requis) ou domaine personnalisé (CNAME ou A) ; sessions isolées par domaine ; authentifications centrale et tenant séparées.
+Base technique : bibliothèque de multi-location éprouvée (stancl/tenancy, compatibilité Laravel 13 à vérifier au lancement du lot).
+Modes de base de données
+Mode
+ | Isolation
+ | Avantages
+ | Inconvénients
+ | separate (par défaut)
+ | Une base MySQL par tenant (tenant_{uuid}), créée à l’inscription
+ | Isolation complète, sauvegardes par tenant, aucun risque de fuite entre tenants
+ | Serveur VPS ou cloud ; droits CREATE/DROP DATABASE ; plus de ressources
+ | single
+ | Base partagée, colonne tenant_id ajoutée automatiquement, portée appliquée à toutes les requêtes Eloquent, index uniques incluant tenant_id
+ | Fonctionne en hébergement mutualisé, une seule connexion
+ | Isolation logique ; sauvegarde par tenant à outiller ; toute requête hors Eloquent est interdite par une règle d’analyse statique
+ | 
+Le changement de mode est libre sans tenant ; avec des tenants, il est bloqué sauf réglage explicite, et précédé d’une sauvegarde. Un tenant peut être forcé en base séparée.
+ID
+ | Exigence
+ | Priorité
+ | TEN-01
+ | Plans : nom, slug, description, prix (0 = gratuit), devise, cycle mensuel ou annuel, ordre ; limites (utilisateurs, cours, stockage en Go ; vide ou 0 = illimité) ; actif, mis en avant (« Le plus populaire »), remise annuelle en %, texte et URL du bouton (offre Entreprise « Contacter les ventes ») ; liste d’avantages ; lien direct ?plan=slug. Modifier un prix n’affecte pas les abonnements en cours ; suppression interdite si des abonnements actifs existent.
+ | Could
+ | TEN-02
+ | Inscription libre-service (/tenant/register) en plusieurs étapes : plan, compte, nom de l’organisation, sous-domaine vérifié en temps réel, essai ou paiement ; provisionnement uniquement après paiement vérifié.
+ | Could
+ | TEN-03
+ | Provisionnement en 7 étapes (enregistrement du tenant, domaine, propriétaire, base, migrations, administrateur, rôle), en file d’attente avec page « Création de votre académie » et console de suivi ; relance d’une étape échouée.
+ | Could
+ | TEN-04
+ | Gestion des tenants : liste (ID, sous-domaine, propriétaire, plan, statut, date), fiche (métadonnées, propriétaire, facturation, domaines, factures), ajout et retrait de domaines personnalisés ; statuts actif, inactif, suspendu, annulé.
+ | Could
+ | TEN-05
+ | Facturation : statuts actif, inactif, suspendu, annulé ; actions suspendre, réactiver, annuler (sans supprimer les données), renouveler (paiement hors ligne), terminer l’essai ; filtres ; factures PDF automatiques à chaque cycle ; relances et nouvelles tentatives paramétrables ; journal des changements de réglages.
+ | Could
+ | TEN-06
+ | Portail du propriétaire : tarifs, inscription, page de succès, connexion dédiée, tableau de bord (plan, statut, compte à rebours d’essai, échéance), facturation (changer de plan, annuler en fin de période, renouvellement automatique, factures PDF, payer une facture), conversion essai vers payant.
+ | Could
+ | TEN-07
+ | Site d’atterrissage central (accueil, tarifs, détail de plan, à propos, contact, blog) construit avec le constructeur de pages, et non en Blade figé comme dans EduLab.
+ | Could
+ | TEN-08
+ | Gestionnaire de modules par tenant : modules autorisés par plan et activables par le tenant (complément : EduLab ne le décrit pas).
+ | Could
+ | TEN-09
+ | Sécurité : vérification d’abonnement en « échec fermé » (erreur de base = HTTP 503, pas de contournement), HTTP 402 sans abonnement actif, API Tenanta réservée à la garde admin, cache préfixé par tenant, tests automatisés d’isolation entre tenants.
+ | Could
+ | 
+15.4 CourseAI : intelligence artificielle
+CourseAI ajoute des outils d’IA à la création de cours. Laravel 13 intègre un kit IA officiel, indépendant du fournisseur : il sert de base pour prendre en charge OpenAI, Google Gemini et Anthropic Claude, avec changement de fournisseur sans modifier le code.
+ID
+ | Exigence
+ | Priorité
+ | AI-01
+ | Réglages : fournisseur actif, clé d’API chiffrée, modèle et nombre maximal de jetons par fournisseur ; les réglages de l’administration priment sur le .env.
+ | Should
+ | AI-02
+ | Assistant « Créer un cours avec l’IA » : sujet (obligatoire), public cible, niveau (débutant, intermédiaire, avancé), langue, nombre de chapitres (1 à 15), leçons par chapitre (1 à 10), catégorie, gratuit ou payant, formateurs (admin et organisation), notes. Résultat : chapitres, leçons de type Lecture, prérequis, objectifs, FAQ. Complément : le cours est créé en brouillon et prévisualisé avant enregistrement.
+ | Should
+ | AI-03
+ | Assistant « Texte vers cours » : texte source de 100 à 30 000 caractères et langue ; plan proposé à conserver (Utiliser) ou écarter ; complément : création directe du cours depuis le plan.
+ | Should
+ | AI-04
+ | Panneau IA dans chaque cours, 9 outils : générer le plan (remplace le curriculum après confirmation explicite), optimiser l’ordre des chapitres, suggérer des prérequis, score de qualité (1 à 10), assistant formateur (question libre), optimisation SEO, contenu d’une leçon, quiz d’une leçon, devoir d’une leçon. Complément : import direct des questions et du devoir générés.
+ | Should
+ | AI-05
+ | Brouillons : chaque génération crée un brouillon (en attente, prêt, appliqué, échoué) ; Appliquer ou Écarter ; expiration après 30 jours (paramétrable) ; historique par cours.
+ | Should
+ | AI-06
+ | Parcours d’apprentissage de l’apprenant : objectif (500 caractères max), plan numéroté (titre, description, durée estimée), copie ; complément : liens vers les cours du catalogue correspondants et sauvegarde du parcours.
+ | Should
+ | AI-07
+ | Autres fonctions : résumé de contenu (50 à 500 mots), recommandations à partir des cours terminés, génération de quiz (1 à 20 questions).
+ | Could
+ | AI-08
+ | 14 indicateurs de fonction : quiz, résumé, recommandations, parcours, plan, leçon, curriculum, prérequis, quiz par leçon, devoir, qualité, assistant, texte vers cours, SEO.
+ | Should
+ | AI-09
+ | Traitement en file dédiée (courseai-ai) ; les appels longs sont asynchrones (réponse HTTP 202, identifiant de brouillon, interrogation du statut).
+ | Should
+ | AI-10
+ | Rapport d’usage : journal de chaque action IA (utilisateur, fonction, fournisseur, modèle, jetons, coût estimé, statut, erreur) ; complément : budget mensuel global et quotas par utilisateur, avec blocage au dépassement.
+ | Should
+ | AI-11
+ | Protection des données : aucune donnée personnelle d’apprenant envoyée au fournisseur ; contenus de coaching et de diagnostic exclus ; réponses filtrées avant affichage (HTML purifié) ; consignes système protégées contre l’injection d’instructions ; contenu généré toujours relu par un humain avant publication.
+ | Must (si module actif)
+ | AI-12
+ | API : 25 points d’accès internes (/api/v1/ai-course/*) authentifiés par Sanctum et permissions, et 5 points d’accès externes par clé d’API ; 60 requêtes par minute et par jeton ; budget de crédits par clé externe indiqué dans les en-têtes de réponse.
+ | Could
+ | 
+16. Modules métier PRIME RISE ACADEMY
+Ces modules traduisent l’activité de PRIME RISE ACADEMY en outils de gestion. Ils n’existent pas dans EduLab. Ils sont génériques : services, grilles, questionnaires, indicateurs et offres se paramètrent par secteur. Les exemples tirés du catalogue « Services aux pharmacies » illustrent une configuration possible, pas une limite. Les sections 16.9 (offres et formules) et 16.10 (programmes certifiants et cohortes) portent la structure commerciale et pédagogique de toute l’offre.
+16.1 CRM, rendez-vous de cadrage et devis
+ID
+ | Exigence
+ | Priorité
+ | CRM-01
+ | Formulaire public de demande de devis en 4 étapes : 1) organisation (nom, type de structure : mutuelle ou union, organisme de protection sociale, pharmacie ou structure de santé, entreprise ou ONG, particulier ; pays et ville ; nombre de personnes à former ; nombre de sites) ; 2) besoins (services et/ou formule, objectifs, contraintes de calendrier) ; 3) contact (nom, fonction, téléphone WhatsApp, e-mail) ; 4) créneau pour l’entretien de cadrage offert, en ligne ou sur place.
+ | Must
+ | CRM-02
+ | Prise de rendez-vous : agenda de disponibilités de l’équipe, créneaux réservables, confirmation et rappel, ajout au calendrier (fichier ICS), report ou annulation par lien sécurisé.
+ | Must
+ | CRM-03
+ | Pipeline des prospects en colonnes (kanban) : nouveau, contacté, cadrage planifié, cadrage réalisé, devis envoyé, négociation, gagné, perdu (avec motif) ; source (site, WhatsApp, recommandation, salon) ; responsable ; relances.
+ | Must
+ | CRM-04
+ | Fiche client (organisation) : coordonnées, type de structure, secteur, IFU, RCCM, sites rattachés, contacts, effectifs, historique des échanges, devis, missions, factures, indicateurs.
+ | Must
+ | CRM-05
+ | Éditeur de devis : lignes issues du catalogue de services (prix « à partir de » comme base, ajustables), quantités (jours, personnes, visites, séances), options en sus (salle, repas, déplacements), remises automatiques (règles de la section 10.2 : volume, groupe) et manuelles (soumises à validation au-delà d’un seuil), formule appliquée, conditions de paiement (50/50, 3 fois), validité (30 jours par défaut).
+ | Must
+ | CRM-06
+ | Devis PDF aux couleurs de la marque, numéroté, envoyé par e-mail et WhatsApp avec lien de consultation sécurisé ; acceptation en ligne (nom, case de consentement, horodatage, adresse IP) ou refus motivé ; versions successives conservées.
+ | Must
+ | CRM-07
+ | Un devis accepté génère la commande, l’échéancier, la facture d’acompte et la mission (section 16.2).
+ | Must
+ | CRM-08
+ | Tableau de bord commercial : taux de conversion, montant du pipeline, délai moyen de signature, chiffre d’affaires par service.
+ | Should
+ | 
+16.2 Missions et démarche en 5 étapes
+ID
+ | Exigence
+ | Priorité
+ | MIS-01
+ | Une mission rattache un client, une formule ou des services, une équipe d’intervenants, des dates, un budget et un responsable du suivi chez le client.
+ | Must
+ | MIS-02
+ | Flux en 5 étapes (Cadrage, Diagnostic, Intervention, Plan d’action, Suivi et évaluation), chacune avec tâches, échéances, responsables, documents, statut ; passage d’étape avec liste de contrôle.
+ | Must
+ | MIS-03
+ | Planification des interventions selon les contraintes du client (soirée, week-end, hors période de clôture comptable, hors heures d’affluence), avec détection des conflits d’agenda des intervenants.
+ | Must
+ | MIS-04
+ | Plan d’action : engagements individuels et collectifs, responsable, échéance, avancement, mis à jour par le client dans son espace.
+ | Must
+ | MIS-05
+ | Suivi à 3 ou 6 mois selon la formule : rappels automatiques, nouvelle mesure des indicateurs, rapport d’impact.
+ | Must
+ | MIS-06
+ | Vue calendrier et vue Gantt de toutes les missions ; charge par intervenant.
+ | Should
+ | 
+16.3 Diagnostic 360° (modèles par secteur)
+ID
+ | Exigence
+ | Priorité
+ | DIA-01
+ | Modèles de diagnostic paramétrables par secteur (axes, items, pondérations, outils de collecte). Livrés au départ : « Diagnostic de la mutuelle » (gouvernance, adhésion et cotisations, prestations, organisation comptable PCMS, conformité réglementaire, relations avec les prestataires de soins) et « Diagnostic Pharmacie 360° », avec les 6 axes du catalogue pharmacies : qualité de l’accueil et de la relation patient ; communication entre collaborateurs ; esprit d’équipe et cohésion ; gestion des situations difficiles et des réclamations ; motivation et engagement ; qualité du management et du leadership.
+ | Must
+ | DIA-02
+ | Trois outils de collecte : grille d’observation (sur tablette, sur site), guide d’entretien (notes structurées par axe), questionnaires en ligne anonymes envoyés aux collaborateurs (lien ou QR code).
+ | Must
+ | DIA-03
+ | Calcul automatique des scores par axe et global (0 à 100), graphique radar, forces et axes d’amélioration, comparaison avec la moyenne anonymisée des autres clients du même secteur.
+ | Must
+ | DIA-04
+ | Génération du rapport PDF (synthèse, résultats par axe, verbatims anonymisés, recommandations, plan d’amélioration) à partir d’un modèle, modifiable par le consultant avant publication dans l’espace du client.
+ | Must
+ | DIA-05
+ | Anonymat garanti : résultats des questionnaires affichés seulement à partir de 5 répondants, jamais nominatifs pour le client.
+ | Must
+ | 
+16.4 Visite mystère (exemple d’usage : offre pharmacies, transposable à tout service d’accueil)
+ID
+ | Exigence
+ | Priorité
+ | VMY-01
+ | Grille d’évaluation paramétrable, livrée avec les 4 critères du catalogue : accueil et temps d’attente, qualité du conseil, respect de la confidentialité, prise de congé et fidélisation ; chaque critère a des items notés, une pondération et des commentaires.
+ | Must
+ | VMY-02
+ | Campagnes : client, scénario de visite, nombre de visites (3 à 5), phase (avant ou après formation), période, visiteurs affectés.
+ | Must
+ | VMY-03
+ | Saisie mobile par le visiteur mystère, juste après la visite : horodatage, temps d’attente chronométré, notes, observations ; fonctionnement hors connexion avec synchronisation différée (Should).
+ | Must
+ | VMY-04
+ | Score d’accueil sur 100 par visite et par campagne ; rapport chiffré comparant avant et après, avec graphiques ; publication dans l’espace du client.
+ | Must
+ | VMY-05
+ | Le client ne voit jamais l’identité du visiteur ; les données nominatives des collaborateurs observés ne sont pas collectées.
+ | Must
+ | 
+16.5 Coaching individuel et Programme Leadership
+ID
+ | Exigence
+ | Priorité
+ | COA-01
+ | Cycle de coaching : coaché, coach, commanditaire (organisation cliente), nombre de séances (6 par défaut, 1 h), modalité (présentiel ou en ligne via LiveClass), objectifs SMART, dates.
+ | Must
+ | COA-02
+ | Séances : planification, rappel, compte rendu confidentiel du coach, exercices entre séances, auto-évaluation du coaché sur ses objectifs (échelle 1 à 10).
+ | Must
+ | COA-03
+ | Confidentialité : comptes rendus chiffrés en base, visibles uniquement par le coach et le coaché ; le commanditaire ne voit que l’assiduité et la synthèse d’atteinte des objectifs validée par le coaché (déontologie ICF).
+ | Must
+ | COA-04
+ | Programmes d’accompagnement combinant ateliers et coaching, avec livrable en modèle guidé (ex. offre pharmacies : Programme Leadership du titulaire, 4 ateliers de 3 h et 2 coachings, livrable « plan de management »).
+ | Must
+ | COA-05
+ | Plan de développement individuel en fin de cycle, export PDF.
+ | Should
+ | 
+16.6 Sessions en présentiel et team building
+ID
+ | Exigence
+ | Priorité
+ | SES-01
+ | Session : formation ou atelier, dates et horaires (séances multiples), lieu (locaux du client, salle, ville), capacité (ex. groupes de 6 à 15), intervenants, type (intra-entreprise ou inter-structures), prix, frais annexes (salle, repas).
+ | Must
+ | SES-02
+ | Inscriptions individuelles ou par l’organisation, liste d’attente, convocation automatique avec plan d’accès.
+ | Must
+ | SES-03
+ | Émargement numérique par demi-journée : QR code à scanner ou signature sur tablette ; feuille d’émargement PDF.
+ | Must
+ | SES-04
+ | Évaluation à chaud en fin de session (questionnaire de satisfaction) et à froid à 3 mois.
+ | Must
+ | SES-05
+ | Attestation de formation générée pour chaque participant présent (section 9.5).
+ | Must
+ | SES-06
+ | Matériel pédagogique (supports, fiches pratiques, modèles de documents) mis à disposition dans l’espace apprenant après la session.
+ | Must
+ | 
+16.7 Chartes et standards de service
+ID
+ | Exigence
+ | Priorité
+ | CHA-01
+ | Atelier de co-construction : collecte des propositions de l’équipe (règles d’accueil des adhérents ou des patients, phrases clés, circuit de traitement des réclamations) via un formulaire collaboratif, puis vote.
+ | Should
+ | CHA-02
+ | Éditeur de charte à partir d’un modèle PRIME RISE ; versions successives.
+ | Must
+ | CHA-03
+ | Signature électronique simple par chaque membre de l’équipe (nom, horodatage, IP), suivi des signatures, PDF final à afficher (format A3/A4) avec la liste des signataires.
+ | Must
+ | 
+16.8 Enquêtes et mesure d’impact
+ID
+ | Exigence
+ | Priorité
+ | IMP-01
+ | Constructeur de questionnaires (échelles, choix, texte, NPS) réutilisable par le diagnostic, les sessions, les cohortes et la satisfaction des bénéficiaires (adhérents, patients, usagers).
+ | Must
+ | IMP-02
+ | Enquête de satisfaction des bénéficiaires (adhérents d’une mutuelle, patients d’une officine, usagers) : QR code affiché sur site, questionnaire court (moins d’1 minute) sur mobile, sans compte, anonyme, limité contre les réponses multiples ; périodes avant et après.
+ | Must
+ | IMP-03
+ | Bibliothèque d’indicateurs paramétrable par secteur, suivis par client avec saisie manuelle ou calcul. Exemples : taux de réussite aux certificats, dossiers d’agrément déposés et acceptés, états financiers produits dans les délais ; satisfaction des patients, score des visites mystère, nombre de réclamations et délai de traitement, climat d’équipe, absentéisme, taux de rejet des factures de tiers payant, atteinte des objectifs de coaching.
+ | Must
+ | IMP-04
+ | Tableau de bord d’impact par client (évolution avant/après, objectifs, tendances) dans l’espace organisation et dans l’administration.
+ | Must
+ | IMP-05
+ | Rapport d’impact PDF généré en fin de mission ; agrégats anonymisés réutilisables sur la page Résultats du site, avec l’accord du client.
+ | Must
+ | 
+16.9 Secteurs, offres et formules configurables
+Ce module rend l’offre commerciale entièrement paramétrable. Il remplace toute liste de services ou de formules codée en dur. Les formules Découverte, Essentiel et Excellence de l’offre pharmacies sont un jeu de données de démonstration de ce module, au même titre que les formules pour les mutuelles.
+ID
+ | Exigence
+ | Priorité
+ | OFF-01
+ | Secteurs : création illimitée (nom, slug, description, image, icône, ordre, statut publié ou brouillon, SEO). Chaque secteur dispose d’une page publique générée et modifiable dans le constructeur de pages.
+ | Must
+ | OFF-02
+ | Catalogue d’éléments vendables réutilisables : cours en autonomie, programmes certifiants (avec choix de cohorte), packs, ateliers et sessions, services d’accompagnement (diagnostic, revue documentaire, coaching, visite mystère…), chacun avec unité (participant, jour, séance, visite, forfait) et prix de base.
+ | Must
+ | OFF-03
+ | Formules : nom, secteur(s), public visé, durée, description, badge (« La plus complète »…), ordre ; composition par glisser-déposer d’éléments du catalogue, chacun marqué inclus ou en option (avec prix de l’option) et quantité.
+ | Must
+ | OFF-04
+ | Modes de prix d’une formule : forfait ; forfait + options ; par participant ; par jour ; somme des éléments (calcul automatique) ; sur devis. Prix HT, TVA selon les paramètres fiscaux, devise FCFA par défaut.
+ | Must
+ | OFF-05
+ | Affichage public du prix au choix : prix exact, « à partir de », « sur devis » ; affichage ou non du détail des éléments inclus.
+ | Must
+ | OFF-06
+ | Échéanciers rattachés à la formule (1 fois, 50 % / 50 %, 3 fois, échéancier personnalisé) et remises applicables (règles de la section 10.2) ; conditions particulières (frais de salle, de repas et de déplacement en sus).
+ | Must
+ | OFF-07
+ | Simulateur public d’estimation : le visiteur coche des éléments et indique un nombre de participants ; l’estimation est calculée avec les prix et règles de l’administration ; bouton de transformation en demande de devis préremplie.
+ | Should
+ | OFF-08
+ | Une formule achetée en ligne crée la commande et les inscriptions correspondantes ; une formule « sur devis » alimente l’éditeur de devis (section 16.1) avec ses lignes.
+ | Must
+ | OFF-09
+ | Historique des prix et versions de formule : un devis ou une commande conserve le prix et la composition en vigueur au moment de l’émission.
+ | Must
+ | OFF-10
+ | Écran d’administration dédié (secteurs à gauche, formules et composition à droite), prévisualisation de la page publique, duplication d’une formule ou d’un secteur.
+ | Must
+ | 
+16.10 Programmes certifiants et cohortes
+Ce module gère les formations longues en ligne, suivies en direct puis en différé, comme les trois certificats 2027. Il s’appuie sur LiveClass (section 15.1) pour la visioconférence et sur les certificats (section 9.5) pour la délivrance.
+ID
+ | Exigence
+ | Priorité
+ | COH-01
+ | Programme certifiant : titre, sous-titre, secteur(s), résultats attendus, contenu par semaine, formateurs, conformité réglementaire affichée (ex. « Conforme au règlement n°07/2009/CM/UEMOA »), outils fournis, prérequis, visuel et affiche téléchargeable.
+ | Must
+ | COH-02
+ | Cohortes multiples par programme : nom, date de démarrage, date de fin, statut (brouillon, inscriptions ouvertes, complet, en cours, terminée), capacité (illimitée ou plafonnée, liste d’attente), tarif propre ou tarif du programme, échéancier, date limite d’inscription.
+ | Must
+ | COH-03
+ | Créneaux hebdomadaires (ex. lundi et mercredi 19 h – 20 h GMT) : génération automatique des séances entre les deux dates, exclusion des jours fériés et des dates choisies, modification ou report d’une séance avec notification aux inscrits.
+ | Must
+ | COH-04
+ | Fuseau de référence GMT affiché sur toutes les pages, avec conversion automatique dans le fuseau du visiteur ou de l’apprenant ; fichiers ICS par séance et pour toute la cohorte.
+ | Must
+ | COH-05
+ | Visioconférence : création automatique des réunions Zoom par séance (ou lien unique par cohorte) via l’API, ou salle native LiveClass ; lien visible uniquement par les inscrits, 15 minutes avant la séance.
+ | Must
+ | COH-06
+ | Enregistrements : récupération automatique de l’enregistrement Zoom (ou de la salle native) après chaque séance, publication dans l’espace apprenant comme leçon vidéo de la cohorte, transcodage HLS, durée d’accès paramétrable (ex. 12 mois après la fin de la cohorte, ou illimitée).
+ | Must
+ | COH-07
+ | Mode asynchrone : option pour ouvrir l’inscription après le démarrage, l’apprenant rattrapant les séances passées en différé ; option de programme 100 % asynchrone après la dernière cohorte.
+ | Must
+ | COH-08
+ | Présence : relevé automatique depuis la visioconférence (durée de connexion, seuil paramétrable) et correction manuelle par le formateur ; option « le visionnage complet du replay compte comme présence ».
+ | Must
+ | COH-09
+ | Règles de certificat par programme et par cohorte : taux de présence minimal (ex. 80 %), validation finale (évaluation avec note minimale, projet corrigé ou aucune), exercices obligatoires ; contrôle automatique et délivrance du certificat vérifiable, sinon attestation de participation.
+ | Must
+ | COH-10
+ | QR code et lien court d’inscription par programme et par cohorte, téléchargeables en PNG et SVG pour les affiches ; source d’inscription mesurée (QR, lien, WhatsApp, site) ; bouton de contact WhatsApp configurable.
+ | Must
+ | COH-11
+ | Inscriptions individuelles ou en groupe par une organisation ; paiement en une ou plusieurs fois ; accès bloqué si une échéance est impayée après relance (règle paramétrable).
+ | Must
+ | COH-12
+ | Communication automatique : confirmation d’inscription, rappel 24 h et 1 h avant chaque séance (e-mail, WhatsApp, notification), mise à disposition de l’enregistrement, relance d’absence, résultat de la validation finale.
+ | Must
+ | COH-13
+ | Espace formateur : calendrier de la cohorte, liste des inscrits, feuille de présence, dépôt de supports par séance, corrections, export des résultats.
+ | Must
+ | COH-14
+ | Pages publiques : liste des programmes, page de programme avec sélecteur de cohorte, agenda public des cohortes.
+ | Must
+ | 
+17. Architecture technique
+17.1 Pile technologique
+Versions vérifiées en décembre 2026 : Laravel 13 (sorti le 17 mars 2026) exige PHP 8.3 au minimum, avec corrections de bogues jusqu’au 3e trimestre 2027 et de sécurité jusqu’au 1er trimestre 2028 ; Inertia.js 3 est compatible avec Laravel 13 ; Vue est sur la branche stable 3.5.x. Les numéros exacts sont figés au lancement du projet, et chaque paquet tiers est validé compatible Laravel 13 avant adoption.
+Couche
+ | Technologie
+ | Rôle
+ | Langage serveur
+ | PHP 8.4 (minimum 8.3), OPcache et JIT activés
+ | Exécution
+ | Framework
+ | Laravel 13
+ | Routage, ORM Eloquent, files, événements, planification, sécurité
+ | Pont front/back
+ | Inertia.js 3 (avec rendu serveur pour les pages publiques)
+ | Application monopage sans API séparée ; référencement préservé
+ | Front-end
+ | Vue.js 3.5.x (Composition API, <script setup>), TypeScript
+ | Interfaces
+ | Outillage front
+ | Vite, Tailwind CSS 4, Pinia (état), VueUse, Vue I18n
+ | Construction, style, état, traduction
+ | Composants UI
+ | Bibliothèque maison sur Reka UI / shadcn-vue (accessibles), icônes Lucide
+ | Système de design
+ | Éditeur riche
+ | Tiptap (basé sur ProseMirror)
+ | Textes riches, leçons, articles
+ | Constructeur
+ | Moteur maison en Vue (glisser-déposer via vue-draggable-plus ou dnd-kit), schémas JSON de blocs
+ | Section 7
+ | Graphiques
+ | Apache ECharts ou Chart.js
+ | Tableaux de bord, rapports
+ | Authentification
+ | Laravel Fortify (2FA TOTP, clés d’accès passkeys), Sanctum (API), Socialite (Google)
+ | Section 20
+ | Autorisations
+ | spatie/laravel-permission + Policies Laravel
+ | RBAC
+ | Médias
+ | spatie/laravel-medialibrary, Intervention Image, FFmpeg (transcodage HLS)
+ | Fichiers, images, vidéos
+ | Traductions
+ | spatie/laravel-translatable
+ | Données multilingues
+ | Audit
+ | spatie/laravel-activitylog
+ | Journal des actions
+ | Filtrage HTML
+ | HTMLPurifier (stevebauman/purify, utilisé par EduLab)
+ | Anti-XSS
+ | PDF
+ | Spatie Browsershot (Chromium) ou DomPDF
+ | Factures, devis, certificats, rapports
+ | Recherche
+ | Laravel Scout + Meilisearch
+ | Catalogue, blog
+ | Temps réel
+ | Laravel Reverb (WebSocket)
+ | Notifications, chat LiveClass
+ | Files d’attente
+ | Redis + Laravel Horizon
+ | E-mails, PDF, vidéo, IA, webhooks
+ | IA
+ | Kit IA officiel de Laravel 13 (OpenAI, Gemini, Claude)
+ | Module CourseAI
+ | Multi-location
+ | stancl/tenancy (compatibilité à valider)
+ | Module Tenanta
+ | Modules
+ | nwidart/laravel-modules ou structure maison (décision à prendre au lot 1)
+ | Section 14
+ | Base de données
+ | MySQL 8.4 LTS (ou MariaDB 11 LTS), utf8mb4
+ | Persistance
+ | Cache et sessions
+ | Redis 7
+ | Performance
+ | Stockage
+ | Disque local chiffré ou stockage objet compatible S3 (privé et public séparés)
+ | Fichiers
+ | Tests et qualité
+ | Pest, Larastan (PHPStan), Laravel Pint, Vitest, Playwright, ESLint, Prettier
+ | Section 22
+ | 
+17.2 Organisation du code
+Monolithe modulaire : un seul dépôt, une seule application, découpée en modules métier aux frontières claires (section 14).
+Couches dans chaque module : routes, contrôleurs minces, Form Requests (validation et autorisation), Actions ou services métier (une classe par cas d’usage), modèles Eloquent, Policies, événements et écouteurs, tâches de file (Jobs), objets de transfert de données (DTO), ressources d’API.
+Front-end : pages Inertia par espace (Public, Admin, Organisation, Formateur, Apprenant), mises en page partagées, composants génériques dans un dossier commun, composants propres à chaque module dans le module.
+Conventions Laravel 13 : attributs PHP pour la configuration des modèles et des tâches de file, routage des files par classe, typage strict (declare(strict_types=1)).
+API : mêmes services métier que l’interface, exposés en REST (section 19), ce qui prépare une application mobile.
+17.3 Infrastructure cible
+Composant
+ | Production (recommandation)
+ | Serveur applicatif
+ | VPS Linux (Ubuntu Server LTS), 4 vCPU, 8 Go de RAM minimum au lancement, Nginx, PHP-FPM ; montée en charge horizontale possible
+ | Base de données
+ | MySQL 8.4 sur le même serveur au départ, puis serveur dédié ; sauvegardes automatiques
+ | Redis, Horizon, Reverb
+ | Services gérés par Supervisor, redémarrage automatique
+ | Planificateur
+ | Une seule entrée cron : schedule:run chaque minute (recommandation EduLab)
+ | Vidéo
+ | Stockage objet + CDN pour les flux HLS ; ou hébergeur vidéo spécialisé (Bunny Stream, Vimeo) à arbitrer selon le volume
+ | CDN et pare-feu applicatif
+ | Cloudflare (cache des ressources statiques, protection DDoS, pare-feu applicatif WAF, Turnstile)
+ | Environnements
+ | Local (Docker / Laravel Sail), recette (staging, données fictives), production
+ | Localisation
+ | Hébergeur à choisir selon la latence vers le Burkina Faso et les contraintes légales de localisation des données (section 20.12)
+ | 
+17.4 Tâches planifiées et files
+Tâche
+ | Fréquence
+ | Réconciliation des paiements en attente
+ | Toutes les 15 min
+ | Rappels de séances, d’échéances, de devoirs, d’expiration d’accès
+ | Toutes les heures
+ | Publication des contenus programmés (pages, articles, cours, annonces)
+ | Chaque minute
+ | Expiration des accès, des coupons, des brouillons IA, des liens de devis
+ | Quotidienne
+ | Renouvellements et relances d’abonnements
+ | Quotidienne
+ | Purge selon les durées de conservation
+ | Quotidienne
+ | Sauvegardes et vérification d’intégrité
+ | Quotidienne
+ | Plan du site XML, index de recherche
+ | Quotidienne
+ | Rapport de santé (files en échec, espace disque, certificats TLS)
+ | Quotidienne
+ | 
+Toutes les tâches de file ont un nombre de tentatives (3 par défaut, comme EduLab), un délai d’attente, et une file dédiée par nature (emails, pdf, video, ai, webhooks) pour qu’une tâche lente ne bloque pas les autres. Le pilote de file « sync » est interdit en production.
+18. Modèle de données
+18.1 Conventions
+Clés primaires entières en interne et identifiant public ULID dans les URL et l’API (aucun identifiant séquentiel exposé).
+Horodatages created_at et updated_at partout ; suppression douce (deleted_at) pour les objets à corbeille (cours, organisations, utilisateurs, pages).
+Encodage utf8mb4 (accents, langues africaines, émojis) ; montants en entiers (FCFA) avec code devise.
+Champs traduisibles en JSON par langue ; colonnes chiffrées pour les données sensibles (secrets, comptes rendus de coaching, notes d’entretien).
+Index sur toutes les clés étrangères, les slugs, les statuts et les colonnes filtrées (EduLab 3.0 a ajouté des index sur courses.slug, courses.status, courses.category_id, categories.slug, purchase_details.type, blogs.slug, theme_settings.key, users.guard).
+Migrations versionnées, réversibles, exécutées par le pipeline de déploiement ; aucune modification manuelle du schéma en production.
+18.2 Entités principales par domaine
+Domaine
+ | Tables principales
+ | Socle
+ | users, user_profiles, roles, permissions, model_has_roles, role_has_permissions, sessions, personal_access_tokens, two_factor (colonnes users), login_attempts, settings, languages, translations, countries, states, cities, timezones, media, activity_log, notifications, modules, feature_flags, api_keys
+ | CMS
+ | pages, page_revisions, page_templates, global_sections, menus, menu_items, forms, form_fields, form_submissions, redirects, themes, theme_settings, popups
+ | Contenus
+ | blogs, blog_categories, tags, taggables, faqs, faq_groups, testimonials, resources, newsletter_subscribers
+ | LMS
+ | categories, subjects, levels, course_languages, courses, course_instructors, course_faqs, course_outcomes, course_requirements, chapters, topics, topic_videos, topic_readings, topic_supplements, topic_attachments, bundles, bundle_courses, enrollments, topic_progress, course_notes, waitlists, course_forms, course_form_answers, reviews, wishlists, notices
+ | Évaluations
+ | quizzes, questions, question_options, question_banks, quiz_attempts, quiz_answers, assignments, assignment_submissions, submission_files, rubrics, certificate_templates, certificates, badges, user_badges
+ | Commerce
+ | carts, cart_items, orders, order_items, payments, payment_methods, payment_events (webhooks), installments, invoices, invoice_lines, credit_notes, coupons, coupon_usages, taxes, payouts
+ | Organisations
+ | organizations, organization_sites, organization_members, member_groups
+ | Support
+ | tickets, ticket_messages, ticket_categories, course_questions, course_answers, canned_responses
+ | Métier
+ | leads, lead_activities, appointments, availability_slots, quotes, quote_lines, quote_versions, missions, mission_steps, mission_tasks, action_plans, action_items, diagnostics, diagnostic_axes, diagnostic_scores, observations, interviews, mystery_campaigns, mystery_visits, mystery_scores, evaluation_grids, grid_items, coaching_cycles, coaching_sessions, coaching_goals, coaching_notes (chiffré), sessions, session_dates, session_registrations, attendances, charters, charter_signatures, surveys, survey_questions, survey_responses, impact_indicators, indicator_measures
+ | LiveClass
+ | live_sessions, live_session_hosts, live_attendances, live_chat_messages, live_questions, live_polls, live_poll_votes, live_recordings
+ | Subscription
+ | subscription_plans, subscription_plan_courses, user_subscriptions, subscription_payments
+ | Tenanta (base centrale)
+ | tenants, domains, tenant_owners, saas_plans, billings, saas_invoices, saas_payments, provisioning_logs, billing_settings_log
+ | CourseAI
+ | ai_drafts, ai_usage_logs, ai_learning_paths, ai_budgets
+ | 
+Le dictionnaire de données complet (colonnes, types, contraintes, index) et le schéma entité-relation sont des livrables du lot 1, maintenus à jour à chaque migration.
+19. API
+ID
+ | Exigence
+ | Priorité
+ | API-01
+ | API REST versionnée (/api/v1), au format JSON ; documentation OpenAPI 3 générée automatiquement et publiée pour les développeurs autorisés.
+ | Must
+ | API-02
+ | Authentification par jetons Sanctum à portée limitée (abilities), durée d’expiration, révocation ; clés d’API pour les intégrations externes, gérées dans Admin → Clés d’API (création, portées, IP autorisées, expiration, rotation, journal).
+ | Must
+ | API-03
+ | Limitation de débit : 60 requêtes par minute par jeton par défaut, valeurs propres aux routes sensibles ; en-têtes X-RateLimit renvoyés.
+ | Must
+ | API-04
+ | Pagination par curseur, filtres et tris documentés, champs inclus à la demande ; format d’erreur uniforme (code, message, détails de validation) ; aucune trace technique dans les erreurs de production.
+ | Must
+ | API-05
+ | Les autorisations de l’API passent par les mêmes Policies que l’interface.
+ | Must
+ | API-06
+ | Groupes d’endpoints : auth, profil, catalogue, cours, inscriptions, progression, quiz, devoirs, certificats (dont vérification publique), panier et commandes, paiements (webhooks entrants), notifications, tickets, sessions, CourseAI (25 endpoints), LiveClass.
+ | Must
+ | API-07
+ | Webhooks sortants vers des outils tiers (inscription, paiement, achèvement) signés par HMAC, avec nouvelles tentatives.
+ | Could
+ | 
+20. Sécurité
+La plateforme vise la conformité à l’OWASP ASVS niveau 2 (applications manipulant des données personnelles et des paiements) et couvre l’OWASP Top 10. Les mesures d’EduLab (filtrage HTML, protection contre l’affectation de masse, limitation des tentatives, contrôle des fichiers, routes de modification en POST/PUT/DELETE uniquement, recommandations d’environnement) sont reprises comme socle minimal et renforcées.
+20.1 Principes
+Sécurité dès la conception : chaque fonction passe une revue de menaces (qui peut faire quoi, quelles données, quel impact).
+Moindre privilège et refus par défaut, à tous les niveaux (rôles, base de données, serveur, clés d’API).
+Défense en profondeur : pare-feu applicatif, validation, autorisation, filtrage en sortie, CSP, journalisation.
+Aucun secret dans le code ni dans le dépôt Git.
+20.2 Authentification et sessions
+ID
+ | Exigence
+ | Priorité
+ | SEC-AUTH-01
+ | Mots de passe hachés en Argon2id ; longueur de 12 à 128 caractères (EduLab : 8 minimum, relevé à 12) ; refus des mots de passe compromis connus (vérification par k-anonymat).
+ | Must
+ | SEC-AUTH-02
+ | Double authentification TOTP (application d’authentification) avec codes de secours : obligatoire pour le super-administrateur, le personnel, les formateurs et les organisations ; facultative pour les apprenants. Clés d’accès (passkeys) proposées.
+ | Must
+ | SEC-AUTH-03
+ | Limitation des tentatives (valeurs EduLab) : connexion 5 par minute, inscription 10 par minute, mot de passe oublié 5 par minute, réinitialisation 5 par minute ; puis blocage progressif par compte et par IP, et alerte après 10 échecs.
+ | Must
+ | SEC-AUTH-04
+ | Jetons de réinitialisation valables 60 minutes, à usage unique ; message identique que le compte existe ou non (pas d’énumération des comptes).
+ | Must
+ | SEC-AUTH-05
+ | Vérification de l’adresse e-mail avant tout achat ou accès à un espace.
+ | Must
+ | SEC-AUTH-06
+ | Gardes séparées (web pour les apprenants, admin pour l’administration et les espaces professionnels), comme EduLab ; chemin d’accès à l’administration personnalisable ; restriction facultative par adresse IP.
+ | Must
+ | SEC-AUTH-07
+ | Session régénérée à la connexion (pas de fixation), cookies HttpOnly, Secure, SameSite=Lax ; expiration après 30 minutes d’inactivité dans l’administration et 8 heures côté apprenant ; déconnexion de toutes les sessions au changement de mot de passe.
+ | Must
+ | SEC-AUTH-08
+ | Page « Appareils et sessions » : liste des sessions actives, déconnexion à distance ; e-mail d’alerte lors d’une connexion depuis un nouvel appareil.
+ | Should
+ | SEC-AUTH-09
+ | Connexion Google (OAuth 2.0 avec PKCE) facultative pour les apprenants.
+ | Should
+ | SEC-AUTH-10
+ | Le premier super-administrateur est créé en console ; aucun compte ni mot de passe par défaut n’existe jamais en production.
+ | Must
+ | 
+20.3 Autorisations
+ID
+ | Exigence
+ | Priorité
+ | SEC-AUTHZ-01
+ | Chaque route, action de contrôleur et endpoint d’API est protégé par une permission et une Policy ; un test automatisé échoue si une route d’administration n’a pas de middleware d’autorisation.
+ | Must
+ | SEC-AUTHZ-02
+ | Prévention des références directes non sécurisées (IDOR) : liaison de route limitée au périmètre (scoped bindings), identifiants publics ULID, vérification systématique de l’appartenance.
+ | Must
+ | SEC-AUTHZ-03
+ | Affectation de masse interdite : listes $fillable explicites et liste d’exclusion globale (role, permissions, is_admin, guard, tenant_id, is_verify, _token, _method).
+ | Must
+ | SEC-AUTHZ-04
+ | Actions sensibles (rôles, remboursements, suppression définitive, export de données, modules) confirmées par la ressaisie du mot de passe ou un code 2FA.
+ | Must
+ | 
+20.4 Validation et injections
+ID
+ | Exigence
+ | Priorité
+ | SEC-INP-01
+ | Validation côté serveur de toute entrée par Form Request (type, longueur, format, listes de valeurs) ; la validation côté client n’est qu’un confort.
+ | Must
+ | SEC-INP-02
+ | Requêtes SQL uniquement via Eloquent ou le Query Builder avec paramètres liés ; toute requête brute est revue et paramétrée ; noms de colonnes de tri et de filtre limités à une liste blanche.
+ | Must
+ | SEC-INP-03
+ | XSS : échappement automatique de Vue et Blade ; v-html et {!! !!} interdits sauf sur du contenu passé par HTMLPurifier (règle EduLab « ne jamais afficher un contenu utilisateur sans échappement »), contrôlé par une règle d’analyse statique.
+ | Must
+ | SEC-INP-04
+ | Protection CSRF sur toutes les requêtes de modification ; aucune modification de données par une requête GET.
+ | Must
+ | SEC-INP-05
+ | Prévention SSRF : les URL fournies par un utilisateur (vidéo externe, intégration iframe, webhook) sont contrôlées par liste blanche de domaines, et les adresses internes et privées sont refusées.
+ | Must
+ | SEC-INP-06
+ | Pas d’appel à shell_exec, exec ou eval dans le code applicatif (EduLab a supprimé un système qui utilisait shell_exec en v3.0) ; FFmpeg est appelé via une bibliothèque avec arguments échappés, dans une file isolée.
+ | Must
+ | SEC-INP-07
+ | Protection contre la désérialisation non sûre et les injections d’en-têtes d’e-mail.
+ | Must
+ | 
+20.5 En-têtes et transport
+ID
+ | Exigence
+ | Priorité
+ | SEC-HTTP-01
+ | HTTPS partout, redirection automatique, TLS 1.2 minimum (1.3 recommandé), HSTS avec preload ; détection correcte derrière un proxy (X-Forwarded-Proto, Cloudflare), comme EduLab.
+ | Must
+ | SEC-HTTP-02
+ | Politique de sécurité du contenu (CSP) stricte avec nonces, sans script en ligne ; liste blanche des domaines tiers (paiement, vidéo, chat) ; rapports de violation collectés.
+ | Must
+ | SEC-HTTP-03
+ | En-têtes : X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy restrictive (caméra et micro autorisés seulement sur les salles LiveClass), frame-ancestors none (sauf intégrations autorisées), CORP et COOP.
+ | Must
+ | SEC-HTTP-04
+ | CORS limité aux origines connues pour l’API.
+ | Must
+ | 
+20.6 Fichiers et médias
+ID
+ | Exigence
+ | Priorité
+ | SEC-FILE-01
+ | Liste blanche d’extensions et vérification du type réel (MIME par analyse du contenu), y compris pour les images en base64 (comportement EduLab) ; tout fichier non conforme est rejeté et jamais stocké.
+ | Must
+ | SEC-FILE-02
+ | Taille maximale par type ; noms de fichiers régénérés aléatoirement ; stockage hors de la racine web.
+ | Must
+ | SEC-FILE-03
+ | Fichiers privés (devoirs, supports payants, rapports, factures) servis uniquement par URL signées à durée limitée, après contrôle d’autorisation.
+ | Must
+ | SEC-FILE-04
+ | Images ré-encodées à l’import (suppression des charges cachées et des métadonnées EXIF, dont la géolocalisation).
+ | Must
+ | SEC-FILE-05
+ | Analyse antivirus (ClamAV) en file d’attente avant mise à disposition des fichiers déposés par les utilisateurs.
+ | Must
+ | SEC-FILE-06
+ | SVG refusés pour les utilisateurs non administrateurs ; SVG administrateurs filtrés ; archives ZIP refusées ou contrôlées (bombe de décompression).
+ | Must
+ | SEC-FILE-07
+ | Dossiers storage et bootstrap/cache non accessibles depuis le web (recommandation EduLab) ; listage des répertoires désactivé.
+ | Must
+ | 
+20.7 Paiements
+ID
+ | Exigence
+ | Priorité
+ | SEC-PAY-01
+ | Paiements par pages hébergées des prestataires : la plateforme ne voit ni ne stocke aucune donnée de carte (périmètre PCI DSS réduit au questionnaire SAQ A).
+ | Must
+ | SEC-PAY-02
+ | Vérification de la signature de chaque webhook, contrôle du montant, de la devise et de la référence par rapport à la commande, idempotence, journal immuable.
+ | Must
+ | SEC-PAY-03
+ | Clés des prestataires chiffrées en base (comme Tenanta), clés de test et de production séparées, accès limité à la permission dédiée.
+ | Must
+ | SEC-PAY-04
+ | Contrôles antifraude simples : limitation des tentatives de paiement, détection des coupons utilisés de façon anormale.
+ | Should
+ | 
+20.8 Secrets et chiffrement
+ID
+ | Exigence
+ | Priorité
+ | SEC-CRY-01
+ | Variables d’environnement hors du dépôt ; secrets de production dans un coffre (gestionnaire de secrets de l’hébergeur ou fichier chiffré Laravel) ; APP_KEY unique par environnement, avec procédure de rotation.
+ | Must
+ | SEC-CRY-02
+ | Chiffrement applicatif (casts chiffrés) des colonnes sensibles : secrets d’intégration, comptes rendus de coaching, notes d’entretien de diagnostic, codes 2FA.
+ | Must
+ | SEC-CRY-03
+ | Chiffrement des sauvegardes et du disque de stockage.
+ | Must
+ | 
+20.9 Constructeur de pages, IA et multi-location
+ID
+ | Exigence
+ | Priorité
+ | SEC-SPEC-01
+ | Constructeur : schéma de blocs validé côté serveur, texte riche purifié, bloc HTML réservé au super-administrateur et journalisé, iframes limitées à une liste blanche, CSS personnalisé filtré (pas d’url() externes non autorisées).
+ | Must
+ | SEC-SPEC-02
+ | IA : aucune donnée personnelle envoyée, protection contre l’injection d’instructions (séparation des consignes et des contenus, pas d’exécution d’actions à partir d’une réponse sans validation humaine), sortie purifiée, quotas.
+ | Must
+ | SEC-SPEC-03
+ | Multi-location : vérification d’abonnement en échec fermé, portée tenant_id appliquée partout, cache, files et stockage préfixés par tenant, suite de tests d’isolation obligatoire.
+ | Must (si module actif)
+ | 
+20.10 Journalisation, surveillance et réponse aux incidents
+ID
+ | Exigence
+ | Priorité
+ | SEC-LOG-01
+ | Journal d’audit horodaté et non modifiable : connexions et échecs, changements de mot de passe et de 2FA, actions d’administration, modifications de rôles, exports, remboursements, actions sur les modules, emprunts d’identité.
+ | Must
+ | SEC-LOG-02
+ | Aucune donnée sensible dans les journaux (mots de passe, jetons, numéros complets, contenus de coaching).
+ | Must
+ | SEC-LOG-03
+ | Suivi des erreurs (Sentry ou équivalent), surveillance de disponibilité avec alerte, tableau de bord Laravel Pulse ; Telescope réservé au développement.
+ | Must
+ | SEC-LOG-04
+ | Détection d’intrusion de base : fail2ban sur SSH et sur les connexions, alertes sur les pics d’erreurs 401/403/429.
+ | Must
+ | SEC-LOG-05
+ | Procédure de réponse aux incidents : qualification, confinement, correction, notification à l’autorité de protection des données et aux personnes concernées dans les délais légaux, retour d’expérience.
+ | Must
+ | 
+20.11 Sécurité du cycle de développement et de l’exploitation
+ID
+ | Exigence
+ | Priorité
+ | SEC-OPS-01
+ | Production : APP_ENV=production, APP_DEBUG=false (recommandations EduLab), expose_php désactivé, versions des logiciels masquées.
+ | Must
+ | SEC-OPS-02
+ | Serveur durci : accès SSH par clé uniquement, pas de connexion root, pare-feu (ports 80, 443 et SSH restreint), mises à jour de sécurité automatiques, utilisateur système dédié à l’application, base de données non exposée sur Internet.
+ | Must
+ | SEC-OPS-03
+ | Analyse des dépendances à chaque intégration (composer audit, npm audit) et mises à jour automatisées (Dependabot ou Renovate) ; dépendances abandonnées interdites.
+ | Must
+ | SEC-OPS-04
+ | Analyse statique (Larastan niveau élevé, règles de sécurité) et analyse dynamique (OWASP ZAP) dans le pipeline sur l’environnement de recette.
+ | Must
+ | SEC-OPS-05
+ | Test d’intrusion par un tiers indépendant avant la mise en production, puis une fois par an ; correction des failles critiques et élevées avant mise en ligne.
+ | Must
+ | SEC-OPS-06
+ | Sauvegardes : base quotidienne et fichiers quotidiens (incrémentaux), chiffrées, copiées hors site, conservées 30 jours (quotidiennes) et 12 mois (mensuelles) ; test de restauration chaque trimestre. Objectifs : perte de données maximale 24 h (RPO), remise en service en 4 h (RTO).
+ | Must
+ | 
+20.12 Protection des données personnelles
+La plateforme traite des données d’identification, de formation, de paiement et des données confidentielles (coaching, diagnostics). Le cadre de référence est la loi burkinabè sur la protection des données personnelles. La loi n° 001-2021/AN du 30 mars 2021, sous le contrôle de la Commission de l’informatique et des libertés (CIL), a été annoncée comme abrogée par la loi n° 037-2026/ALP promulguée en septembre 2026, qui confierait la régulation à un nouvel organe issu de la fusion de la CIL avec l’autorité de régulation de la communication.
+À vérifier par un juriste avant le lancement : texte applicable, autorité compétente, formalités préalables (déclaration ou autorisation), obligation éventuelle d’héberger certaines données au Burkina Faso, et règles de transfert hors du pays (hébergeur, prestataires de paiement, d’e-mail et d’IA). Le RGPD européen s’applique en plus si des personnes situées dans l’Union européenne sont ciblées.
+ID
+ | Exigence
+ | Priorité
+ | PRIV-01
+ | Registre des traitements tenu dans l’administration (finalité, base légale, données, destinataires, durée, mesures de sécurité).
+ | Must
+ | PRIV-02
+ | Information des personnes : politique de confidentialité claire, mentions aux points de collecte, consentement explicite pour la newsletter, les cookies non essentiels et les enquêtes.
+ | Must
+ | PRIV-03
+ | Droits des personnes en libre-service : accès et export (JSON/PDF), rectification, suppression du compte (avec anonymisation des données à conserver légalement comme les factures), opposition aux communications.
+ | Must
+ | PRIV-04
+ | Minimisation : seules les données nécessaires sont collectées ; aucune donnée de santé de patients n’est collectée par les enquêtes de satisfaction ou les visites mystère.
+ | Must
+ | PRIV-05
+ | Durées de conservation paramétrées et purge automatique (ex. prospects non convertis : 3 ans ; journaux techniques : 12 mois ; comptes inactifs : notification puis anonymisation après 3 ans).
+ | Must
+ | PRIV-06
+ | Contrats de sous-traitance avec les prestataires (hébergeur, e-mail, paiement, IA, visioconférence) et liste publique des sous-traitants.
+ | Must
+ | 
+21. Performance, référencement et accessibilité
+21.1 Performance
+Indicateur
+ | Cible (mobile 4G, 75e centile)
+ | LCP (affichage du contenu principal)
+ | < 2,5 s
+ | INP (réactivité)
+ | < 200 ms
+ | CLS (stabilité visuelle)
+ | < 0,1
+ | TTFB (premier octet) des pages publiques
+ | < 600 ms
+ | Poids de la page d’accueil
+ | < 1,5 Mo au premier chargement
+ | Score Lighthouse (performance, accessibilité, bonnes pratiques, SEO)
+ | ≥ 90 sur les pages publiques
+ | Temps de réponse de l’API (95e centile)
+ | < 400 ms
+ | Charge supportée au lancement
+ | 500 utilisateurs simultanés sans dégradation
+ | 
+ID
+ | Exigence
+ | Priorité
+ | PERF-01
+ | Cache Redis pour la configuration, les réglages du thème (cache permanent vidé à l’enregistrement, comme EduLab), les menus, les listes de référentiels ; cache de pages publiques pour les visiteurs anonymes ; CDN pour les ressources statiques.
+ | Must
+ | PERF-02
+ | config:cache, route:cache, view:cache et event:cache exécutés à chaque déploiement ; OPcache activé (le gain le plus important selon EduLab).
+ | Must
+ | PERF-03
+ | Requêtes optimisées : chargement anticipé des relations (le chargement paresseux est bloqué en développement pour détecter les requêtes N+1), comptages SQL directs, pagination partout, tableaux de bord limités (top 10).
+ | Must
+ | PERF-04
+ | Images responsives (srcset) en WebP/AVIF, chargement différé, dimensions explicites ; polices auto-hébergées en sous-ensembles ; JavaScript découpé par page.
+ | Must
+ | PERF-05
+ | Vidéo en streaming adaptatif HLS ; mode économie de données.
+ | Must
+ | PERF-06
+ | Traitements lourds (PDF, vidéo, e-mails, IA, exports) toujours en file d’attente.
+ | Must
+ | PERF-07
+ | Application web progressive (PWA) : installable, mise en cache des ressources, page hors connexion.
+ | Should
+ | 
+21.2 Référencement naturel
+ID
+ | Exigence
+ | Priorité
+ | SEO-01
+ | Rendu serveur des pages publiques ; URL propres et stables en français ; balise canonique ; pagination indexable.
+ | Must
+ | SEO-02
+ | Balises titre et description par page avec valeurs par défaut intelligentes ; Open Graph et Twitter Cards.
+ | Must
+ | SEO-03
+ | Données structurées schema.org : Organization et LocalBusiness (Ouagadougou), Course, Event (cohortes et sessions), EducationalOccupationalCredential (certificats), FAQPage, BreadcrumbList, Review, Article, Person (formateurs).
+ | Must
+ | SEO-04
+ | Plan du site XML automatique (par langue), robots.txt modifiable, balises hreflang.
+ | Must
+ | SEO-05
+ | Gestion des redirections 301 et suivi des 404 ; redirection automatique quand un slug change.
+ | Must
+ | SEO-06
+ | Fiche Google Business Profile reliée (hors plateforme, recommandée).
+ | Should
+ | 
+21.3 Accessibilité et compatibilité
+ID
+ | Exigence
+ | Priorité
+ | A11Y-01
+ | Conformité WCAG 2.2 niveau AA : contrastes, navigation complète au clavier, focus visible, libellés de formulaires, textes alternatifs, structure de titres, attributs ARIA, sous-titres des vidéos.
+ | Must
+ | A11Y-02
+ | Respect du réglage « réduire les animations » ; zoom à 200 % sans perte d’information.
+ | Must
+ | A11Y-03
+ | Navigateurs : deux dernières versions de Chrome, Firefox, Safari, Edge ; Chrome Android et Samsung Internet sur des appareils d’entrée de gamme (2 Go de RAM).
+ | Must
+ | A11Y-04
+ | Mise en page responsive de 320 px à 2560 px de large.
+ | Must
+ | 
+22. Qualité, tests, déploiement et exploitation
+22.1 Qualité du code
+ID
+ | Exigence
+ | Priorité
+ | QA-01
+ | Normes : PSR-12 via Laravel Pint, ESLint et Prettier, TypeScript strict ; analyse statique Larastan (niveau 8 visé) ; aucune alerte autorisée dans la branche principale.
+ | Must
+ | QA-02
+ | Revue de code obligatoire par un second développeur pour toute fusion ; liste de contrôle sécurité dans le modèle de demande de fusion.
+ | Must
+ | QA-03
+ | Tests automatisés : unitaires et fonctionnels Pest (couverture ≥ 80 % sur les services métier, autorisations et paiements) ; composants Vitest ; parcours de bout en bout Playwright (inscription, achat Orange Money simulé, suivi de cours, quiz, certificat, devis accepté, constructeur de pages, activation d’un module).
+ | Must
+ | QA-04
+ | Tests de charge (k6) avant la mise en production ; tests d’accessibilité automatisés (axe) sur les pages clés.
+ | Should
+ | QA-05
+ | Documentation : décisions d’architecture (ADR), dictionnaire de données, OpenAPI, guide de création d’un module et d’un bloc, guide d’utilisation de l’administration par profil.
+ | Must
+ | 
+22.2 Intégration et déploiement continus
+Branches courtes et demandes de fusion vers la branche principale (flux de travail « trunk-based »).
+Pipeline (GitHub Actions ou GitLab CI) à chaque demande de fusion : installation, Pint, ESLint, Larastan, tests Pest et Vitest, construction front, composer audit et npm audit.
+Fusion validée : déploiement automatique en recette, tests Playwright, analyse OWASP ZAP.
+Mise en production sur validation manuelle : déploiement sans interruption (release atomique, lien symbolique), migrations, mise en cache, redémarrage des workers, test de fumée.
+Retour arrière en une commande vers la version précédente.
+22.3 Exploitation
+Supervision : disponibilité (objectif 99,5 % mensuel hors maintenance planifiée), erreurs, files d’attente, espace disque, expiration des certificats TLS.
+Fenêtres de maintenance annoncées 48 h à l’avance, de nuit ; page de maintenance personnalisée.
+Mises à jour : correctifs de sécurité de Laravel, PHP et des dépendances appliqués sous 7 jours (48 h pour une faille critique) ; montée de version majeure de Laravel planifiée chaque année, avant la fin du support de sécurité (Laravel 13 : 1er trimestre 2028).
+Garantie de 3 mois après la mise en production, puis contrat de maintenance (corrective, évolutive, sécurité) avec délais d’intervention : critique 4 h ouvrées, majeur 1 jour ouvré, mineur 5 jours ouvrés.
+23. Lots, planning et recette
+23.1 Découpage en lots
+Durées indicatives pour une équipe de 2 développeurs Laravel/Vue, 1 designer UX/UI à temps partiel et 1 chef de projet. Elles sont à confirmer par le prestataire retenu après chiffrage détaillé.
+Lot
+ | Contenu
+ | Durée
+ | Jalon de fin
+ | 0. Cadrage et design
+ | Ateliers, parcours utilisateurs, arborescence, maquettes des 5 accueils et des espaces, système de design, prototype cliquable
+ | 5 sem.
+ | Maquettes validées
+ | 1. Socle
+ | Architecture, modules, authentification et 2FA, RBAC, paramètres, médias, langues, audit, CI/CD, environnements, durcissement
+ | 5 sem.
+ | Socle sécurisé en recette
+ | 2. Site et constructeur
+ | Constructeur de pages, bibliothèque de blocs, menus, formulaires, 5 accueils, pages du site, blog, FAQ, témoignages, SEO
+ | 7 sem.
+ | Site vitrine publiable
+ | 3. LMS cœur
+ | Référentiels, cours, curriculum, leçons, vidéo HLS, lecteur, progression, quiz, devoirs, certificats, avis, packs
+ | 8 sem.
+ | Premier cours de bout en bout
+ | 4. E-commerce
+ | Panier, coupons, Orange Money et virement, échéanciers, factures, rapports
+ | 4 sem.
+ | Paiement réel en recette
+ | 5. Espaces et communication
+ | Espaces organisation, formateur, apprenant ; notifications, e-mails, annonces, tickets
+ | 4 sem.
+ | Espaces complets
+ | 6. Modules métier
+ | Offres et formules, programmes et cohortes, CRM et devis, missions, diagnostic, visite mystère, coaching, sessions, charte, impact
+ | 9 sem.
+ | Cohorte pilote et mission pilote simulées
+ | 7. LiveClass et Subscription
+ | Classes en direct (Zoom en priorité, salle native WebRTC, puis LiveKit), enregistrements, abonnements
+ | 4 sem.
+ | Séance Zoom enregistrée et publiée automatiquement
+ | 8. CourseAI
+ | Fournisseurs IA, assistants, panneau, parcours, rapport d’usage
+ | 3 sem.
+ | IA en recette
+ | 9. Recette et lancement
+ | Recette globale, test d’intrusion, tests de charge, reprise des contenus, formation des administrateurs, mise en production
+ | 4 sem.
+ | Mise en production
+ | 10. Tenanta (optionnel)
+ | SaaS multi-instances, facturation, portail, site central
+ | 6 sem.
+ | Sur décision ultérieure
+ | 
+Total indicatif hors Tenanta : environ 53 semaines de travail cumulées. En parallélisant les lots 2 et 3 après le socle, la mise en production peut intervenir environ 10 mois après le lancement. Une mise en ligne anticipée du site vitrine est possible à la fin du lot 2 (environ 4 mois).
+23.2 Livrables
+Code source complet, versionné, propriété de PRIME RISE ACADEMY, sans dépendance à une licence propriétaire tierce.
+Maquettes et système de design (fichiers sources).
+Documentation technique (architecture, dictionnaire de données, API, création de modules et de blocs, exploitation, sauvegarde et restauration).
+Guides d’utilisation par profil (administrateur, organisation, formateur, apprenant) et vidéos courtes de prise en main.
+Rapports de tests automatisés, de performance, d’accessibilité et de test d’intrusion avec preuves de correction.
+Procès-verbaux de recette par lot.
+23.3 Recette
+Chaque exigence Must et Should dispose d’au moins un cas de test, rattaché à son identifiant.
+Recette par lot sur l’environnement de recette, avec des données réalistes, par PRIME RISE ACADEMY assistée du chef de projet.
+Anomalies classées : bloquante (empêche un parcours clé ou expose des données), majeure (fonction dégradée sans contournement), mineure (contournement possible ou cosmétique).
+Critères d’acceptation d’un lot : 0 anomalie bloquante, 0 majeure, mineures planifiées ; tests automatisés au vert ; objectifs de performance et d’accessibilité atteints sur les pages du lot.
+Mise en production conditionnée au test d’intrusion sans faille critique ou élevée ouverte.
+Vérification d’aptitude au bon fonctionnement (VABF) puis de service régulier (VSR) pendant 1 mois après la mise en production.
+24. Hypothèses et points ouverts
+N°
+ | Sujet
+ | Décision attendue
+ | Responsable
+ | 1
+ | Agrégateur de paiement mobile
+ | Choisir entre CinetPay, PayDunya, FedaPay, Ligdicash ou l’API Orange directe (frais, délais de versement, Moov Money, carte)
+ | PRIME RISE + prestataire
+ | 2
+ | Fiscalité
+ | Taux et régime de TVA applicables aux formations, mentions obligatoires des factures (IFU, RCCM)
+ | Comptable
+ | 3
+ | Protection des données
+ | Texte applicable (loi 037-2026/ALP ou 001-2021/AN), formalités, localisation de l’hébergement
+ | Juriste
+ | 4
+ | Hébergement
+ | Hébergeur et pays (latence, coût, contraintes légales), hébergement vidéo
+ | PRIME RISE + prestataire
+ | 5
+ | Nom de domaine et adresses e-mail
+ | Domaine (.bf, .com ou les deux), messagerie professionnelle (l’adresse Gmail actuelle est à remplacer)
+ | PRIME RISE
+ | 6
+ | WhatsApp et SMS
+ | Fournisseur de l’API WhatsApp Business et d’envoi de SMS au Burkina Faso
+ | PRIME RISE + prestataire
+ | 7
+ | Visioconférence
+ | Zoom (déjà utilisé pour les certificats 2027 : type de compte et accès API à confirmer) ; salle native et LiveKit à terme
+ | PRIME RISE
+ | 8
+ | Contenus
+ | Textes, photos professionnelles, vidéos de présentation, témoignages et logos clients autorisés
+ | PRIME RISE
+ | 9
+ | IA
+ | Fournisseur, budget mensuel, usages autorisés
+ | PRIME RISE
+ | 10
+ | Module Tenanta
+ | Opportunité d’une offre en marque blanche pour des réseaux ou des mutuelles
+ | PRIME RISE
+ | 11
+ | Accueil par défaut
+ | Choix de l’accueil actif au lancement parmi les 5 modèles
+ | PRIME RISE
+ | 12
+ | Langues
+ | Anglais au lancement ou plus tard ; autres langues
+ | PRIME RISE
+ | 13
+ | Tarifs des certificats 2027
+ | Prix par participant, tarifs de groupe, échéancier et durée d’accès aux enregistrements, à saisir avant l’ouverture des inscriptions (première cohorte : 11 janvier 2027)
+ | PRIME RISE
+ | 14
+ | Calendrier de mise en ligne
+ | La première cohorte démarre avant la fin du projet : prévoir une mise en ligne anticipée du site vitrine et des inscriptions (paiement mobile, QR code), les séances se tenant sur Zoom en attendant le module complet
+ | PRIME RISE + prestataire
+ | 15
+ | Secteurs et formules au lancement
+ | Liste des secteurs publiés et des formules de chacun (mutuelles, protection sociale, pharmacies, entreprises…)
+ | PRIME RISE
+ | 
+Annexe A. Traçabilité des fonctions EduLab
+Ce tableau montre que chaque fonction documentée d’EduLab est couverte par une exigence. Les deux seules fonctions volontairement exclues sont la licence et l’installateur web.
+Fonction EduLab
+ | Couverture
+ | Localisation : pays, régions, villes, fuseaux, langues, icônes et fournisseurs
+ | LMS-REF-03, LMS-REF-04, I18N-01 à 06
+ | Catégories, matières, niveaux, fournisseurs de réunion
+ | LMS-REF-01 à 05
+ | Création de cours en 8 phases, corbeille, restauration, suppression définitive
+ | Section 8.2, LMS-CRS-01 à 06
+ | Curriculum : chapitres, tri, suppression en cascade
+ | LMS-CUR-01, 02
+ | Leçons : Vidéo, Lecture, Supplément, Devoir, Quiz
+ | LMS-CUR-03, 04 et section 8.3
+ | Quiz : choix multiple, unique, texte à trous ; gestion des questions
+ | Section 9.1, QZ-01 à 05
+ | Packs de cours
+ | LMS-BDL-01 à 03
+ | Gestion des apprenants, organisations, formateurs
+ | Section 11.1, RBAC-01 à 07
+ | Personnel : permissions, rôles, utilisateurs
+ | RBAC-02
+ | Coupons (portée, type, usage, minimum, expiration, statut)
+ | CPN-01 à 06
+ | Témoignages, FAQ, blog et catégories, gestionnaire de pages
+ | LMS-REV-04, CNT-01, BLG-01 à 04, CMS-04
+ | Tableau d’annonces
+ | NTB-01, 02
+ | Certificats
+ | CRT-01 à 08
+ | Moyens de paiement, réglages, rapport de revenus
+ | Section 10.3, PAY-01 à 05, REP-01 à 03
+ | Réglages backend, SMTP, modèles d’e-mail, notifications
+ | Section 13.4, MAIL-01 à 04, NTF-01 à 05
+ | Activation des thèmes et réglages du thème (7 groupes)
+ | Section 6, HOME-01 à 05, section 13.4
+ | Tickets de support et support de cours
+ | SUP-01 à 05
+ | Espace organisation (formateurs, cours, apprenants, annonces, notifications, tickets)
+ | Section 11.2
+ | Espace formateur (cours, quiz, devoirs, apprenants, annonces, support)
+ | Section 11.3, ASG-01 à 06
+ | Espace étudiant (navigation, panier, coupons, lecteur, Mes cours, historique, quiz, tickets)
+ | Sections 8.7, 8.8, 10, 11.4
+ | Classes en direct, catégories et filtres, leçons multi-types, multilingue, SEO
+ | Sections 15.1, 8.6, 8.3, 13.3, 21.2
+ | Module Tenanta (SaaS)
+ | Section 15.3, TEN-01 à 09
+ | Module Subscription
+ | Section 15.2, SUB-01 à 06
+ | Module CourseAI
+ | Section 15.4, AI-01 à 12
+ | Module LiveClass
+ | Section 15.1, LIVE-01 à 12
+ | Gestion des modules : activer, désactiver, désinstaller
+ | Section 14, MOD-01 à 10
+ | Mesures de sécurité (section Advanced → Security)
+ | Section 20 (reprises et renforcées)
+ | Performance, cache, file d’attente, tâches planifiées
+ | Sections 17.4, 21.1
+ | Licence de module, achat Envato, installation par ZIP ou URL
+ | Exclu : EXC-01, EXC-03
+ | Installateur web et import de démonstration
+ | Exclu : EXC-02
+ | 
+Annexe B. Couverture de l’offre PRIME RISE ACADEMY
+Ce tableau relie les éléments de l’offre et les besoins exprimés par PRIME RISE ACADEMY aux exigences qui les couvrent.
+Élément de l’offre ou besoin
+ | Couverture
+ | Identité : raison d’être, devise, fondatrice, domaines
+ | Section 2.1, section 6 (accueils), page À propos (section 5)
+ | Trois certificats 2027 en ligne (12 semaines, 2 × 1 h par semaine, Zoom)
+ | Section 2.2, COH-01 à 05
+ | Séances enregistrées et suivi en mode asynchrone
+ | COH-06, COH-07, section 15.1
+ | Certificat sous réserve de 80 % de présence et d’une validation finale
+ | COH-08, COH-09, section 9.5
+ | Horaires affichés en GMT
+ | COH-04, section 3.4
+ | Inscription par QR code et contact WhatsApp
+ | COH-10, section 12
+ | Conformité au règlement n°07/2009/CM/UEMOA affichée
+ | COH-01
+ | Nombreux modules et services, au-delà du catalogue 2027
+ | OFF-02, sections 8 et 16
+ | Formules variables selon les modules, chacune avec son prix
+ | OFF-03, OFF-04, OFF-05
+ | Offres par secteur (mutuelles, protection sociale, pharmacies, entreprises…)
+ | OFF-01, section 5 (pages Secteurs)
+ | Échéanciers, remises de groupe et par volume
+ | OFF-06, section 10.2
+ | Offre pharmacies (exemple sectoriel) : diagnostic, visite mystère, charte, formules
+ | Sections 2.2, 16.3, 16.4, 16.7, OFF-03
+ | Inscription de groupes par une organisation
+ | COH-11, section 11.2
+ | Tout configurable dans le LMS
+ | Sections 13.4, 14, 16.9, 16.10
+ | 
+

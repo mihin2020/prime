@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – lecteur de cours</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:1450px;background:#fff;font-family:'Poppins',sans-serif">
+  <header style="background:#061E3A;color:#fff"><div style="display:flex;align-items:center;gap:18px;min-height:64px;padding:0 24px;flex-wrap:wrap"><a href="ApprenantDashboard.dc.html" style="color:#fff;display:flex;gap:8px;align-items:center;text-decoration:none;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Mon espace</a><span style="width:1px;height:24px;background:#16375E"></span><b style="flex:1;font-size:15px;color:#fff">Accueillir et fidéliser le patient au comptoir</b><span style="display:flex;gap:10px;align-items:center;font-size:13px;color:#C9D5E6">Progression 58 %<span class="bar" style="width:140px;background:#16375E"><span style="width:58%;background:#C19537"></span></span></span><button type="button" class="btn btn-sm" style="color:#fff;border-color:#2A5283"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg> Certificat</button></div></header>
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-start">
+    <main style="flex:999 1 640px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:20px">
+      <div style="aspect-ratio:16/8;border-radius:18px;background:#0F2E52;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <span style="position:absolute;top:16px;right:16px;font-size:12px;color:#8EA3C0">awa.ouedraogo@exemple.bf</span>
+        <button class="icon-btn" aria-label="Lecture" style="width:76px;height:76px;background:#C19537;color:#061E3A;border:0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z"/></svg></button>
+        <div style="position:absolute;left:16px;right:16px;bottom:16px;background:rgba(6,30,58,.85);border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;color:#fff;font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z"/></svg><span class="bar" style="flex:1;background:#2A5283"><span style="width:32%;background:#C19537"></span></span><span>4:50 / 15:30</span><span>1x</span><span>Auto · 360p</span><span>CC</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><span class="muted" style="font-size:13px">Chapitre 2 · Leçon 6</span><h1 style="font-size:24px;margin-top:4px">L’écoute active en 3 étapes</h1></div><div style="display:flex;gap:10px"><a href="#" class="btn btn-ghost btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Précédente</a><button class="btn btn-navy btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Marquer comme terminée</button><a href="#" class="btn btn-gold btn-sm">Suivante <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <nav class="tabs" aria-label="Onglets de la leçon" style="align-self:flex-start"><a href="#">Aperçu</a><a href="#">Ressources (2)</a><a href="#">Mes notes</a><a href="#" class="on">Questions (4)</a><a href="#">Annonces</a></nav>
+      <section style="display:flex;flex-direction:column;gap:14px">
+        <form style="display:flex;gap:10px"><label for="qq" style="position:absolute;left:-9999px">Poser une question</label><input id="qq" class="input pill" placeholder="Poser une question au formateur sur cette leçon…"><button class="btn btn-navy btn-sm" type="button">Publier</button></form>
+        <article class="card" style="padding:18px;display:flex;gap:14px"><span class="av">MK</span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><span style="font-size:14px"><b>Moussa K.</b> <span class="muted">· à 6:12 de la vidéo · il y a 1 jour</span></span><p style="font-size:14px">Comment reformuler quand le patient parle mooré et que je ne le comprends pas bien ?</p>
+          <div class="soft" style="padding:14px;display:flex;gap:12px"><span class="av" style="width:32px;height:32px;font-size:12px;background:#C19537;color:#061E3A">AB</span><span style="font-size:14px"><b>Aissata B.</b> <span class="chip c-gold">Formatrice</span><br>Excellente question : appuyez-vous sur un collègue et reformulez avec des gestes simples…</span></div>
+          <span style="display:flex;gap:14px;font-size:13px" class="muted"><span>▲ 12 utiles</span><span class="chip c-ok">Résolue</span></span></div></article>
+      </section>
+    </main>
+    <aside style="flex:1 1 380px;border-left:1px solid #E2E8F0;padding:24px;display:flex;flex-direction:column;gap:12px;background:#F6F8FB;min-height:1380px">
+      <h2 style="font-size:20px">Contenu du cours</h2>
+      <div class="card" style="overflow:hidden"><div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:14px">1. Les fondamentaux de l’accueil</b><br><span class="muted" style="font-size:12px">4/4 · 1 h 20</span></span><span style="color:#17703F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span></div></div>
+      <div class="card" style="overflow:hidden;border-color:#0A325D"><div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:#EEF3F9"><span><b style="font-size:14px;color:#0A325D">2. Communication et écoute active</b><br><span class="muted" style="font-size:12px">2/5 · 1 h 40</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></div>
+        <ul style="list-style:none;margin:0;padding:0;font-size:13px">
+          <li style="display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E2E8F0;align-items:center"><span style="color:#17703F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><span style="flex:1">5. Le non-verbal au comptoir</span><span class="muted">09:40</span></li>
+          <li style="display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E2E8F0;align-items:center;background:#FBF7EE;font-weight:600"><span style="color:#8A6516"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z"/></svg></span><span style="flex:1">6. L’écoute active en 3 étapes</span><span class="muted">15:30</span></li>
+          <li style="display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E2E8F0;align-items:center"><span class="muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span><span style="flex:1">7. Lecture : reformuler sans juger</span><span class="muted">8 min</span></li>
+          <li style="display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E2E8F0;align-items:center"><span class="muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12l2 2 4-4"/></svg></span><span style="flex:1">8. Quiz : communication</span><span class="muted">10 q.</span></li>
+          <li style="display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E2E8F0;align-items:center"><span class="muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span><span style="flex:1">9. Devoir : ma charte personnelle</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></li>
+        </ul></div>
+      <div class="card"><div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:14px">3. Situations difficiles et fidélisation</b><br><span class="muted" style="font-size:12px">0/3 · 1 h</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div></div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1450}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

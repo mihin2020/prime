@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Organisation – tableau de bord de l’officine</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="org" active="dash" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Pharmacie (Nom) · tableau de bord" user="Dr (Nom)" initials="DN" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Collaborateurs inscrits</span><b>9 / 9</b></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Progression moyenne</span><b>64 %</b><div class="bar"><span style="width:64%"></span></div></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Certificats obtenus</span><b>11</b></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Score d’accueil</span><b style="color:#17703F">82 / 100</b><span class="chip c-ok" style="align-self:flex-start">+31 depuis le diagnostic</span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:2 1 560px;padding:24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Mon accompagnement · formule Essentiel</h2><a href="OrgAccompagnement.dc.html" style="font-size:14px">Détails</a></div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:12px">
+        <li style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="stepdot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Cadrage</li><li style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="stepdot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Diagnostic</li><li style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="stepdot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Intervention</li><li style="display:flex;flex-direction:column;gap:6px;align-items:center;font-weight:600"><span class="stepdot on">4</span>Plan d’action</li><li style="display:flex;flex-direction:column;gap:6px;align-items:center"><span class="stepdot">5</span>Suivi</li>
+      </ol>
+      <div class="soft" style="padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12l2 2 4-4"/></svg><span style="flex:1"><b>Plan d’action :</b> 7 engagements sur 10 tenus. Prochaine mesure le 15 mars 2027.</span><a href="OrgAccompagnement.dc.html" class="btn btn-ghost btn-sm">Mettre à jour</a></div>
+    </section>
+    <section class="card" style="flex:1 1 320px;padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:18px">À régler</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><span><b>Solde formule Essentiel</b><br><span class="muted" style="font-size:12px">Échéance le 15 mars 2027</span></span><b>700 000 FCFA</b></div>
+      <a href="OrgFactures.dc.html" class="btn btn-navy btn-sm">Payer maintenant</a>
+    </section>
+  </div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Progression de l’équipe</h2><a href="OrgCollaborateurs.dc.html" style="font-size:14px">Gérer l’équipe</a></div>
+    <table class="tbl"><thead><tr><th scope="col" style="width:30%">Collaborateur</th><th scope="col" style="width:20%">Poste</th><th scope="col" style="width:30%">Formation en cours</th><th scope="col" style="width:20%">Progression</th></tr></thead><tbody>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:32px;height:32px;font-size:12px">AO</span>Awa Ouédraogo</span></td><td>Préparatrice</td><td>Accueillir et fidéliser le patient</td><td><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="flex:1"><span style="width:58%"></span></span>58 %</span></td></tr>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:32px;height:32px;font-size:12px">MK</span>Moussa Kaboré</span></td><td>Vendeur</td><td>Accueillir et fidéliser le patient</td><td><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="flex:1"><span style="width:92%;background:#17703F"></span></span>92 %</span></td></tr>
+      <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:32px;height:32px;font-size:12px">RS</span>Rasmata Sanou</span></td><td>Caissière</td><td>Communication verbale</td><td><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="flex:1"><span style="width:8%;background:#B42318"></span></span>8 % <span class="chip c-err">Relancer</span></span></td></tr>
+    </tbody></table>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

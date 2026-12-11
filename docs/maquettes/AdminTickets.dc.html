@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – support : file des tickets</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="tickets" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Support" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Ouverts</span><b>7</b></div><div class="kpi"><span class="muted" style="font-size:13px">En attente client</span><b>4</b></div><div class="kpi"><span class="muted" style="font-size:13px">1re réponse moyenne</span><b>3 h 10</b></div><div class="kpi"><span class="muted" style="font-size:13px">Satisfaction</span><b>4,7 / 5</b></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><nav class="tabs" style="padding:4px" aria-label="Statut"><a href="#" class="on">Ouverts</a><a href="#">En attente</a><a href="#">Répondus</a><a href="#">Fermés</a></nav><select class="select" aria-label="Catégorie" style="width:180px;min-height:40px;border-radius:999px"><option>Toutes catégories</option><option>Paiement</option><option>Technique</option></select><select class="select" aria-label="Assigné à" style="width:180px;min-height:40px;border-radius:999px"><option>Tous les agents</option></select></div>
+  <div style="overflow-x:auto"><table class="tbl" style="min-width:900px;background:#fff"><thead><tr><th scope="col" style="width:10%">N°</th><th scope="col" style="width:30%">Sujet</th><th scope="col" style="width:16%">Demandeur</th><th scope="col" style="width:12%">Catégorie</th><th scope="col" style="width:10%">Priorité</th><th scope="col" style="width:12%">Assigné</th><th scope="col" style="width:10%">Âge</th></tr></thead><tbody>
+    <tr><td><b>T-1046</b></td><td>Paiement débité mais accès non ouvert</td><td>Moussa Kaboré</td><td>Paiement</td><td><span class="chip c-err">Urgente</span></td><td><span class="av" style="width:28px;height:28px;font-size:11px">FT</span></td><td>35 min</td></tr>
+    <tr><td><b>T-1045</b></td><td>Changer le nom sur mon certificat</td><td>Fatimata S.</td><td>Certificat</td><td><span class="chip c-warn">Normale</span></td><td><span class="muted" style="font-size:13px">Non assigné</span></td><td>2 h</td></tr>
+    <tr><td><b>T-1043</b></td><td>Accès à la séance en direct</td><td>Awa Ouédraogo</td><td>Cours</td><td><span class="chip c-mute">Basse</span></td><td><span class="av" style="width:28px;height:28px;font-size:11px">AB</span></td><td>3 h</td></tr>
+  </tbody></table></div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:16px">T-1046 · Paiement débité mais accès non ouvert</b><span style="display:flex;gap:8px"><select class="select" aria-label="Assigner" style="width:170px;min-height:36px;border-radius:999px;font-size:13px"><option>Fatima T. (comptable)</option></select><button class="btn btn-ghost btn-sm" type="button">Modèles de réponse</button></span></div>
+    <div class="goldsoft" style="padding:12px 14px;font-size:13px;display:flex;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8A6516"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><b>Note interne :</b> webhook Orange Money reçu à 09:12 avec statut « pending ». Relancer la réconciliation.</span></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><label for="rp" style="position:absolute;left:-9999px">Réponse</label><textarea id="rp" class="textarea" style="min-height:70px;border-radius:16px">Bonjour Moussa, nous avons bien reçu votre paiement. Votre accès vient d’être ouvert…</textarea><span style="display:flex;flex-direction:column;gap:8px"><button class="btn btn-ghost btn-sm" type="button">Note interne</button><button class="btn btn-navy btn-sm" type="button">Répondre</button></span></div>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

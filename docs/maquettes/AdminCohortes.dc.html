@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – cohortes : calendrier, Zoom, enregistrements, règles de certificat, QR code</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="cohorts" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Cohortes et sessions" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><nav class="tabs" aria-label="Statut"><a href="#" class="on">À venir (3)</a><a href="#">En cours (0)</a><a href="#">Terminées</a></nav><button class="btn btn-gold btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouvelle cohorte</button></div>
+  <div style="overflow-x:auto"><table class="tbl" style="min-width:900px;background:#fff"><thead><tr><th scope="col" style="width:30%">Programme</th><th scope="col" style="width:16%">Période</th><th scope="col" style="width:18%">Rythme (GMT)</th><th scope="col" style="width:10%">Inscrits</th><th scope="col" style="width:14%">Statut</th><th scope="col" style="width:12%">…</th></tr></thead><tbody>
+    <tr><td><b>Créer et faire agréer une mutuelle sociale</b><br><span class="muted" style="font-size:12px">Cohorte janv. 2027</span></td><td>11 janv. – 2 avr. 2027</td><td>Lun. et mer. · 19 h – 20 h</td><td>[N]</td><td><span class="chip c-ok">Inscriptions ouvertes</span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+    <tr style="background:#EEF3F9"><td><b>Comptabilité des mutuelles sociales (PCMS)</b><br><span class="muted" style="font-size:12px">Cohorte mars 2027 · en modification</span></td><td>22 mars – 9 juin 2027</td><td>Lun. et mer. · 19 h – 20 h</td><td>[N]</td><td><span class="chip c-ok">Inscriptions ouvertes</span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+    <tr><td><b>Fondamentaux de la protection sociale et de la CSU</b><br><span class="muted" style="font-size:12px">Cohorte mars 2027</span></td><td>23 mars – 10 juin 2027</td><td>Mar. et jeu. · 19 h – 20 h</td><td>[N]</td><td><span class="chip c-warn">Brouillon</span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+  </tbody></table></div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <form class="card" style="flex:2 1 620px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="font-size:20px">Modifier la cohorte · PCMS mars 2027</h2><span class="chip c-info">Modifications non enregistrées</span></div>
+      <b style="font-size:14px;color:#0A325D">1. Programme et dates</b>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <div class="field"><label for="c1">Programme *</label><select id="c1" class="select"><option>Comptabilité des mutuelles sociales (PCMS)</option></select></div>
+        <div class="field"><label for="c2">Nom de la cohorte *</label><input id="c2" class="input" value="Cohorte mars 2027"></div>
+        <div class="field"><label for="c3">Date de démarrage *</label><input id="c3" class="input" value="22/03/2027"></div>
+        <div class="field"><label for="c4">Date de fin *</label><input id="c4" class="input" value="09/06/2027"><span class="help">12 semaines · 24 séances générées</span></div>
+      </div>
+      <b style="font-size:14px;color:#0A325D">2. Créneaux hebdomadaires</b>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><select class="select" aria-label="Jour" style="width:150px"><option>Lundi</option></select><input class="input" aria-label="Début" value="19:00" style="width:100px"><span class="muted">à</span><input class="input" aria-label="Fin" value="20:00" style="width:100px"><select class="select" aria-label="Fuseau" style="width:150px"><option>GMT (Ouagadougou)</option></select><button class="icon-btn" type="button" aria-label="Supprimer le créneau" style="width:36px;height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button></div>
+        <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><select class="select" aria-label="Jour" style="width:150px"><option>Mercredi</option></select><input class="input" aria-label="Début" value="19:00" style="width:100px"><span class="muted">à</span><input class="input" aria-label="Fin" value="20:00" style="width:100px"><select class="select" aria-label="Fuseau" style="width:150px"><option>GMT (Ouagadougou)</option></select><button class="icon-btn" type="button" aria-label="Supprimer le créneau" style="width:36px;height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button></div>
+        <button class="btn btn-ghost btn-sm" type="button" style="align-self:flex-start"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Ajouter un créneau</button>
+      </div>
+      <b style="font-size:14px;color:#0A325D">3. Séances en direct et enregistrements</b>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <div class="field"><label for="c5">Outil de visioconférence</label><select id="c5" class="select"><option>Zoom (compte connecté)</option><option>Salle intégrée</option><option>Google Meet</option></select></div>
+        <div class="field"><label for="c6">Création des réunions</label><select id="c6" class="select"><option>Automatique, une réunion par séance</option><option>Lien unique pour la cohorte</option></select></div>
+      </div>
+      <label class="check" style="justify-content:space-between"><span>Publier l’enregistrement dans l’espace apprenant après chaque séance</span><span class="switch" role="img" aria-label="Activé"></span></label>
+      <label class="check" style="justify-content:space-between"><span>Ouvrir le programme en mode asynchrone (inscription possible après le démarrage)</span><span class="switch" role="img" aria-label="Activé"></span></label>
+      <div class="field"><label for="c7">Durée d’accès aux enregistrements</label><select id="c7" class="select"><option>12 mois après la fin de la cohorte</option><option>Illimitée</option></select></div>
+      <b style="font-size:14px;color:#0A325D">4. Règles du certificat</b>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+        <div class="field"><label for="c8">Présence minimale</label><input id="c8" class="input" value="80 %"></div>
+        <div class="field"><label for="c9">Validation finale</label><select id="c9" class="select"><option>Évaluation finale ≥ 60 %</option><option>Projet corrigé</option><option>Aucune</option></select></div>
+        <div class="field"><label for="c10">Le replay compte comme présence</label><select id="c10" class="select"><option>Non</option><option>Oui, si visionné à 90 %</option></select></div>
+      </div>
+      <b style="font-size:14px;color:#0A325D">5. Tarif et capacité</b>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+        <div class="field"><label for="c11">Formule de prix</label><select id="c11" class="select"><option>Tarif du programme</option><option>Tarif propre à la cohorte</option></select></div>
+        <div class="field"><label for="c12">Échéancier</label><select id="c12" class="select"><option>1 fois ou 3 fois</option></select></div>
+        <div class="field"><label for="c13">Places</label><input id="c13" class="input" placeholder="Illimité"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #E2E8F0;padding-top:16px"><button class="btn btn-ghost" type="button">Annuler</button><button class="btn btn-navy" type="button">Enregistrer la cohorte</button></div>
+    </form>
+    <aside style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px">
+      <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center"><b style="align-self:flex-start">QR code d’inscription</b><span style="width:168px;height:168px;border:2px solid #0A325D;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#0A325D"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span class="muted" style="font-size:12px;word-break:break-all">primeriseacademy.com/i/pcms-mars-2027</span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> PNG</button><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> SVG pour l’affiche</button></div><span class="muted" style="font-size:12px">Suivi des inscriptions par QR, lien direct et WhatsApp.</span></div>
+      <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:10px"><b>Contact affiché</b><div class="field"><label for="c14">WhatsApp</label><input id="c14" class="input" value="+226 66 37 94 84"></div></div>
+      <div class="soft" style="padding:18px;display:flex;flex-direction:column;gap:8px;font-size:13px"><b style="font-size:14px">Séances générées</b><span>Lun. 22 mars · 19 h – 20 h</span><span>Mer. 24 mars · 19 h – 20 h</span><span>Lun. 29 mars · 19 h – 20 h</span><span class="muted">… 21 autres · jours fériés à exclure</span></div>
+    </aside>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

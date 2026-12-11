@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – tableau de bord</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="student" active="dash" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Bonjour Awa" user="Awa Ouédraogo" initials="AO" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="background:#0A325D;color:#fff;border-radius:22px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 380px"><span style="color:#E9D3A3;font-size:13px">Reprendre là où vous vous êtes arrêtée</span><b style="font-size:22px;color:#fff">Accueillir et fidéliser le patient au comptoir</b><span style="color:#C9D5E6;font-size:14px">Chapitre 2 · Leçon 6 : l’écoute active en 3 étapes</span><div class="bar" style="background:#16375E;margin-top:8px"><span style="width:58%;background:#C19537"></span></div><span style="font-size:12px;color:#C9D5E6">58 % terminé</span></div>
+    <a href="ApprenantLecteur.dc.html" class="btn btn-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z"/></svg> Reprendre</a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+    <div class="kpi"><span class="muted" style="font-size:13px;display:flex;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></svg> Formations en cours</span><b>3</b></div>
+    <div class="kpi"><span class="muted" style="font-size:13px;display:flex;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Terminées</span><b>2</b></div>
+    <div class="kpi"><span class="muted" style="font-size:13px;display:flex;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg> Certificats</span><b>2</b></div>
+    <div class="kpi"><span class="muted" style="font-size:13px;display:flex;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Temps d’apprentissage</span><b>14 h 20</b></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:2 1 520px;padding:24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Mes formations</h2><a href="ApprenantFormations.dc.html" style="font-size:14px">Tout voir</a></div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #E2E8F0;padding-bottom:16px"><span style="width:84px;height:56px;border-radius:10px;background:#0A325D"></span><span style="flex:1;min-width:200px"><b style="font-size:15px">Accueillir et fidéliser le patient</b><div class="bar" style="margin-top:8px"><span style="width:58%"></span></div></span><span class="muted" style="font-size:13px">58 %</span><a href="ApprenantLecteur.dc.html" class="btn btn-ghost btn-sm">Continuer</a></div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #E2E8F0;padding-bottom:16px"><span style="width:84px;height:56px;border-radius:10px;background:#1F4E5F"></span><span style="flex:1;min-width:200px"><b style="font-size:15px">AMU et tiers payant</b><div class="bar" style="margin-top:8px"><span style="width:12%"></span></div></span><span class="muted" style="font-size:13px">12 %</span><a href="ApprenantLecteur.dc.html" class="btn btn-ghost btn-sm">Continuer</a></div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="width:84px;height:56px;border-radius:10px;background:#6E5013"></span><span style="flex:1;min-width:200px"><b style="font-size:15px">Certificat Créer et faire agréer une mutuelle sociale</b><div class="bar" style="margin-top:8px"><span style="width:33%;background:#C19537"></span></div></span><span class="muted" style="font-size:13px">Séance 2/6</span><a href="#" class="btn btn-ghost btn-sm">Voir</a></div>
+    </section>
+    <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:20px">
+      <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px">À venir</h2>
+        <div class="goldsoft" style="padding:14px;display:flex;gap:12px;align-items:center"><span style="color:#8A6516"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span style="flex:1;font-size:14px"><b>Séance en direct 3/6</b><br><span class="muted" style="font-size:12px">Lun. 25 janv., 19 h · ouverture 10 min avant</span></span><a href="#" class="btn btn-navy btn-sm">Rejoindre</a></div>
+        <div class="soft" style="padding:14px;display:flex;gap:12px;align-items:center"><span style="color:#0A325D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span><span style="flex:1;font-size:14px"><b>Devoir : charte personnelle</b><br><span class="muted" style="font-size:12px">À rendre avant le 28 janv.</span></span><span class="chip c-warn">J-3</span></div>
+      </section>
+      <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:17px">Annonces</h2><div style="font-size:14px;display:flex;flex-direction:column;gap:4px"><b>Nouveau support : fiche réflexe AMU</b><span class="muted" style="font-size:13px">Disponible dans « Ressources » · il y a 2 jours</span></div></section>
+    </div>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

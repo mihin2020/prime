@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Organisation – devis, factures et échéances</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="org" active="billing" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Devis et factures" user="Dr (Nom)" initials="DN" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Total facturé</span><b>1 485 500</b><span class="muted" style="font-size:12px">FCFA HT</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Payé</span><b style="color:#17703F">785 500</b><span class="muted" style="font-size:12px">FCFA</span></div>
+    <div class="kpi" style="border-color:#F2D2A9;background:#FEF8F0"><span class="muted" style="font-size:13px">Prochaine échéance</span><b>700 000</b><span class="chip c-warn" style="align-self:flex-start">15 mars 2027</span></div>
+  </div>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:18px">Échéancier · formule Essentiel</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+      <div class="soft" style="padding:16px;display:flex;gap:14px;align-items:center"><span class="stepdot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span style="flex:1;font-size:14px"><b>Acompte 50 %</b><br><span class="muted" style="font-size:12px">Payé le 15 oct. 2026 · Orange Money</span></span><b>700 000</b></div>
+      <div style="padding:16px;display:flex;gap:14px;align-items:center;border:2px solid #C19537;border-radius:14px;background:#FBF7EE"><span class="stepdot" style="background:#F7EEDA;color:#8A6516">2</span><span style="flex:1;font-size:14px"><b>Solde 50 %</b><br><span class="muted" style="font-size:12px">À régler avant le 15 mars 2027</span></span><a href="Paiement.dc.html" class="btn btn-navy btn-sm">Payer 700 000</a></div>
+    </div>
+  </section>
+  <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+    <nav class="tabs" style="padding:4px;align-self:flex-start" aria-label="Documents"><a href="#" class="on">Factures (3)</a><a href="#">Devis (2)</a><a href="#">Avoirs (0)</a></nav>
+    <table class="tbl"><thead><tr><th scope="col" style="width:18%">Numéro</th><th scope="col" style="width:34%">Objet</th><th scope="col" style="width:14%">Date</th><th scope="col" style="width:14%">Montant</th><th scope="col" style="width:10%">Statut</th><th scope="col" style="width:10%">PDF</th></tr></thead><tbody>
+      <tr><td><b>PRA-2026-00028</b></td><td>Acompte formule Essentiel</td><td>15 oct. 2026</td><td>700 000</td><td><span class="chip c-ok">Payée</span></td><td><a href="#" aria-label="Télécharger la facture PRA-2026-00028"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a></td></tr>
+      <tr><td><b>PRA-2026-00035</b></td><td>Formations en ligne (3 places)</td><td>2 déc. 2026</td><td>85 500</td><td><span class="chip c-ok">Payée</span></td><td><a href="#" aria-label="Télécharger la facture PRA-2026-00035"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a></td></tr>
+      <tr><td><b>PRA-2027-00007</b></td><td>Solde formule Essentiel</td><td>15 mars 2027</td><td>700 000</td><td><span class="chip c-warn">À payer</span></td><td><a href="#" aria-label="Télécharger la facture PRA-2027-00007"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a></td></tr>
+    </tbody></table>
+  </section>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

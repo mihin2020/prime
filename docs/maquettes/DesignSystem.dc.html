@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Système de design – Poppins, couleurs, composants</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:1440px;height:1760px;box-sizing:border-box;padding:64px;background:#fff;display:flex;flex-direction:column;gap:44px;font-family:'Poppins',sans-serif">
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">PRIME RISE ACADEMY · Système de design</span><h1 style="font-size:44px;font-weight:700">Fondations de l’interface</h1><p class="muted">Police unique Poppins (400, 500, 600, 700). Couleurs issues du logo. Coins arrondis 12 à 28 px, boutons en pilule.</p></div>
+    <img src="/_blob/ea8ccc7bfa4dfe7499b63c2bb02d27f3" alt="Logo PRIME RISE ACADEMY" style="width:110px;height:104px;object-fit:contain">
+  </header>
+  <section style="display:flex;flex-direction:column;gap:16px"><h2 style="font-size:20px">Couleurs</h2>
+    <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px">
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#0A325D"></span><b style="font-size:13px">Bleu marine</b><span class="muted" style="font-size:12px">#0A325D · principal</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#061E3A"></span><b style="font-size:13px">Marine nuit</b><span class="muted" style="font-size:12px">#061E3A · pied, menus</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#C19537"></span><b style="font-size:13px">Or</b><span class="muted" style="font-size:12px">#C19537 · actions</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#8A6516"></span><b style="font-size:13px">Or texte</b><span class="muted" style="font-size:12px">#8A6516 · 5,1:1</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#EEF3F9;border:1px solid #E2E8F0"></span><b style="font-size:13px">Bleu brume</b><span class="muted" style="font-size:12px">#EEF3F9 · fonds</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#FBF7EE;border:1px solid #E2E8F0"></span><b style="font-size:13px">Ivoire or</b><span class="muted" style="font-size:12px">#FBF7EE · fonds</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#13213A"></span><b style="font-size:13px">Encre</b><span class="muted" style="font-size:12px">#13213A · texte</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="height:88px;border-radius:14px;background:#55627A"></span><b style="font-size:13px">Gris texte</b><span class="muted" style="font-size:12px">#55627A · 6:1</span></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="chip c-ok">Succès #17703F</span><span class="chip c-err">Erreur #B42318</span><span class="chip c-warn">Alerte #9A4A07</span><span class="chip c-info">Information #175CD3</span><span class="chip c-mute">Neutre</span><span class="chip c-gold">Mise en avant</span></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:20px">Typographie Poppins</h2>
+      <div style="font-size:54px;font-weight:700;letter-spacing:-.02em;line-height:1.1">Titre H1 · 54/700</div>
+      <div style="font-size:38px;font-weight:700">Titre H2 · 38/700</div>
+      <div style="font-size:22px;font-weight:600">Titre H3 · 22/600</div>
+      <div style="font-size:17px;font-weight:500">Accroche · 17/500</div>
+      <div style="font-size:15px">Texte courant · 15/400, interligne 1,6. Lisible sur mobile d’entrée de gamme.</div>
+      <div class="eyebrow">Surtitre · 13/600 capitales</div>
+      <div class="muted" style="font-size:12px">Aide et légende · 12/400</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px"><h2 style="font-size:20px">Boutons</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-gold">Action principale <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button><button class="btn btn-navy">Action secondaire</button><button class="btn btn-ghost">Contour</button><button class="btn btn-danger">Supprimer</button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn btn-navy btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Petit</button><button class="btn btn-ghost btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Modifier</button><button class="btn btn-navy" disabled style="opacity:.45;cursor:not-allowed">Désactivé</button><button class="btn btn-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Enregistrement…</button><button class="icon-btn" aria-label="Plus d’actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div>
+      <h2 style="font-size:20px;margin-top:8px">Étiquettes et navigation</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="lvl">Avancé</span><span class="tag">Accueil patient</span><span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 3 h</span><span class="stars" aria-label="Note 5 sur 5">★★★★★</span></div>
+      <nav class="tabs" aria-label="Exemple d’onglets" style="align-self:flex-start"><a href="#" class="on">Aperçu</a><a href="#">Curriculum</a><a href="#">Formateur</a><a href="#">Avis</a></nav>
+    </div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px"><div style="grid-column:1/-1"><h2 style="font-size:20px">Champs de formulaire</h2></div>
+    <div class="field"><label for="d1">Nom complet</label><input id="d1" class="input" placeholder="Ex. Awa Ouédraogo"><span class="help">Tel qu’il figurera sur le certificat.</span></div>
+    <div class="field"><label for="d2">Téléphone WhatsApp</label><input id="d2" class="input is-err" value="66 37 94"><span class="err-t" style="display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg> Numéro incomplet : 8 chiffres attendus.</span></div>
+    <div class="field"><label for="d3">Ville</label><select id="d3" class="select"><option>Ouagadougou</option><option>Bobo-Dioulasso</option></select></div>
+    <div class="field"><label for="d4">Votre message</label><textarea id="d4" class="textarea" placeholder="Décrivez votre besoin…"></textarea></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><span class="lbl">Choix</span><label class="check"><input type="checkbox" checked> Recevoir les rappels par WhatsApp</label><label class="check"><input type="radio" name="r" checked> Orange Money</label><label class="check"><input type="radio" name="r"> Virement bancaire</label><span style="display:flex;gap:10px;align-items:center"><span class="switch" role="img" aria-label="Activé"></span> Module actif</span><span style="display:flex;gap:10px;align-items:center"><span class="switch off" role="img" aria-label="Désactivé"></span> Module inactif</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><span class="lbl">Progression et dépôt</span><div class="bar"><span style="width:64%"></span></div><span class="muted" style="font-size:13px">64 % terminé · 9 leçons sur 14</span><div style="border:1.5px dashed #9DB2CE;border-radius:14px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;background:#F6F8FB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b style="font-size:14px">Glissez vos fichiers ici</b><span class="help">PDF, DOCX, JPG · 20 Mo max</span></div></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+    <div class="kpi"><span class="muted" style="font-size:13px">Chiffre d’affaires du mois</span><b>4 850 000</b><span class="chip c-ok" style="align-self:flex-start">+12 % vs octobre</span></div>
+    <div class="kpi"><span class="muted" style="font-size:13px">Apprenants actifs</span><b>312</b><span class="chip c-info" style="align-self:flex-start">48 nouveaux</span></div>
+    <div class="toast" role="status"><span style="color:#17703F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><span style="flex:1"><b style="display:block">Cours publié</b><span class="muted" style="font-size:13px">Visible dans le catalogue.</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+    <div class="toast" role="alert" style="border-color:#F5C2BC"><span style="color:#B42318"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span style="flex:1"><b style="display:block">Paiement refusé</b><span class="muted" style="font-size:13px">Solde Orange Money insuffisant.</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

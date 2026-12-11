@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – pipeline des prospects (CRM)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+.col{flex:1 1 220px;min-width:220px;background:#EEF3F9;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}.lead{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="crm" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Prospects et devis" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px"><span>Pipeline : <b>9 350 000 FCFA</b></span><span>Taux de conversion : <b>38 %</b></span><span>Délai moyen de signature : <b>12 j</b></span></span><span style="display:flex;gap:10px"><nav class="tabs" style="padding:4px" aria-label="Vue"><a href="#" class="on">Tableau</a><a href="#">Liste</a><a href="#">Rendez-vous</a></nav><a href="AdminDevisEditeur.dc.html" class="btn btn-gold btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouveau devis</a></span></div>
+  <div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;align-items:flex-start">
+    <div class="col"><b style="font-size:14px;display:flex;justify-content:space-between">Nouveaux <span class="chip c-info">3</span></b>
+      <div class="lead"><b>Pharmacie du Marché</b><span class="muted">Bobo-Dioulasso · 7 pers.</span><span class="tag" style="align-self:flex-start">Formule Découverte</span><span class="muted" style="font-size:11px">Site · il y a 2 h</span></div>
+      <div class="lead"><b>Groupement [Nom]</b><span class="muted">Ouagadougou · 4 officines</span><span class="tag" style="align-self:flex-start">Excellence · réseau</span><span class="muted" style="font-size:11px">WhatsApp · hier</span></div>
+    </div>
+    <div class="col"><b style="font-size:14px;display:flex;justify-content:space-between">Cadrage planifié <span class="chip c-info">2</span></b>
+      <div class="lead"><b>Pharmacie [Nom 3]</b><span class="muted">Ouaga 2000 · 12 pers.</span><span style="display:flex;gap:6px;align-items:center;color:#0A325D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Lun. 14 déc., 9 h</span></div>
+    </div>
+    <div class="col"><b style="font-size:14px;display:flex;justify-content:space-between">Devis envoyé <span class="chip c-gold">3</span></b>
+      <div class="lead" style="border-color:#C19537"><b>Pharmacie [Nom 4]</b><span class="muted">DV-2026-0121 · Essentiel</span><b style="color:#0A325D">1 400 000 FCFA</b><span class="chip c-warn" style="align-self:flex-start">Relance prévue demain</span></div>
+      <div class="lead"><b>Pharmacie [Nom 5]</b><span class="muted">DV-2026-0119 · à la carte</span><b style="color:#0A325D">550 000 FCFA</b></div>
+    </div>
+    <div class="col"><b style="font-size:14px;display:flex;justify-content:space-between">Négociation <span class="chip c-mute">1</span></b>
+      <div class="lead"><b>Réseau [Nom]</b><span class="muted">DV-2026-0115 · Excellence × 3</span><b style="color:#0A325D">6 750 000 FCFA</b><span class="muted" style="font-size:11px">Remise réseau −10 % incluse</span></div>
+    </div>
+    <div class="col" style="background:#E6F4EC"><b style="font-size:14px;display:flex;justify-content:space-between">Gagnés <span class="chip c-ok">4</span></b>
+      <div class="lead"><b>Pharmacie [Nom]</b><span class="muted">DV-2026-0118 · accepté le 11 déc.</span><a href="AdminMissions.dc.html" style="font-size:12px">Voir la mission M-2026-014</a></div>
+    </div>
+    <div class="col" style="background:#F6F8FB"><b style="font-size:14px;display:flex;justify-content:space-between">Perdus <span class="chip c-mute">2</span></b>
+      <div class="lead" style="opacity:.75"><b>Pharmacie [Nom 6]</b><span class="muted">Motif : budget reporté à 2027</span></div>
+    </div>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – coupons : liste et modification</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="coupons" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Coupons et remises" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section style="flex:2 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><nav class="tabs" style="padding:4px" aria-label="Type"><a href="#" class="on">Codes promo (5)</a><a href="#">Remises automatiques (2)</a></nav><button class="btn btn-gold btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouveau coupon</button></div>
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:720px;background:#fff"><thead><tr><th scope="col" style="width:18%">Code</th><th scope="col" style="width:20%">Portée</th><th scope="col" style="width:14%">Remise</th><th scope="col" style="width:16%">Utilisations</th><th scope="col" style="width:14%">Expire</th><th scope="col" style="width:10%">Actif</th><th scope="col" style="width:8%">…</th></tr></thead><tbody>
+        <tr style="background:#EEF3F9"><td><b style="font-family:monospace;font-size:14px">ACCUEIL10</b></td><td>Catégorie · Accueil patient</td><td>10 %</td><td>24 / 200</td><td>31 janv. 2027</td><td><span class="switch" role="img" aria-label="Actif"></span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+        <tr><td><b style="font-family:monospace;font-size:14px">BIENVENUE</b></td><td>Global</td><td>5 000 FCFA</td><td>81 / ∞</td><td>—</td><td><span class="switch" role="img" aria-label="Actif"></span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+        <tr><td><b style="font-family:monospace;font-size:14px">AMU2026</b></td><td>Cours · AMU et tiers payant</td><td>20 %</td><td>40 / 40</td><td><span class="chip c-mute">Expiré</span></td><td><span class="switch off" role="img" aria-label="Inactif"></span></td><td><button class="icon-btn" aria-label="Actions" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+      </tbody></table></div>
+      <div class="soft" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:14px"><b>Remises automatiques actives</b><span style="display:flex;gap:10px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#17703F"><path d="M20 6 9 17l-5-5"/></svg> −10 % dès 3 inscrits d’une même organisation d’un même groupement (formules)</span><span style="display:flex;gap:10px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#17703F"><path d="M20 6 9 17l-5-5"/></svg> Certificat en ligne : 75 000 FCFA / personne dès 5 inscrits</span></div>
+    </section>
+    <form class="card" style="flex:1 1 400px;padding:24px;display:flex;flex-direction:column;gap:14px;border-color:#0A325D;box-shadow:0 18px 40px rgba(6,30,58,.12)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Modifier le coupon</h2><button class="icon-btn" type="button" aria-label="Fermer" style="width:34px;height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="field"><label for="c1">Code</label><div style="display:flex;gap:8px"><input id="c1" class="input" value="ACCUEIL10" style="font-family:monospace;font-weight:600"><button class="btn btn-ghost btn-sm" type="button">Générer</button></div></div>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="lbl" style="margin-bottom:8px">Portée</legend><nav class="tabs" style="padding:4px"><a href="#">Global</a><a href="#" class="on">Catégorie</a><a href="#">Cours</a></nav></fieldset>
+      <div class="field"><label for="c2">Catégories</label><select id="c2" class="select"><option>Accueil patient</option></select></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="field"><label for="c3">Type de remise</label><select id="c3" class="select"><option>Pourcentage</option><option>Montant fixe</option></select></div><div class="field"><label for="c4">Valeur</label><input id="c4" class="input" value="10 %"></div>
+        <div class="field"><label for="c5">Max. par apprenant</label><input id="c5" class="input" value="1"></div><div class="field"><label for="c6">Plafond global</label><input id="c6" class="input" value="200"></div>
+        <div class="field"><label for="c7">Commande minimale</label><input id="c7" class="input" value="30 000 FCFA"></div><div class="field"><label for="c8">Expire le</label><input id="c8" class="input" value="31/01/2027"></div></div>
+      <label class="check" style="font-size:13px"><input type="checkbox"> Cumulable avec d’autres remises</label>
+      <div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E2E8F0;padding-top:14px"><span style="display:flex;gap:10px;align-items:center;font-size:13px"><span class="switch" role="img" aria-label="Actif"></span> Actif</span><span style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm" type="button">Annuler</button><button class="btn btn-navy btn-sm" type="button">Mettre à jour</button></span></div>
+    </form>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

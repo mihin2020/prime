@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Offres et formules (par secteur, configurables)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;font-family:'Poppins',sans-serif">
+<dc-import name="SiteHeader" active="plans" hint-size="100%,124px"></dc-import>
+<section class="pagehead"><span aria-hidden="true" style="position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;border:44px solid #DCE6F2"></span><span aria-hidden="true" style="position:absolute;left:6%;bottom:28px;width:18px;height:18px;background:#C19537;transform:rotate(45deg)"></span><div class="wrap" style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;padding-top:64px"><h1 style="font-size:46px;font-weight:700;padding-bottom:40px">Offres et formules</h1><nav aria-label="Fil d’Ariane" class="crumb"><a href="Main.dc.html" style="text-decoration:none;color:#55627A">Accueil</a><span style="color:#C19537">•</span><span style="color:#0A325D;font-weight:500">Offres</span></nav></div></section>
+<section class="sec">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center"><h2 class="h2">Une offre par secteur, des formules à la carte</h2><p class="muted" style="max-width:760px">Chaque formule regroupe des modules de formation et des services. Son prix dépend des modules choisis, du nombre de participants et du format.</p></div>
+    <nav class="tabs" aria-label="Secteur" style="align-self:center"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><a href="#" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</a></sc-for></nav>
+    <span class="muted" style="text-align:center;font-size:14px">{{note}}</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;align-items:stretch">
+      <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+        <div class="card" style="padding:30px;display:flex;flex-direction:column;gap:14px;border:{{p.border}}">
+          <span class="chip c-gold" style="align-self:flex-start">{{p.badge}}</span>
+          <b style="font-size:22px">{{p.name}}</b>
+          <span class="muted" style="font-size:14px">{{p.who}}</span>
+          <span><span class="muted" style="font-size:13px">{{p.from}}</span><br><b style="font-size:28px;color:#0A325D">{{p.price}}</b></span>
+          <span class="tag" style="align-self:flex-start"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> {{p.dur}}</span>
+          <hr style="border:0;border-top:1px solid #E2E8F0;width:100%">
+          <b style="font-size:13px" class="muted">Modules inclus</b>
+          <sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#17703F"><path d="M20 6 9 17l-5-5"/></svg> {{it}}</span></sc-for>
+          <a href="Devis.dc.html" class="btn btn-navy" style="margin-top:auto">Choisir cette formule</a>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+<section class="sec" style="background:#F6F8FB">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px">
+    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:18px"><span class="eyebrow">Composer ma formule</span><h2 class="h2" style="font-size:30px">Choisissez vos modules, obtenez une estimation</h2><p class="muted">L’estimation se calcule selon les tarifs définis dans l’administration (par participant, par jour ou forfait). Le devis définitif suit l’entretien de cadrage.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px"><span class="card" style="padding:14px;display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg> Paiement en plusieurs fois</span><span class="card" style="padding:14px;display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg> Tarifs de groupe</span><span class="card" style="padding:14px;display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Orange Money, Moov, virement</span><span class="card" style="padding:14px;display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> En ligne ou sur site</span></div>
+    </div>
+    <form class="card" style="flex:1 1 420px;padding:28px;display:flex;flex-direction:column;gap:14px"><h3 style="font-size:20px">Simulateur</h3>
+      <label class="check" style="padding:12px;border:2px solid #0A325D;border-radius:12px;background:#EEF3F9"><input type="checkbox" checked> Certificat PCMS · [tarif] / participant</label>
+      <label class="check" style="padding:12px;border:2px solid #0A325D;border-radius:12px;background:#EEF3F9"><input type="checkbox" checked> Certificat protection sociale et CSU · [tarif] / participant</label>
+      <label class="check" style="padding:12px;border:1px solid #E2E8F0;border-radius:12px"><input type="checkbox"> Accompagnement à l’agrément · sur devis</label>
+      <div class="field"><label for="np">Nombre de participants</label><input id="np" class="input" type="number" value="6"></div>
+      <div class="soft" style="padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px"><span style="display:flex;justify-content:space-between"><span>Sous-total</span><span>[calcul]</span></span><span style="display:flex;justify-content:space-between;color:#17703F"><span>Remise de groupe (selon règle configurée)</span><span>[calcul]</span></span><span style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;border-top:1px solid #DCE6F2;padding-top:8px"><span>Estimation</span><span>[calcul] FCFA</span></span></div>
+      <a href="Devis.dc.html" class="btn btn-gold">Recevoir un devis précis</a>
+    </form>
+  </div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'cert' }; }
+  renderVals() {
+    const data = {
+      cert: { note: 'Exemple de formules construites à partir des certificats. Tarifs à définir dans l’administration.', plans: [
+        { badge:'1 certificat', name:'Certificat seul', who:'Pour un professionnel qui cible une compétence.', from:'par participant', price:'[Tarif]', dur:'12 semaines', items:['1 certificat au choix','Séances en direct et enregistrements','Certificat vérifiable'], border:'1px solid #E2E8F0' },
+        { badge:'Parcours', name:'Parcours mutualité', who:'Pour les gestionnaires de mutuelles.', from:'par participant', price:'[Tarif]', dur:'2 × 12 semaines', items:['Créer et faire agréer une mutuelle','Comptabilité des mutuelles (PCMS)','Accès aux enregistrements 12 mois'], border:'2px solid #0A325D' },
+        { badge:'Organisation', name:'Formule équipe', who:'Pour une mutuelle, une union ou une institution.', from:'forfait selon effectif', price:'Sur devis', dur:'Selon le calendrier', items:['3 certificats pour l’équipe','Suivi de progression par l’organisation','Accompagnement personnalisé'], border:'1px solid #E2E8F0' } ] },
+      pha: { note: 'Exemple d’offre sectorielle : services aux pharmacies (catalogue 2027). Prix HT, officine de 12 personnes au plus.', plans: [
+        { badge:'1 à 2 semaines', name:'Découverte', who:'Petite officine, premier résultat rapide.', from:'à partir de', price:'350 000 FCFA', dur:'1 à 2 semaines', items:['Mini-diagnostic de l’accueil','1 journée de formation (4 modules)'], border:'1px solid #E2E8F0' },
+        { badge:'3 mois', name:'Essentiel', who:'Amélioration durable de l’accueil.', from:'à partir de', price:'1 400 000 FCFA', dur:'3 mois', items:['Diagnostic Pharmacie 360°','Formation complète à l’accueil','Charte d’accueil, suivi à 3 mois'], border:'2px solid #0A325D' },
+        { badge:'La plus complète', name:'Excellence', who:'Grande officine, groupement ou réseau.', from:'à partir de', price:'2 500 000 FCFA', dur:'6 mois · paiement en 3 fois', items:['Tout Essentiel + visites mystère','Team building et coaching','Protection sociale, suivi à 6 mois'], border:'1px solid #E2E8F0' } ] },
+      mut: { note: 'Exemple d’offre pour les mutuelles sociales. Composition et tarifs configurables.', plans: [
+        { badge:'Diagnostic', name:'Diagnostic de la mutuelle', who:'Faire le point sur l’organisation et les comptes.', from:'forfait', price:'Sur devis', dur:'[Durée]', items:['Revue de la gouvernance','Revue comptable PCMS','Plan d’amélioration'], border:'1px solid #E2E8F0' },
+        { badge:'Agrément', name:'Accompagnement à l’agrément', who:'Pour les projets de mutuelle.', from:'forfait', price:'Sur devis', dur:'[Durée]', items:['Certificat « Créer et faire agréer »','Revue du dossier d’agrément','Suivi jusqu’au dépôt'], border:'2px solid #0A325D' },
+        { badge:'Équipe', name:'Formation des élus et agents', who:'Pour une mutuelle en activité.', from:'par session', price:'Sur devis', dur:'Sur mesure', items:['Modules au choix','En ligne ou sur site','Attestations'], border:'1px solid #E2E8F0' } ] }
+    };
+    const t = this.state.tab;
+    const tabs = [['cert','Certificats'],['mut','Mutuelles sociales'],['pha','Pharmacies (exemple)']];
+    return { tabs: tabs.map(x => ({ label: x[1], cls: x[0] === t ? 'on' : '', pick: (e) => { if (e) e.preventDefault(); this.setState({ tab: x[0] }); } })), plans: data[t].plans, note: data[t].note };
+  }
+}
+</script>
+</body>
+</html>

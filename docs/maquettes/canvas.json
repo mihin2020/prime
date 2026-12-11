@@ -1,0 +1,887 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T01:58:03Z"
+ },
+ "title": "PRIME RISE ACADEMY – Interfaces de la plateforme",
+ "launch": {
+  "view": "canvas",
+  "page": "p2"
+ },
+ "pages": [
+  {
+   "id": "p1",
+   "name": "1. Fondations et composants"
+  },
+  {
+   "id": "p2",
+   "name": "2. Site public"
+  },
+  {
+   "id": "p3",
+   "name": "3. Compte, panier et paiement"
+  },
+  {
+   "id": "p4",
+   "name": "4. Espace apprenant"
+  },
+  {
+   "id": "p5",
+   "name": "5. Espace formateur"
+  },
+  {
+   "id": "p6",
+   "name": "6. Espace organisation"
+  },
+  {
+   "id": "p7",
+   "name": "7. Administration"
+  },
+  {
+   "id": "p8",
+   "name": "8. Modales, toasts et états"
+  },
+  {
+   "id": "p9",
+   "name": "9. E-mails"
+  }
+ ],
+ "boards": {
+  "DesignSystem.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1760,
+   "title": "Système de design – Poppins, couleurs, composants",
+   "page": "p1"
+  },
+  "SiteHeader.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 124,
+   "title": "Composant – En-tête du site",
+   "page": "p1"
+  },
+  "SiteFooter.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 520,
+   "title": "Composant – Pied de page",
+   "page": "p1"
+  },
+  "AppSidebar.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 272,
+   "h": 1080,
+   "title": "Composant – Menu latéral des espaces",
+   "page": "p1"
+  },
+  "AppTopbar.dc.html": {
+   "x": 4912,
+   "y": 0,
+   "w": 1168,
+   "h": 76,
+   "title": "Composant – Barre supérieure des espaces",
+   "page": "p1"
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 5700,
+   "title": "Accueil 1 – Institutionnel",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Accueil2.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4300,
+   "title": "Accueil 2 – E-learning",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Accueil3.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "title": "Accueil 3 – Digital",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Accueil4.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 3500,
+   "title": "Accueil 4 – Académie",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Accueil5.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "title": "Accueil 5 – Chaleureux",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "APropos.dc.html": {
+   "x": 0,
+   "y": 5820,
+   "w": 1440,
+   "h": 3100,
+   "title": "À propos",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Services.dc.html": {
+   "x": 1520,
+   "y": 5820,
+   "w": 1440,
+   "h": 3000,
+   "title": "Services et offres par secteur",
+   "page": "p2",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ServiceDetail.dc.html": {
+   "x": 3040,
+   "y": 5820,
+   "w": 1440,
+   "h": 2700,
+   "title": "Exemple · Service – détail (Diagnostic 360°)",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Formules.dc.html": {
+   "x": 4560,
+   "y": 5820,
+   "w": 1440,
+   "h": 2500,
+   "title": "Offres et formules (par secteur, configurables)",
+   "page": "p2",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Catalogue.dc.html": {
+   "x": 6080,
+   "y": 5820,
+   "w": 1440,
+   "h": 2500,
+   "title": "Catalogue des formations",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "FicheFormation.dc.html": {
+   "x": 0,
+   "y": 9040,
+   "w": 1440,
+   "h": 3400,
+   "title": "Fiche programme · certificat PCMS (cohorte)",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Agenda.dc.html": {
+   "x": 1520,
+   "y": 9040,
+   "w": 1440,
+   "h": 2200,
+   "title": "Agenda des sessions",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Contact.dc.html": {
+   "x": 3040,
+   "y": 9040,
+   "w": 1440,
+   "h": 2200,
+   "title": "Contact",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Devis.dc.html": {
+   "x": 4560,
+   "y": 9040,
+   "w": 1440,
+   "h": 1900,
+   "title": "Demande de devis et rendez-vous (4 étapes)",
+   "page": "p2",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Blog.dc.html": {
+   "x": 6080,
+   "y": 9040,
+   "w": 1440,
+   "h": 2300,
+   "title": "Blog – liste des articles",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "Article.dc.html": {
+   "x": 0,
+   "y": 12560,
+   "w": 1440,
+   "h": 2500,
+   "title": "Blog – article",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "FAQ.dc.html": {
+   "x": 1520,
+   "y": 12560,
+   "w": 1440,
+   "h": 1900,
+   "title": "FAQ",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "VerifCertificat.dc.html": {
+   "x": 3040,
+   "y": 12560,
+   "w": 1440,
+   "h": 1800,
+   "title": "Vérification de certificat et page 404",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "AuthConnexion.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Connexion",
+   "page": "p3",
+   "expand": "fill"
+  },
+  "AuthInscription.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Inscription",
+   "page": "p3",
+   "expand": "fill"
+  },
+  "AuthRecuperation.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "Mot de passe oublié, réinitialisation, 2FA, vérification d’e-mail",
+   "page": "p3"
+  },
+  "Panier.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1700,
+   "title": "Panier",
+   "page": "p3",
+   "expand": "fill"
+  },
+  "Paiement.dc.html": {
+   "x": 0,
+   "y": 1820,
+   "w": 1440,
+   "h": 1500,
+   "title": "Paiement (caisse)",
+   "page": "p3",
+   "expand": "fill"
+  },
+  "PaiementStatut.dc.html": {
+   "x": 1520,
+   "y": 1820,
+   "w": 1440,
+   "h": 1060,
+   "title": "Paiement – en attente, réussi, échoué, virement",
+   "page": "p3"
+  },
+  "DevisClient.dc.html": {
+   "x": 3040,
+   "y": 1820,
+   "w": 1440,
+   "h": 1700,
+   "title": "Devis reçu – consultation et acceptation en ligne",
+   "page": "p3",
+   "expand": "fill"
+  },
+  "ApprenantDashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1250,
+   "title": "Apprenant – tableau de bord",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantLecteur.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1450,
+   "title": "Apprenant – lecteur de cours",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantFormations.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Apprenant – mes formations",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantQuiz.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1700,
+   "title": "Apprenant – quiz, résultat et dépôt de devoir",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantCertificats.dc.html": {
+   "x": 0,
+   "y": 1820,
+   "w": 1440,
+   "h": 1300,
+   "title": "Apprenant – certificats",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantAchats.dc.html": {
+   "x": 1520,
+   "y": 1820,
+   "w": 1440,
+   "h": 1000,
+   "title": "Apprenant – achats et factures",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantSupport.dc.html": {
+   "x": 3040,
+   "y": 1820,
+   "w": 1440,
+   "h": 1100,
+   "title": "Apprenant – tickets de support",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "ApprenantProfil.dc.html": {
+   "x": 4560,
+   "y": 1820,
+   "w": 1440,
+   "h": 1500,
+   "title": "Apprenant – profil, sécurité et données",
+   "page": "p4",
+   "expand": "fill"
+  },
+  "FormateurDashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1150,
+   "title": "Formateur – tableau de bord",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurCours.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Formateur – liste des cours (avec corbeille)",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurCoursEditeur.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1450,
+   "title": "Formateur – création / modification d’un cours (étape 1 sur 8)",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurCurriculum.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1450,
+   "title": "Formateur – constructeur de curriculum + ajout de leçon vidéo",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurQuiz.dc.html": {
+   "x": 0,
+   "y": 1570,
+   "w": 1440,
+   "h": 1350,
+   "title": "Formateur – éditeur de quiz",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurCorrections.dc.html": {
+   "x": 1520,
+   "y": 1570,
+   "w": 1440,
+   "h": 1250,
+   "title": "Formateur – correction des devoirs",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurLive.dc.html": {
+   "x": 3040,
+   "y": 1570,
+   "w": 1440,
+   "h": 1300,
+   "title": "Formateur – classes en direct : planifier une séance",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurSalle.dc.html": {
+   "x": 4560,
+   "y": 1570,
+   "w": 1440,
+   "h": 900,
+   "title": "Salle de classe en direct (animateur)",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "FormateurCoaching.dc.html": {
+   "x": 0,
+   "y": 3040,
+   "w": 1440,
+   "h": 1250,
+   "title": "Formateur – cycle de coaching (confidentiel)",
+   "page": "p5",
+   "expand": "fill"
+  },
+  "OrgDashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1150,
+   "title": "Organisation – tableau de bord de l’officine",
+   "page": "p6",
+   "expand": "fill"
+  },
+  "OrgCollaborateurs.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1050,
+   "title": "Organisation – collaborateurs + invitation",
+   "page": "p6",
+   "expand": "fill"
+  },
+  "OrgAccompagnement.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1350,
+   "title": "Organisation – mon accompagnement (mission en 5 étapes)",
+   "page": "p6",
+   "expand": "fill"
+  },
+  "OrgImpact.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1250,
+   "title": "Organisation – indicateurs d’impact",
+   "page": "p6",
+   "expand": "fill"
+  },
+  "OrgFactures.dc.html": {
+   "x": 0,
+   "y": 1470,
+   "w": 1440,
+   "h": 1050,
+   "title": "Organisation – devis, factures et échéances",
+   "page": "p6",
+   "expand": "fill"
+  },
+  "AdminDashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1300,
+   "title": "Admin – tableau de bord",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminCours.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Admin – cours : validation et corbeille",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminCohortes.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "Admin – cohortes : calendrier, Zoom, enregistrements, règles de certificat, QR code",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminUtilisateurs.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1150,
+   "title": "Admin – utilisateurs + fiche de modification",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminRoles.dc.html": {
+   "x": 0,
+   "y": 1620,
+   "w": 1440,
+   "h": 1200,
+   "title": "Admin – rôles et permissions",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminPageBuilder.dc.html": {
+   "x": 1520,
+   "y": 1620,
+   "w": 1440,
+   "h": 900,
+   "title": "Admin – constructeur de pages (éditeur visuel)",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminCommandes.dc.html": {
+   "x": 3040,
+   "y": 1620,
+   "w": 1440,
+   "h": 1150,
+   "title": "Admin – commandes, paiements et validation de virement",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminCoupons.dc.html": {
+   "x": 4560,
+   "y": 1620,
+   "w": 1440,
+   "h": 1050,
+   "title": "Admin – coupons : liste et modification",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminOffres.dc.html": {
+   "x": 0,
+   "y": 2940,
+   "w": 1440,
+   "h": 1400,
+   "title": "Admin – offres et formules : secteurs, modules, prix",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminCRM.dc.html": {
+   "x": 1520,
+   "y": 2940,
+   "w": 1440,
+   "h": 1000,
+   "title": "Admin – pipeline des prospects (CRM)",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminDevisEditeur.dc.html": {
+   "x": 3040,
+   "y": 2940,
+   "w": 1440,
+   "h": 1200,
+   "title": "Admin – éditeur de devis",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminMissions.dc.html": {
+   "x": 4560,
+   "y": 2940,
+   "w": 1440,
+   "h": 1300,
+   "title": "Admin – mission : diagnostic 360° et campagne de visites mystère",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "VisiteMobile.dc.html": {
+   "x": 0,
+   "y": 4460,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile – grille du visiteur mystère (hors connexion)",
+   "page": "p7"
+  },
+  "AdminModules.dc.html": {
+   "x": 470,
+   "y": 4460,
+   "w": 1440,
+   "h": 1250,
+   "title": "Admin – gestionnaire de modules (sans licence)",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminParametres.dc.html": {
+   "x": 1990,
+   "y": 4460,
+   "w": 1440,
+   "h": 1350,
+   "title": "Admin – paramètres (apparence, accueil actif, e-mail, sécurité)",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminModelesEmail.dc.html": {
+   "x": 3510,
+   "y": 4460,
+   "w": 1440,
+   "h": 1150,
+   "title": "Admin – éditeur de modèles d’e-mail",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminTickets.dc.html": {
+   "x": 0,
+   "y": 5930,
+   "w": 1440,
+   "h": 1000,
+   "title": "Admin – support : file des tickets",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "AdminCertificats.dc.html": {
+   "x": 1520,
+   "y": 5930,
+   "w": 1440,
+   "h": 1000,
+   "title": "Admin – éditeur de modèle de certificat",
+   "page": "p7",
+   "expand": "fill"
+  },
+  "Modales.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1640,
+   "title": "Fenêtres de confirmation (modales)",
+   "page": "p8"
+  },
+  "Toasts.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Toasts et notifications",
+   "page": "p8"
+  },
+  "Etats.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "États : vides, chargement, accès refusé, maintenance, cookies",
+   "page": "p8"
+  },
+  "Emails1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1400,
+   "h": 1560,
+   "title": "E-mails – compte et sécurité",
+   "page": "p9"
+  },
+  "Emails2.dc.html": {
+   "x": 1480,
+   "y": 0,
+   "w": 1400,
+   "h": 1700,
+   "title": "E-mails – achats et paiements",
+   "page": "p9"
+  },
+  "Emails3.dc.html": {
+   "x": 2960,
+   "y": 0,
+   "w": 1400,
+   "h": 1600,
+   "title": "E-mails – apprentissage",
+   "page": "p9"
+  },
+  "Emails4.dc.html": {
+   "x": 4440,
+   "y": 0,
+   "w": 1400,
+   "h": 1600,
+   "title": "E-mails – devis, rendez-vous et support",
+   "page": "p9"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "DesignSystem.dc.html",
+  "SiteHeader.dc.html",
+  "SiteFooter.dc.html",
+  "AppSidebar.dc.html",
+  "AppTopbar.dc.html",
+  "Accueil2.dc.html",
+  "Accueil3.dc.html",
+  "Accueil4.dc.html",
+  "Accueil5.dc.html",
+  "APropos.dc.html",
+  "Services.dc.html",
+  "ServiceDetail.dc.html",
+  "Formules.dc.html",
+  "Catalogue.dc.html",
+  "FicheFormation.dc.html",
+  "Agenda.dc.html",
+  "Contact.dc.html",
+  "Devis.dc.html",
+  "Blog.dc.html",
+  "Article.dc.html",
+  "FAQ.dc.html",
+  "VerifCertificat.dc.html",
+  "AuthConnexion.dc.html",
+  "AuthInscription.dc.html",
+  "AuthRecuperation.dc.html",
+  "Panier.dc.html",
+  "Paiement.dc.html",
+  "PaiementStatut.dc.html",
+  "DevisClient.dc.html",
+  "ApprenantDashboard.dc.html",
+  "ApprenantLecteur.dc.html",
+  "ApprenantFormations.dc.html",
+  "ApprenantQuiz.dc.html",
+  "ApprenantCertificats.dc.html",
+  "ApprenantAchats.dc.html",
+  "ApprenantSupport.dc.html",
+  "ApprenantProfil.dc.html",
+  "FormateurDashboard.dc.html",
+  "FormateurCours.dc.html",
+  "FormateurCoursEditeur.dc.html",
+  "FormateurCurriculum.dc.html",
+  "FormateurQuiz.dc.html",
+  "FormateurCorrections.dc.html",
+  "FormateurLive.dc.html",
+  "FormateurSalle.dc.html",
+  "FormateurCoaching.dc.html",
+  "OrgDashboard.dc.html",
+  "OrgCollaborateurs.dc.html",
+  "OrgAccompagnement.dc.html",
+  "OrgImpact.dc.html",
+  "OrgFactures.dc.html",
+  "AdminDashboard.dc.html",
+  "AdminCours.dc.html",
+  "AdminCohortes.dc.html",
+  "AdminUtilisateurs.dc.html",
+  "AdminRoles.dc.html",
+  "AdminPageBuilder.dc.html",
+  "AdminCommandes.dc.html",
+  "AdminCoupons.dc.html",
+  "AdminOffres.dc.html",
+  "AdminCRM.dc.html",
+  "AdminDevisEditeur.dc.html",
+  "AdminMissions.dc.html",
+  "VisiteMobile.dc.html",
+  "AdminModules.dc.html",
+  "AdminParametres.dc.html",
+  "AdminModelesEmail.dc.html",
+  "AdminTickets.dc.html",
+  "AdminCertificats.dc.html",
+  "Modales.dc.html",
+  "Toasts.dc.html",
+  "Etats.dc.html",
+  "Emails1.dc.html",
+  "Emails2.dc.html",
+  "Emails3.dc.html",
+  "Emails4.dc.html"
+ ],
+ "notes": {
+  "t_p1": {
+   "x": 0,
+   "y": -300,
+   "text": "1. Fondations et composants",
+   "kind": "title1",
+   "maxW": 6080,
+   "page": "p1"
+  },
+  "t_p2": {
+   "x": 0,
+   "y": -300,
+   "text": "2. Site public",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "p2"
+  },
+  "t_p3": {
+   "x": 0,
+   "y": -300,
+   "text": "3. Compte, panier et paiement",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "p3"
+  },
+  "t_p4": {
+   "x": 0,
+   "y": -300,
+   "text": "4. Espace apprenant",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "p4"
+  },
+  "t_p5": {
+   "x": 0,
+   "y": -300,
+   "text": "5. Espace formateur",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "p5"
+  },
+  "t_p6": {
+   "x": 0,
+   "y": -300,
+   "text": "6. Espace organisation",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "p6"
+  },
+  "t_p7": {
+   "x": 0,
+   "y": -300,
+   "text": "7. Administration",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "p7"
+  },
+  "t_p8": {
+   "x": 0,
+   "y": -300,
+   "text": "8. Modales, toasts et états",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "p8"
+  },
+  "t_p9": {
+   "x": 0,
+   "y": -300,
+   "text": "9. E-mails",
+   "kind": "title1",
+   "maxW": 5840,
+   "page": "p9"
+  }
+ },
+ "designSystems": []
+}

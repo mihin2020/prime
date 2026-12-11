@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Composant – Barre supérieure des espaces</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:76px;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:16px;padding:12px 28px;box-sizing:border-box;flex-wrap:wrap;font-family:'Poppins',sans-serif">
+  <h1 style="font-size:22px;font-weight:600;margin:0;flex:1;min-width:200px">{{heading}}</h1>
+  <label style="display:flex;align-items:center;gap:8px;border:1px solid #E2E8F0;border-radius:999px;padding:0 16px;min-height:42px;width:280px;max-width:100%;color:#55627A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span style="position:absolute;left:-9999px">Rechercher</span><input type="search" placeholder="Rechercher…" style="border:0;outline:0;font:14px Poppins;flex:1;min-width:0"></label>
+  <button type="button" class="icon-btn" aria-label="Notifications, 3 non lues" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span style="position:absolute;top:-3px;right:-3px;background:#B42318;color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center">3</span></button>
+  <button type="button" style="display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font:500 14px Poppins;color:#13213A"><span class="av">{{initials}}</span>{{user}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"heading": {"editor": "text", "default": "Tableau de bord"}, "user": {"editor": "text", "default": "Aissata B."}, "initials": {"editor": "text", "default": "AB"}, "$preview": {"width": 1168, "height": 76}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { heading: this.props.heading ?? 'Tableau de bord', user: this.props.user ?? 'Aissata B.', initials: this.props.initials ?? 'AB' };
+  }
+}
+</script>
+</body>
+</html>

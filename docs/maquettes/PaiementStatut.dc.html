@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paiement – en attente, réussi, échoué, virement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:1440px;height:1060px;box-sizing:border-box;padding:56px;background:#F6F8FB;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-family:'Poppins',sans-serif;align-items:start">
+  <div class="card" style="padding:30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+    <span class="chip c-info">En attente</span>
+    <span style="width:84px;height:84px;border-radius:50%;border:6px solid #DCE6F2;border-top-color:#0A325D;display:flex;align-items:center;justify-content:center;color:#0A325D"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+    <h2 style="font-size:20px">Confirmez sur votre téléphone</h2>
+    <p class="muted" style="font-size:14px">Une demande de paiement de <b style="color:#13213A">155 500 FCFA</b> a été envoyée au 07 12 34 56. Validez-la avec votre code secret Orange Money.</p>
+    <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Expire dans 4:32</span>
+    <p class="muted" style="font-size:12px">Ne fermez pas cette page. Elle se met à jour automatiquement.</p>
+    <button class="btn btn-ghost btn-sm" type="button">Changer de moyen de paiement</button>
+  </div>
+  <div class="card" style="padding:30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;border:2px solid #B7DEC6">
+    <span class="chip c-ok">Paiement réussi</span>
+    <span style="width:84px;height:84px;border-radius:50%;background:#E6F4EC;color:#17703F;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <h2 style="font-size:20px">Merci, Awa !</h2>
+    <p class="muted" style="font-size:14px">Commande <b style="color:#13213A">PRA-2027-00042</b> confirmée. Vous avez accès à vos 2 formations, et vos 2 places sont réservées.</p>
+    <a href="ApprenantFormations.dc.html" class="btn btn-navy btn-sm" style="width:100%">Commencer ma formation</a>
+    <a href="#" class="btn btn-ghost btn-sm" style="width:100%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Télécharger la facture</a>
+  </div>
+  <div class="card" style="padding:30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;border:2px solid #F5C2BC">
+    <span class="chip c-err">Paiement échoué</span>
+    <span style="width:84px;height:84px;border-radius:50%;background:#FDECEA;color:#B42318;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+    <h2 style="font-size:20px">Le paiement n’a pas abouti</h2>
+    <p class="muted" style="font-size:14px">Motif communiqué par l’opérateur : solde insuffisant. Aucun montant n’a été débité.</p>
+    <a href="Paiement.dc.html" class="btn btn-navy btn-sm" style="width:100%">Réessayer</a>
+    <a href="#" class="btn btn-ghost btn-sm" style="width:100%">Choisir un autre moyen</a>
+    <a href="Contact.dc.html" style="font-size:13px">Besoin d’aide ?</a>
+  </div>
+  <div class="card" style="padding:30px;display:flex;flex-direction:column;gap:14px">
+    <span class="chip c-warn" style="align-self:center">Virement à effectuer</span>
+    <h2 style="font-size:20px;text-align:center">Coordonnées bancaires</h2>
+    <dl class="soft" style="margin:0;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px">
+      <div><dt class="muted">Bénéficiaire</dt><dd style="margin:0;font-weight:600">PRIME RISE ACADEMY</dd></div>
+      <div><dt class="muted">IBAN</dt><dd style="margin:0;font-weight:600">[IBAN à renseigner]</dd></div>
+      <div><dt class="muted">Référence à indiquer</dt><dd style="margin:0;font-weight:600">PRA-2027-00042</dd></div>
+    </dl>
+    <div style="border:1.5px dashed #9DB2CE;border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;background:#F6F8FB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b style="font-size:13px">Déposer la preuve de virement</b><span class="help">PDF ou image, 10 Mo max</span></div>
+    <span class="muted" style="font-size:12px;text-align:center">Votre accès sera ouvert dès validation par notre équipe (sous 24 h ouvrées).</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1060}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

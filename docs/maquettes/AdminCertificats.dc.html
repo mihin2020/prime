@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – éditeur de modèle de certificat</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="certs" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Modèles de certificats" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section style="flex:3 1 620px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><nav class="tabs" style="padding:4px" aria-label="Modèles"><a href="#" class="on">Certificat de réussite</a><a href="#">Attestation de formation</a><a href="#">Attestation de présence</a></nav><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouveau modèle</button></div>
+      <div style="background:#E9EEF5;border-radius:16px;padding:28px;display:flex;justify-content:center">
+        <div style="width:100%;max-width:760px;aspect-ratio:1.414;background:#FBF7EE;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(6,30,58,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center">
+          <span aria-hidden="true" style="position:absolute;inset:12px;border:2px solid #C19537"></span>
+          <span aria-hidden="true" style="position:absolute;left:0;top:0;width:130px;height:130px;background:#0A325D;clip-path:polygon(0 0,100% 0,0 100%)"></span><span aria-hidden="true" style="position:absolute;right:0;bottom:0;width:130px;height:130px;background:#0A325D;clip-path:polygon(100% 0,100% 100%,0 100%)"></span>
+          <img src="/_blob/ea8ccc7bfa4dfe7499b63c2bb02d27f3" alt="" style="width:56px;height:53px;object-fit:contain;position:relative">
+          <span style="letter-spacing:.3em;font-size:11px;color:#8A6516;font-weight:600;position:relative">CERTIFICAT DE RÉUSSITE</span>
+          <span style="position:relative;padding:6px 14px;border:1.5px dashed #C19537;border-radius:6px;font-size:26px;font-weight:600;color:#0A325D;background:rgba(255,255,255,.6)">{student_name}</span>
+          <span style="position:relative;font-size:12px">pour la formation <b>{course_name}</b> · {hours} · {grade}</span>
+          <div style="display:flex;justify-content:space-between;width:80%;margin-top:14px;position:relative;font-size:10px"><span>Signature<br><span style="font-style:italic;font-size:14px;color:#0A325D">A. BELEM</span></span><span>{qr_code}<br>{certificate_id}</span></div>
+        </div>
+      </div>
+    </section>
+    <form class="card" style="flex:1 1 320px;padding:22px;display:flex;flex-direction:column;gap:14px">
+      <h2 style="font-size:17px">Élément sélectionné : nom</h2>
+      <div class="field"><label for="v1">Contenu</label><select id="v1" class="select"><option>{student_name}</option><option>{course_name}</option><option>{completion_date}</option><option>{instructor_name}</option><option>{organization_name}</option><option>{certificate_id}</option></select></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="field"><label for="v2">Taille</label><input id="v2" class="input" value="40 px"></div><div class="field"><label for="v3">Graisse</label><select id="v3" class="select"><option>Semi-gras 600</option></select></div></div>
+      <div class="field"><label for="v4">Couleur</label><div class="input" style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border-radius:6px;background:#0A325D"></span>#0A325D</div></div>
+      <div class="field"><span class="lbl">Page</span><div style="display:flex;gap:8px"><span class="tag" style="border-color:#0A325D;color:#0A325D">A4 paysage</span><span class="tag">A4 portrait</span></div></div>
+      <div class="field"><span class="lbl">Signature et cachet</span><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg> Téléverser (PNG transparent)</button></div>
+      <label class="check" style="font-size:13px"><input type="checkbox" checked> Modèle par défaut</label>
+      <div style="display:flex;gap:10px;border-top:1px solid #E2E8F0;padding-top:14px"><button class="btn btn-ghost btn-sm" type="button" style="flex:1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Aperçu PDF</button><button class="btn btn-navy btn-sm" type="button" style="flex:1">Enregistrer</button></div>
+    </form>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

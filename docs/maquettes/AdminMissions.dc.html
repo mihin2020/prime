@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – mission : diagnostic 360° et campagne de visites mystère</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="missions" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Mission M-2026-014 · Pharmacie (Nom)" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <nav class="tabs" aria-label="Sections de la mission" style="align-self:flex-start"><a href="#">Vue d’ensemble</a><a href="#">Tâches</a><a href="#" class="on">Diagnostic 360°</a><a href="#">Visites mystère</a><a href="#">Sessions</a><a href="#">Coaching</a><a href="#">Documents</a></nav>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:2 1 560px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="font-size:18px">Collecte</h2><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg> Lien du questionnaire équipe</button><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Observation</button></span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px">
+        <div class="soft" style="padding:14px;display:flex;flex-direction:column;gap:4px"><span class="muted">Observations</span><b style="font-size:22px">4</b><span>au comptoir, dont 2 en affluence</span></div>
+        <div class="soft" style="padding:14px;display:flex;flex-direction:column;gap:4px"><span class="muted">Entretiens</span><b style="font-size:22px">9 / 9</b><span>notes chiffrées</span></div>
+        <div class="soft" style="padding:14px;display:flex;flex-direction:column;gap:4px"><span class="muted">Questionnaires anonymes</span><b style="font-size:22px">8 / 9</b><span>résultats visibles dès 5</span></div>
+      </div>
+      <h3 style="font-size:16px;margin-top:6px">Scores par axe</h3>
+      <table class="tbl"><thead><tr><th scope="col" style="width:40%">Axe</th><th scope="col" style="width:14%">Observation</th><th scope="col" style="width:14%">Équipe</th><th scope="col" style="width:14%">Score</th><th scope="col" style="width:18%">Priorité</th></tr></thead><tbody>
+        <tr><td>Accueil et relation patient</td><td>52</td><td>61</td><td><b>56</b></td><td><span class="chip c-err">Haute</span></td></tr>
+        <tr><td>Communication entre collaborateurs</td><td>63</td><td>58</td><td><b>60</b></td><td><span class="chip c-warn">Moyenne</span></td></tr>
+        <tr><td>Esprit d’équipe et cohésion</td><td>70</td><td>66</td><td><b>68</b></td><td><span class="chip c-warn">Moyenne</span></td></tr>
+        <tr><td>Situations difficiles et réclamations</td><td>41</td><td>50</td><td><b>45</b></td><td><span class="chip c-err">Haute</span></td></tr>
+        <tr><td>Motivation et engagement</td><td>72</td><td>69</td><td><b>70</b></td><td><span class="chip c-ok">Faible</span></td></tr>
+        <tr><td>Management et leadership</td><td>55</td><td>48</td><td><b>51</b></td><td><span class="chip c-err">Haute</span></td></tr>
+      </tbody></table>
+      <div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Aperçu du rapport</button><button class="btn btn-navy btn-sm" type="button">Publier le rapport au client</button></div>
+    </section>
+    <section class="card" style="flex:1 1 360px;padding:24px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:18px">Campagne de visites mystère</h2>
+      <div style="font-size:13px" class="muted">Scénario : « Patient âgé, ordonnance AMU, file d’attente »</div>
+      <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px"><span class="stepdot done">1</span><span style="flex:1"><b>Visite 1 · avant</b><br><span class="muted">2 oct. · visiteur V-03</span></span><b>48</b></div>
+      <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px"><span class="stepdot done">2</span><span style="flex:1"><b>Visite 2 · avant</b><br><span class="muted">5 oct. · visiteur V-01</span></span><b>53</b></div>
+      <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px"><span class="stepdot done">3</span><span style="flex:1"><b>Visite 3 · après</b><br><span class="muted">12 janv. · visiteur V-03</span></span><b style="color:#17703F">79</b></div>
+      <div style="padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px;border:1px dashed #9DB2CE;border-radius:14px"><span class="stepdot">4</span><span style="flex:1"><b>Visite 4 · après</b><br><span class="muted">À planifier avant le 31 janv.</span></span><button class="btn btn-ghost btn-sm" type="button">Assigner</button></div>
+      <div class="goldsoft" style="padding:12px 14px;font-size:12px;display:flex;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#8A6516"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> L’identité des visiteurs n’est jamais visible par le client.</div>
+    </section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – profil, sécurité et données</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="student" active="profile" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Profil et sécurité" user="Awa Ouédraogo" initials="AO" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <nav class="tabs" aria-label="Sections du profil" style="align-self:flex-start"><a href="#" class="on">Profil</a><a href="#">Sécurité</a><a href="#">Notifications</a><a href="#">Mes données</a></nav>
+  <form class="card" style="padding:28px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><span class="av" style="width:88px;height:88px;font-size:28px">AO</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg> Changer la photo</button><button class="btn btn-sm" type="button" style="color:#B42318">Supprimer la photo</button></span><span class="help">JPG ou PNG, 2 Mo max. Les métadonnées sont supprimées.</span></div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+      <div class="field"><label for="p1">Prénom</label><input id="p1" class="input" value="Awa"></div><div class="field"><label for="p2">Nom</label><input id="p2" class="input" value="Ouédraogo"></div>
+      <div class="field"><label for="p3">E-mail</label><input id="p3" class="input" value="awa.ouedraogo@exemple.bf"><span class="help" style="display:flex;gap:6px;align-items:center;color:#17703F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg> Vérifiée</span></div><div class="field"><label for="p4">Téléphone WhatsApp</label><input id="p4" class="input" value="+226 70 00 00 00"></div>
+      <div class="field"><label for="p5">Fonction</label><select id="p5" class="select"><option>Préparatrice</option></select></div><div class="field"><label for="p6">Pharmacie</label><input id="p6" class="input" value="Pharmacie [Nom]" disabled style="background:#F6F8FB"><span class="help">Rattachée par votre employeur.</span></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-ghost" type="button">Annuler</button><button class="btn btn-navy" type="button">Enregistrer les modifications</button></div>
+  </form>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:1 1 420px;padding:24px;display:flex;flex-direction:column;gap:16px"><h2 style="font-size:18px">Sécurité</h2>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:14px"><span><b style="font-size:14px">Mot de passe</b><br><span class="muted" style="font-size:12px">Modifié il y a 3 mois</span></span><button class="btn btn-ghost btn-sm" type="button">Modifier</button></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:14px"><span><b style="font-size:14px">Double authentification</b><br><span class="muted" style="font-size:12px">Application d’authentification · 8 codes de secours restants</span></span><span class="chip c-ok">Activée</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><span><b style="font-size:14px">Clé d’accès (passkey)</b><br><span class="muted" style="font-size:12px">Connexion sans mot de passe sur ce téléphone</span></span><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Ajouter</button></div>
+      <h3 style="font-size:15px;margin-top:6px">Appareils et sessions actives</h3>
+      <div class="soft" style="padding:14px;display:flex;gap:12px;align-items:center;font-size:13px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span style="flex:1"><b>Chrome · Windows</b> <span class="chip c-ok">Cet appareil</span><br><span class="muted">Ouagadougou · actif maintenant</span></span></div>
+      <div class="soft" style="padding:14px;display:flex;gap:12px;align-items:center;font-size:13px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span style="flex:1"><b>Android · Samsung A14</b><br><span class="muted">Ouagadougou · il y a 2 jours</span></span><button class="btn btn-ghost btn-sm" type="button">Déconnecter</button></div>
+    </section>
+    <section class="card" style="flex:1 1 420px;padding:24px;display:flex;flex-direction:column;gap:16px"><h2 style="font-size:18px">Mes données personnelles</h2>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:14px"><span><b style="font-size:14px">Exporter mes données</b><br><span class="muted" style="font-size:12px">Fichier JSON et PDF envoyé par e-mail sous 24 h</span></span><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Demander</button></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:14px"><span><b style="font-size:14px">Communications</b><br><span class="muted" style="font-size:12px">Lettre mensuelle et offres</span></span><span class="switch off" role="img" aria-label="Désactivé"></span></div>
+      <div style="padding:16px;border-radius:14px;border:1px solid #F5C2BC;background:#FFFBFA;display:flex;flex-direction:column;gap:10px"><b style="color:#B42318;font-size:14px">Supprimer mon compte</b><span class="muted" style="font-size:13px">Vos données seront anonymisées. Les factures sont conservées pour des raisons légales. Action irréversible.</span><button class="btn btn-danger btn-sm" type="button" style="align-self:flex-start">Supprimer mon compte</button></div>
+    </section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

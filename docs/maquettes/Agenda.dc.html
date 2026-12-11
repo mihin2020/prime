@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Agenda des sessions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+.cal td{height:92px;vertical-align:top;padding:8px;border-right:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;font-size:13px}.cal th{padding:10px;font-size:12px;color:#55627A;font-weight:600;border-bottom:1px solid #E2E8F0}.cal{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E2E8F0;border-radius:14px;width:100%}.cal tr td:last-child{border-right:0}.cal tbody tr:last-child td{border-bottom:0}.ev{display:block;margin-top:4px;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:500}
+</style>
+</helmet>
+<div style="width:100%;font-family:'Poppins',sans-serif">
+<dc-import name="SiteHeader" active="agenda" hint-size="100%,124px"></dc-import>
+<section class="pagehead"><span aria-hidden="true" style="position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;border:44px solid #DCE6F2"></span><span aria-hidden="true" style="position:absolute;left:6%;bottom:28px;width:18px;height:18px;background:#C19537;transform:rotate(45deg)"></span><div class="wrap" style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;padding-top:64px"><h1 style="font-size:46px;font-weight:700;padding-bottom:40px">Agenda des sessions</h1><nav aria-label="Fil d’Ariane" class="crumb"><a href="Main.dc.html" style="text-decoration:none;color:#55627A">Accueil</a><span style="color:#C19537">•</span><span style="color:#0A325D;font-weight:500">Agenda</span></nav></div></section>
+<section class="sec">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;gap:10px;align-items:center"><button class="icon-btn" aria-label="Mois précédent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b style="font-size:22px;min-width:180px;text-align:center">Janvier 2027</b><button class="icon-btn" aria-label="Mois suivant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><select class="select" aria-label="Ville" style="width:180px;border-radius:999px;min-height:40px"><option>Tous les programmes</option></select><select class="select" aria-label="Type" style="width:180px;border-radius:999px;min-height:40px"><option>Tous les formats</option></select><nav class="tabs" aria-label="Affichage" style="padding:4px"><a href="#" class="on">Mois</a><a href="#">Liste</a></nav></div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px"><span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:#DCE6F2"></span> Présentiel</span><span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:#F7EEDA"></span> Certificat en direct (Zoom)</span><span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:12px;border-radius:3px;background:#E6F4EC"></span> Atelier équipe</span></div>
+    <div style="overflow-x:auto"><table class="cal" style="min-width:900px">
+      <thead><tr><th scope="col" style="width:14.28%">Lun</th><th scope="col" style="width:14.28%">Mar</th><th scope="col" style="width:14.28%">Mer</th><th scope="col" style="width:14.28%">Jeu</th><th scope="col" style="width:14.28%">Ven</th><th scope="col" style="width:14.28%">Sam</th><th scope="col" style="width:14.28%">Dim</th></tr></thead>
+      <tbody>
+        <tr><td class="muted">28</td><td class="muted">29</td><td class="muted">30</td><td class="muted">31</td><td>1</td><td>2</td><td>3</td></tr>
+        <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9<span class="ev" style="background:#E6F4EC;color:#17703F">Cohésion d’équipe · Ouaga</span></td><td>10</td></tr>
+        <tr><td>11<span class="ev" style="background:#F7EEDA;color:#8A6516">Mutuelle · S1 · 19 h GMT</span></td><td>12</td><td>13<span class="ev" style="background:#F7EEDA;color:#8A6516">Mutuelle · S2 · 19 h GMT</span></td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+        <tr><td>18<span class="ev" style="background:#F7EEDA;color:#8A6516">Mutuelle · S3 · 19 h GMT</span></td><td>19</td><td>20<span class="ev" style="background:#F7EEDA;color:#8A6516">Mutuelle · S4 · 19 h GMT</span></td><td>21</td><td>22</td><td>23<span class="ev" style="background:#DCE6F2;color:#0A325D">Atelier officines · 9 h</span></td><td>24</td></tr>
+        <tr><td>25<span class="ev" style="background:#F7EEDA;color:#8A6516">Mutuelle · S5 · 19 h GMT</span></td><td>26</td><td>27<span class="ev" style="background:#F7EEDA;color:#8A6516">Mutuelle · S6 · 19 h GMT</span></td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card" style="padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;border:2px solid #0A325D">
+      <div style="text-align:center;min-width:72px"><b style="font-size:36px;color:#0A325D;display:block;line-height:1">11</b><span class="muted" style="font-size:12px">JANV. 2027</span></div>
+      <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:6px"><span class="chip c-gold" style="align-self:flex-start">Certificat · démarrage de cohorte</span><b style="font-size:19px">Créer et faire agréer une mutuelle sociale</b><span class="muted" style="font-size:14px;display:flex;gap:16px;flex-wrap:wrap"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg> En direct sur Zoom, séances enregistrées</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Lun. et mer., 19 h – 20 h GMT, jusqu’au 2 avril</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Aissata A. BELEM ép. SOULAMA</span></span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:220px"><span style="font-size:13px" class="muted">[N] inscrits · places [illimitées ou N]</span><div class="bar"><span style="width:73%;background:#C19537"></span></div><a href="Panier.dc.html" class="btn btn-navy btn-sm">S’inscrire à la cohorte</a></div>
+    </div>
+  </div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

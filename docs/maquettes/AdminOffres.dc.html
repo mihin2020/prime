@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin – offres et formules : secteurs, modules, prix</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="admin" active="offers" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Offres et formules" user="Aissata B. · Super-admin" initials="AB" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <aside class="card" style="flex:1 1 260px;padding:18px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>Secteurs</b><button class="icon-btn" type="button" aria-label="Ajouter un secteur" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <a href="#" style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#EEF3F9;color:#0A325D;font-weight:600;text-decoration:none">Mutuelles sociales<span class="chip c-ok">3</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none">Protection sociale et CSU<span class="chip c-mute">2</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none">Pharmacies et santé<span class="chip c-mute">3</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none">Entreprises et organisations<span class="chip c-mute">1</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none">Certificats (tous publics)<span class="chip c-mute">3</span></a>
+      <span class="muted" style="font-size:12px;margin-top:8px">Chaque secteur a sa page publique, son catalogue et ses formules. Glissez pour réordonner.</span>
+    </aside>
+    <section style="flex:3 1 680px;min-width:0;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2 style="font-size:20px">Mutuelles sociales · formules</h2><button class="btn btn-gold btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouvelle formule</button></div>
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:720px;background:#fff"><thead><tr><th scope="col" style="width:30%">Formule</th><th scope="col" style="width:24%">Modules</th><th scope="col" style="width:18%">Mode de prix</th><th scope="col" style="width:16%">Prix</th><th scope="col" style="width:12%">Publiée</th></tr></thead><tbody>
+        <tr><td><b>Diagnostic de la mutuelle</b></td><td>3 modules</td><td>Forfait</td><td>Sur devis</td><td><span class="switch" role="img" aria-label="Publiée"></span></td></tr>
+        <tr style="background:#EEF3F9"><td><b>Accompagnement à l’agrément</b><br><span class="muted" style="font-size:12px">En modification</span></td><td>3 modules</td><td>Forfait + options</td><td>[Prix]</td><td><span class="switch" role="img" aria-label="Publiée"></span></td></tr>
+        <tr><td><b>Formation des élus et agents</b></td><td>Au choix</td><td>Par participant</td><td>[Prix]</td><td><span class="switch off" role="img" aria-label="Non publiée"></span></td></tr>
+      </tbody></table></div>
+      <form class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+        <h3 style="font-size:18px">Formule « Accompagnement à l’agrément »</h3>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+          <div class="field"><label for="f1">Nom *</label><input id="f1" class="input" value="Accompagnement à l’agrément"></div>
+          <div class="field"><label for="f2">Public visé</label><input id="f2" class="input" value="Porteurs de projets de mutuelle"></div>
+        </div>
+        <b style="font-size:14px;color:#0A325D">Modules inclus</b>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg><span style="flex:1"><b style="font-weight:500">Certificat « Créer et faire agréer une mutuelle sociale »</b><br><span class="muted" style="font-size:12px">Programme · cohorte au choix</span></span><span class="chip c-info">Inclus</span><button class="icon-btn" type="button" aria-label="Retirer" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+          <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg><span style="flex:1"><b style="font-weight:500">Revue du dossier d’agrément</b><br><span class="muted" style="font-size:12px">Service · 1 revue</span></span><span class="chip c-info">Inclus</span><button class="icon-btn" type="button" aria-label="Retirer" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+          <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#55627A"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg><span style="flex:1"><b style="font-weight:500">Suivi jusqu’au dépôt</b><br><span class="muted" style="font-size:12px">Service · 3 séances de coaching</span></span><span class="chip c-gold">Option · [prix]</span><button class="icon-btn" type="button" aria-label="Retirer" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+          <button class="btn btn-ghost btn-sm" type="button" style="align-self:flex-start"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Ajouter un module, un cours ou un service</button>
+        </div>
+        <b style="font-size:14px;color:#0A325D">Prix</b>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+          <div class="field"><label for="f3">Mode de prix</label><select id="f3" class="select"><option>Forfait + options</option><option>Par participant</option><option>Par jour</option><option>Somme des modules</option><option>Sur devis</option></select></div>
+          <div class="field"><label for="f4">Prix de base (FCFA HT)</label><input id="f4" class="input" placeholder="[Prix]"></div>
+          <div class="field"><label for="f5">TVA</label><select id="f5" class="select"><option>Selon paramètres</option></select></div>
+          <div class="field"><label for="f6">Échéancier</label><select id="f6" class="select"><option>1 fois ou 3 fois</option></select></div>
+          <div class="field"><label for="f7">Remise de groupe</label><input id="f7" class="input" value="−10 % dès 3 inscrits"></div>
+          <div class="field"><label for="f8">Affichage public</label><select id="f8" class="select"><option>« À partir de »</option><option>Prix exact</option><option>« Sur devis »</option></select></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #E2E8F0;padding-top:16px"><button class="btn btn-ghost" type="button">Prévisualiser la page</button><button class="btn btn-navy" type="button">Enregistrer la formule</button></div>
+      </form>
+    </section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

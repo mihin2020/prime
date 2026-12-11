@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Blog – liste des articles</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;font-family:'Poppins',sans-serif">
+<dc-import name="SiteHeader" active="blog" hint-size="100%,124px"></dc-import>
+<section class="pagehead"><span aria-hidden="true" style="position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;border:44px solid #DCE6F2"></span><span aria-hidden="true" style="position:absolute;left:6%;bottom:28px;width:18px;height:18px;background:#C19537;transform:rotate(45deg)"></span><div class="wrap" style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;padding-top:64px"><h1 style="font-size:46px;font-weight:700;padding-bottom:40px">Blog et actualités</h1><nav aria-label="Fil d’Ariane" class="crumb"><a href="Main.dc.html" style="text-decoration:none;color:#55627A">Accueil</a><span style="color:#C19537">•</span><span style="color:#0A325D;font-weight:500">Blog</span></nav></div></section>
+<section class="sec">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+    <div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:26px">
+      <article class="card" style="overflow:hidden;display:flex;flex-wrap:wrap"><div data-picture-slot style="flex:1 1 320px;min-height:280px;background:#DCE6F2;display:flex;align-items:center;justify-content:center;color:#0A325D;font-size:13px">Image à la une</div><div style="flex:1 1 320px;padding:30px;display:flex;flex-direction:column;gap:12px"><span class="lvl" style="align-self:flex-start">À la une</span><span class="muted" style="font-size:13px;display:flex;gap:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 2 déc. 2026 · <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 6 min</span><h2 style="font-size:24px;line-height:1.3"><a href="Article.dc.html" style="color:#13213A;text-decoration:none">5 phrases à bannir au comptoir, et quoi dire à la place</a></h2><p class="muted" style="font-size:14px">Des formulations simples qui changent la perception du patient dès les premières secondes.</p><a href="Article.dc.html" style="font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center">Lire l’article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px">
+        <sc-for list="{{posts}}" as="p" hint-placeholder-count="4"><article class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px"><div data-picture-slot style="aspect-ratio:16/10;border-radius:12px;background:#EEF3F9;display:flex;align-items:flex-start;padding:12px"><span class="lvl">{{p.cat}}</span></div><span class="muted" style="font-size:12px">{{p.date}} · {{p.read}}</span><h3 style="font-size:17px;line-height:1.35"><a href="Article.dc.html" style="color:#13213A;text-decoration:none">{{p.title}}</a></h3><a href="Article.dc.html" style="font-weight:600;font-size:13px">Lire la suite</a></article></sc-for>
+      </div>
+      <nav aria-label="Pagination" style="display:flex;gap:8px;justify-content:center"><a href="#" class="icon-btn" style="background:#0A325D;color:#fff;text-decoration:none;font-size:14px" aria-current="page">1</a><a href="#" class="icon-btn" style="text-decoration:none;font-size:14px">2</a><a href="#" class="icon-btn" aria-label="Page suivante"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+    </div>
+    <aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:18px">
+      <div class="soft" style="padding:18px"><label style="display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #E2E8F0;border-radius:999px;padding:0 16px;min-height:46px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span style="position:absolute;left:-9999px">Rechercher un article</span><input placeholder="Rechercher un article" style="border:0;outline:0;font:14px Poppins;flex:1;min-width:0"></label></div>
+      <div class="soft" style="padding:22px;display:flex;flex-direction:column;gap:10px"><b style="font-size:17px;border-bottom:1px solid #DCE6F2;padding-bottom:12px">Catégories</b><a href="#" style="display:flex;justify-content:space-between;text-decoration:none;font-size:14px;color:#13213A">Accueil patient <span class="muted">12</span></a><a href="#" style="display:flex;justify-content:space-between;text-decoration:none;font-size:14px;color:#13213A">Protection sociale <span class="muted">7</span></a><a href="#" style="display:flex;justify-content:space-between;text-decoration:none;font-size:14px;color:#13213A">Management <span class="muted">5</span></a><a href="#" style="display:flex;justify-content:space-between;text-decoration:none;font-size:14px;color:#13213A">Actualités <span class="muted">4</span></a></div>
+      <div style="padding:24px;background:#0A325D;color:#fff;border-radius:14px;display:flex;flex-direction:column;gap:12px"><b style="font-size:18px;color:#fff">La lettre PRIME RISE</b><span style="font-size:14px;color:#C9D5E6">Un conseil pratique par mois, directement dans votre boîte.</span><label for="nl2" style="position:absolute;left:-9999px">E-mail</label><input id="nl2" class="input pill" placeholder="Votre e-mail"><button class="btn btn-gold btn-sm" type="button">S’abonner</button></div>
+    </aside>
+  </div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2300}}'>
+class Component extends DCLogic {
+  renderVals() { return { posts: [
+    { cat:'Protection sociale', date:'25 nov. 2026', read:'8 min', title:'AMU : les 4 vérifications qui évitent un rejet de facture' },
+    { cat:'Management', date:'18 nov. 2026', read:'5 min', title:'Réunion d’équipe de 15 minutes : la méthode qui marche' },
+    { cat:'Accueil patient', date:'10 nov. 2026', read:'4 min', title:'Accueillir une personne âgée ou vulnérable au comptoir' },
+    { cat:'Actualités', date:'3 nov. 2026', read:'3 min', title:'Catalogue 2027 : ce qui change pour les officines' }
+  ] }; }
+}
+</script>
+</body>
+</html>

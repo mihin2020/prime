@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – tickets de support</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="student" active="support" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Support" user="Awa Ouédraogo" initials="AO" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:1 1 360px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Mes demandes</b><button class="btn btn-navy btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nouveau ticket</button></div>
+      <nav class="tabs" aria-label="Type de demande" style="padding:4px"><a href="#" class="on">Toutes</a><a href="#">Plateforme</a><a href="#">Cours</a></nav>
+      <a href="#" style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:#EEF3F9;text-decoration:none;color:#13213A;border:1px solid #0A325D"><span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">Accès à la séance en direct</b><span class="chip c-info">Répondu</span></span><span class="muted" style="font-size:12px">#T-1043 · Cours · il y a 2 h</span></a>
+      <a href="#" style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;text-decoration:none;color:#13213A;border:1px solid #E2E8F0"><span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">Facture au nom de la pharmacie</b><span class="chip c-warn">En attente</span></span><span class="muted" style="font-size:12px">#T-1039 · Facturation · hier</span></a>
+      <a href="#" style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;text-decoration:none;color:#13213A;border:1px solid #E2E8F0"><span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">Vidéo qui se bloque</b><span class="chip c-mute">Fermé</span></span><span class="muted" style="font-size:12px">#T-1012 · Technique · 2 déc.</span></a>
+    </section>
+    <section class="card" style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column">
+      <header style="padding:20px 24px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span><b style="font-size:17px">Accès à la séance en direct</b><br><span class="muted" style="font-size:12px">#T-1043 · Certificat Créer et faire agréer une mutuelle sociale · priorité normale</span></span><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Clore le ticket</button></header>
+      <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:12px;max-width:80%"><span class="av">AO</span><div class="soft" style="padding:14px 16px;font-size:14px;border-radius:4px 16px 16px 16px">Bonjour, le bouton « Rejoindre » est grisé pour la séance de mardi. Est-ce normal ?<span class="muted" style="display:block;font-size:11px;margin-top:6px">Aujourd’hui, 9 h 12</span></div></div>
+        <div style="display:flex;gap:12px;max-width:80%;align-self:flex-end;flex-direction:row-reverse"><span class="av" style="background:#C19537;color:#061E3A">PR</span><div style="padding:14px 16px;font-size:14px;border-radius:16px 4px 16px 16px;background:#0A325D;color:#fff">Bonjour Awa, oui : le bouton s’active 10 minutes avant le début de la séance. Vous recevrez aussi un rappel WhatsApp 1 h avant.<span style="display:block;font-size:11px;margin-top:6px;color:#C9D5E6">Support PRIME RISE · 9 h 40</span></div></div>
+      </div>
+      <form style="margin-top:auto;padding:18px 24px;border-top:1px solid #E2E8F0;display:flex;gap:10px;align-items:flex-end"><label for="msg" style="position:absolute;left:-9999px">Votre réponse</label><textarea id="msg" class="textarea" placeholder="Votre réponse…" style="min-height:52px;border-radius:16px"></textarea><button class="icon-btn" type="button" aria-label="Joindre un fichier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></button><button class="btn btn-navy" type="button">Envoyer</button></form>
+    </section>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

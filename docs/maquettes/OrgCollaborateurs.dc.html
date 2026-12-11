@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Organisation – collaborateurs + invitation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="org" active="members" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Collaborateurs" user="Dr (Nom)" initials="DN" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section style="flex:2 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:8px;align-items:center;border:1px solid #E2E8F0;border-radius:999px;padding:0 16px;min-height:40px;background:#fff;flex:1;max-width:320px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span style="position:absolute;left:-9999px">Rechercher</span><input placeholder="Rechercher un collaborateur" style="border:0;outline:0;font:14px Poppins;flex:1;min-width:0"></label><select class="select" aria-label="Groupe" style="width:170px;min-height:40px;border-radius:999px"><option>Tous les groupes</option><option>Comptoir</option><option>Caisse</option></select><span style="flex:1"></span><button class="btn btn-ghost btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg> Importer (CSV)</button><button class="btn btn-gold btn-sm" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Inviter</button></div>
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:760px;background:#fff"><thead><tr><th scope="col" style="width:30%">Nom</th><th scope="col" style="width:16%">Groupe</th><th scope="col" style="width:16%">Formations</th><th scope="col" style="width:14%">Certificats</th><th scope="col" style="width:14%">Statut</th><th scope="col" style="width:10%">Actions</th></tr></thead><tbody>
+        <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">AO</span><span><b style="font-size:14px">Awa Ouédraogo</b><br><span class="muted" style="font-size:12px">awa.ouedraogo@exemple.bf</span></span></span></td><td>Comptoir</td><td>3</td><td>2</td><td><span class="chip c-ok">Actif</span></td><td><button class="icon-btn" aria-label="Actions" style="width:34px;height:34px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+        <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">MK</span><span><b style="font-size:14px">Moussa Kaboré</b><br><span class="muted" style="font-size:12px">moussa.k@exemple.bf</span></span></span></td><td>Comptoir</td><td>2</td><td>1</td><td><span class="chip c-ok">Actif</span></td><td><button class="icon-btn" aria-label="Actions" style="width:34px;height:34px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+        <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">RS</span><span><b style="font-size:14px">Rasmata Sanou</b><br><span class="muted" style="font-size:12px">rasmata.s@exemple.bf</span></span></span></td><td>Caisse</td><td>1</td><td>0</td><td><span class="chip c-warn">Inactive 21 j</span></td><td><button class="icon-btn" aria-label="Actions" style="width:34px;height:34px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+        <tr><td><span style="display:flex;gap:10px;align-items:center"><span class="av" style="width:34px;height:34px;font-size:12px">IZ</span><span><b style="font-size:14px">Issouf Zongo</b><br><span class="muted" style="font-size:12px">issouf.z@exemple.bf</span></span></span></td><td>Préparation</td><td>—</td><td>—</td><td><span class="chip c-info">Invitation envoyée</span></td><td><button class="icon-btn" aria-label="Actions" style="width:34px;height:34px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+      </tbody></table></div>
+    </section>
+    <form class="card" style="flex:1 1 380px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(6,30,58,.12);border-color:#0A325D">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px">Inviter des collaborateurs</h2><button class="icon-btn" type="button" aria-label="Fermer" style="width:34px;height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="field"><label for="i1">Adresses e-mail</label><textarea id="i1" class="textarea" style="min-height:90px">issouf.z@exemple.bf
+alima.t@exemple.bf</textarea><span class="help">Une adresse par ligne, ou importez un fichier CSV (modèle fourni).</span></div>
+      <div class="field"><label for="i2">Groupe</label><select id="i2" class="select"><option>Comptoir</option></select></div>
+      <div class="field"><label for="i3">Inscrire directement à</label><select id="i3" class="select"><option>Accueillir et fidéliser le patient</option></select><span class="help">Utilise 2 places de votre offre (7 restantes).</span></div>
+      <label class="check" style="font-size:13px"><input type="checkbox" checked> Envoyer aussi l’invitation par WhatsApp</label>
+      <div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn btn-ghost btn-sm" type="button">Annuler</button><button class="btn btn-navy btn-sm" type="button">Envoyer 2 invitations</button></div>
+    </form>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

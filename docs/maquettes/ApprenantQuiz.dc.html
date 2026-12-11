@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprenant – quiz, résultat et dépôt de devoir</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4ee8849f3cea5d288e900d1913b8dc3f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#0A325D}a:hover{color:#8A6516}
+
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-wrap:wrap;background:#F6F8FB;font-family:'Poppins',sans-serif"><div style="flex:0 0 272px;display:flex;background:#061E3A"><dc-import name="AppSidebar" role="student" active="quiz" hint-size="272px,100%"></dc-import></div><div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><dc-import name="AppTopbar" heading="Quiz et devoirs" user="Awa Ouédraogo" initials="AO" hint-size="100%,76px"></dc-import><main style="padding:28px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <form class="card" style="flex:2 1 560px;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span><span class="muted" style="font-size:13px">Quiz · Communication et écoute active</span><br><b>Question 4 sur 10</b></span><span class="chip c-warn" style="font-size:14px;padding:6px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 07:42 restantes</span></div>
+      <div class="bar"><span style="width:40%"></span></div>
+      <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px"><legend style="font-size:19px;font-weight:600;margin-bottom:14px">Une patiente revient, mécontente : son médicament n’était pas le bon générique. Quelle est la première chose à faire ?</legend>
+        <span class="tag" style="align-self:flex-start;margin-bottom:4px">Choix unique · 2 points</span>
+        <label class="check" style="padding:16px;border-radius:14px;border:1px solid #E2E8F0"><input type="radio" name="q"> Expliquer tout de suite que le générique est équivalent</label>
+        <label class="check" style="padding:16px;border-radius:14px;border:2px solid #0A325D;background:#EEF3F9"><input type="radio" name="q" checked> L’écouter jusqu’au bout et reformuler son inquiétude</label>
+        <label class="check" style="padding:16px;border-radius:14px;border:1px solid #E2E8F0"><input type="radio" name="q"> Appeler immédiatement le pharmacien titulaire</label>
+        <label class="check" style="padding:16px;border-radius:14px;border:1px solid #E2E8F0"><input type="radio" name="q"> Proposer un remboursement</label>
+      </fieldset>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid #E2E8F0;padding-top:16px"><button type="button" class="btn btn-ghost btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Précédente</button><span style="display:flex;gap:10px"><button type="button" class="btn btn-ghost btn-sm">Marquer pour revoir</button><button type="button" class="btn btn-navy btn-sm">Suivante <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span></div>
+    </form>
+    <aside class="card" style="flex:1 1 260px;padding:22px;display:flex;flex-direction:column;gap:14px"><b>Navigation</b>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+        <span class="stepdot done">1</span><span class="stepdot done">2</span><span class="stepdot" style="background:#F7EEDA;color:#8A6516">3</span><span class="stepdot on">4</span><span class="stepdot">5</span><span class="stepdot">6</span><span class="stepdot">7</span><span class="stepdot">8</span><span class="stepdot">9</span><span class="stepdot">10</span>
+      </div>
+      <span class="muted" style="font-size:12px">Vert : répondue · Or : à revoir · Tentative 1 sur 3 · Note de passage 70 %</span>
+      <button type="button" class="btn btn-gold btn-sm">Terminer le quiz</button>
+    </aside>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <section class="card" style="flex:1 1 420px;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+      <span class="tag">Écran de résultat</span>
+      <div style="width:140px;height:140px;border-radius:50%;background:conic-gradient(#17703F 0 80%,#DCE6F2 80% 100%);display:flex;align-items:center;justify-content:center"><span style="width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:30px">80 %</b><span class="muted" style="font-size:11px">16/20 pts</span></span></div>
+      <h2 style="font-size:22px;color:#17703F">Quiz réussi !</h2>
+      <p class="muted" style="font-size:14px">8 bonnes réponses sur 10 · temps : 8 min 14 s. La leçon suivante est débloquée.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn btn-ghost btn-sm" type="button">Revoir mes réponses</button><a href="ApprenantLecteur.dc.html" class="btn btn-navy btn-sm">Continuer le cours</a></div>
+      <div class="soft" style="padding:14px;text-align:left;width:100%;font-size:13px;display:flex;gap:10px"><span style="color:#B42318"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span><b>Question 7</b> · Votre réponse : « Lui demander de revenir plus tard ». Bonne réponse : « L’orienter vers un collègue disponible ». <span class="muted">Explication : …</span></span></div>
+    </section>
+    <form class="card" style="flex:1 1 420px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:20px">Devoir : ma charte personnelle d’accueil</h2><span class="chip c-warn">À rendre le 28 janv.</span></div>
+      <p class="muted" style="font-size:14px">Rédigez 5 engagements d’accueil que vous appliquerez au comptoir, avec un exemple concret pour chacun. Note sur 20, passage à 10.</p>
+      <div class="field"><label for="rep">Votre réponse</label><textarea id="rep" class="textarea" placeholder="Saisissez votre réponse…"></textarea></div>
+      <div style="border:1.5px dashed #9DB2CE;border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;background:#F6F8FB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b style="font-size:13px">Glissez votre fichier ou <a href="#">parcourez</a></b><span class="help">PDF, DOCX, JPG · 20 Mo max · 3 fichiers</span></div>
+      <div class="soft" style="padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#0A325D"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span style="flex:1">charte-awa.pdf · 1,2 Mo</span><span class="chip c-ok">Analysé</span><button type="button" class="icon-btn" aria-label="Retirer le fichier" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <button type="button" class="btn btn-navy">Remettre le devoir</button>
+    </form>
+  </div>
+</main></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
