@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\LiveClass\Services;
 
+use App\Modules\LiveClass\Services\Providers\GoogleMeetProvider;
 use App\Modules\LiveClass\Services\Providers\SimulatedProvider;
 use App\Modules\LiveClass\Services\Providers\VideoProvider;
 use App\Modules\LiveClass\Services\Providers\ZoomProvider;
 
-/** Registre des pilotes : le pilote actif retombe sur le simulateur tant que Zoom n'est pas configuré. */
+/** Registre des pilotes : le pilote actif retombe sur le simulateur tant que le pilote choisi (Zoom, Google Meet) n'est pas configuré. */
 class VideoProviderRegistry
 {
     public function __construct(private readonly LiveSettings $settings) {}
@@ -16,7 +17,7 @@ class VideoProviderRegistry
     /** @return array<string, VideoProvider> */
     public function all(): array
     {
-        return ['zoom' => app(ZoomProvider::class), 'simulated' => app(SimulatedProvider::class)];
+        return ['zoom' => app(ZoomProvider::class), 'google_meet' => app(GoogleMeetProvider::class), 'simulated' => app(SimulatedProvider::class)];
     }
 
     public function get(string $key): VideoProvider

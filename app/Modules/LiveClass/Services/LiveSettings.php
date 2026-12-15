@@ -9,7 +9,7 @@ use App\Core\Settings\SettingsRepository;
 /** Réglages du module (préfixe « liveclass. »). Les secrets sont chiffrés par SettingsRepository. */
 class LiveSettings
 {
-    public const SECRET_KEYS = ['zoom_client_secret', 'zoom_webhook_secret'];
+    public const SECRET_KEYS = ['zoom_client_secret', 'zoom_webhook_secret', 'google_client_secret', 'google_refresh_token'];
 
     public function __construct(private readonly SettingsRepository $settings) {}
 

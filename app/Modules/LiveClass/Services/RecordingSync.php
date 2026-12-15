@@ -33,6 +33,16 @@ class RecordingSync
     /** Pose le lien, sauf si un lien saisi à la main existe déjà. */
     public function apply(LiveMeeting $meeting, string $url): bool
     {
+        if ($meeting->course_lesson_id !== null) {
+            $lesson = $meeting->lesson;
+            if ($lesson->live_recording_url !== null && $lesson->live_recording_url !== $meeting->recording_url) {
+                return false;
+            }
+            $lesson->forceFill(['live_recording_url' => $url])->save();
+            $meeting->forceFill(['recording_url' => $url, 'recording_synced_at' => now()])->save();
+
+            return true;
+        }
         $session = $meeting->session;
         if ($session->recording_url !== null && $session->recording_url !== $meeting->recording_url) {
             return false;
@@ -52,6 +62,14 @@ class RecordingSync
                 ->where('status', '!=', SessionStatus::Cancelled->value)->whereNull('recording_url'))
             ->each(function (LiveMeeting $m) use (&$count): void {
                 if ($this->sync($m)) {
+                    $count++;
+                }
+            });
+
+        LiveMeeting::query()->with('lesson')->whereNotNull('course_lesson_id')
+            ->whereHas('lesson', fn ($q) => $q->whereNull('live_recording_url')->where('live_starts_at', '<', now())->where('live_starts_at', '>', now()->subDays(31)))
+            ->each(function (LiveMeeting $m) use (&$count): void {
+                if ($m->lesson->liveEndsAt()?->isPast() && $this->sync($m)) {
                     $count++;
                 }
             });

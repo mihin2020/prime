@@ -34,6 +34,7 @@ use Stevebauman\Purify\Facades\Purify;
  * @property ?int $file_size
  * @property ?string $external_url
  * @property ?Carbon $live_starts_at
+ * @property ?string $live_recording_url
  * @property ?int $duration_minutes
  * @property bool $is_preview
  * @property bool $is_required
@@ -52,7 +53,7 @@ class CourseLesson extends Model
 
     protected $fillable = [
         'course_id', 'chapter_id', 'title', 'type', 'summary', 'content', 'video_source', 'video_url',
-        'external_url', 'live_starts_at', 'duration_minutes', 'is_preview', 'is_required', 'drip_days', 'available_on', 'position',
+        'external_url', 'live_starts_at', 'live_recording_url', 'duration_minutes', 'is_preview', 'is_required', 'drip_days', 'available_on', 'position',
     ];
 
     protected function casts(): array

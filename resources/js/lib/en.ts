@@ -1137,4 +1137,13 @@ export const EN: Record<string, string> = {
     "Cette séance en direct n’est pas terminée : rejoignez-la pendant qu’elle a lieu, ou revoyez le replay ensuite.": "This live session is not over yet: join it while it takes place, or watch the replay afterwards.",
     "Le lien de la séance s’ouvre 15 minutes avant le début.": "The session link opens 15 minutes before the start.",
     "Cette séance est terminée.": "This session is over.",
+    "La présence est relevée par la visioconférence après la séance.": "Attendance is recorded by the video call after the session.",
+    "Voir l’enregistrement": "View the recording",
+    "Présence automatique": "Automatic attendance",
+    "Associer à…": "Match to…",
+    "Ignorer": "Ignore",
+    "La séance est terminée. Le replay sera ajouté ici dès qu’il est disponible.": "The session is over. The replay will be added here as soon as it is available.",
+    "Si vous n’avez pas pu suivre la séance, revoyez le replay puis marquez la leçon comme terminée.": "If you could not attend the session, watch the replay then mark the lesson as complete.",
+    "Votre présence est relevée automatiquement après la séance.": "Your attendance is recorded automatically after the session.",
+    "La présence à cette séance est relevée automatiquement. Le replay n’est pas encore disponible.": "Attendance for this session is recorded automatically. The replay is not available yet.",
 };

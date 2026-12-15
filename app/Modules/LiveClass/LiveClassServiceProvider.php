@@ -6,6 +6,7 @@ namespace App\Modules\LiveClass;
 
 use App\Core\Modules\BaseModuleServiceProvider;
 use App\Core\Modules\ModuleRegistry;
+use App\Modules\LiveClass\Console\ProcessAttendance;
 use App\Modules\LiveClass\Console\SyncRecordings;
 use App\Modules\LiveClass\Services\LiveSettings;
 use App\Modules\LiveClass\Services\MeetingService;
@@ -21,7 +22,7 @@ class LiveClassServiceProvider extends BaseModuleServiceProvider
 
     protected function bootModule(): void
     {
-        $this->commands([SyncRecordings::class]);
+        $this->commands([SyncRecordings::class, ProcessAttendance::class]);
 
         $enabled = fn (): bool => app(ModuleRegistry::class)->enabled($this->slug);
 
@@ -45,6 +46,7 @@ class LiveClassServiceProvider extends BaseModuleServiceProvider
         });
 
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule) use ($enabled): void {
+            $schedule->command('liveclass:process-attendance')->everyTenMinutes()->withoutOverlapping()->when($enabled);
             $schedule->command('liveclass:sync-recordings')->everyThirtyMinutes()->withoutOverlapping()->when($enabled);
         });
     }

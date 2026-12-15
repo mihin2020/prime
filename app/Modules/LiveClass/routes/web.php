@@ -23,4 +23,7 @@ Route::middleware(['auth', 'verified', 'role:super-admin|staff', 'can:live.sessi
         Route::put('/participants/{participant}', [AdminController::class, 'resolve'])->name('resolve');
     });
 
-Route::middleware(['auth', 'verified', 'role:instructor'])->get('/formateur/classes-en-direct', [InstructorController::class, 'index'])->name('formateur.live.index');
+Route::middleware(['auth', 'verified', 'role:instructor'])->group(function () {
+    Route::get('/formateur/classes-en-direct', [InstructorController::class, 'index'])->name('formateur.live.index');
+    Route::put('/formateur/classes-en-direct/participants/{participant}', [InstructorController::class, 'resolve'])->name('formateur.live.resolve');
+});

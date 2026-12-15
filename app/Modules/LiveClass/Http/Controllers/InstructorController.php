@@ -4,13 +4,20 @@ declare(strict_types=1);
 
 namespace App\Modules\LiveClass\Http\Controllers;
 
+use App\Models\User;
+use App\Modules\Cours\Enums\EnrollmentStatus;
 use App\Modules\Cours\Enums\LessonType;
+use App\Modules\Cours\Models\CourseEnrollment;
 use App\Modules\Cours\Models\CourseLesson;
 use App\Modules\Cours\Models\LessonProgress;
+use App\Modules\Cours\Services\LessonMeetings;
+use App\Modules\LiveClass\Models\LiveParticipant;
+use App\Modules\LiveClass\Services\AttendanceProcessor;
 use App\Modules\Programmes\Models\Cohort;
 use App\Modules\Programmes\Models\CohortSession;
 use App\Modules\Programmes\Services\ProgrammePresenter;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
@@ -51,6 +58,9 @@ class InstructorController
                 'recording_url' => $s->recording_url,
                 'joinable' => $s->isJoinable(),
                 'attendees' => null,
+                'tracked' => false,
+                'pending' => [],
+                'candidates' => [],
                 'manage_url' => route('formateur.cohorts.show', ['cohort' => $s->cohort->ulid, 'seance' => $s->ulid]),
                 'manage_label' => 'Présence',
             ]);
@@ -68,9 +78,17 @@ class InstructorController
             ->whereHas('course', fn (Builder $q) => $q->taughtBy($user))
             ->with('course')
             ->get();
+        $meetings = app(LessonMeetings::class);
+        $tracked = $meetings->trackedIds($lessons->modelKeys());
+        $pending = LiveParticipant::query()->whereIn('course_lesson_id', $lessons->modelKeys())->where('status', LiveParticipant::PENDING)->orderBy('name')->get()->groupBy('course_lesson_id');
+        $candidates = CourseEnrollment::query()->whereIn('course_id', $lessons->pluck('course_id')->unique())->where('status', EnrollmentStatus::Active->value)->with('user')->get()
+            ->groupBy('course_id')->map(fn ($rows) => $rows->map(fn ($e) => ['ulid' => $e->user->ulid, 'name' => $e->user->name])->sortBy('name')->values()->all());
         $joined = LessonProgress::query()->whereIn('lesson_id', $lessons->modelKeys())->selectRaw('lesson_id, count(*) as n')->groupBy('lesson_id')->pluck('n', 'lesson_id');
 
         return $lessons->map(fn (CourseLesson $l) => [
+            'tracked' => in_array($l->id, $tracked, true),
+            'pending' => ($pending[$l->id] ?? collect())->map(fn (LiveParticipant $p) => ['id' => $p->id, 'name' => $p->name ?: $p->email, 'minutes' => $p->minutes])->values(),
+            'candidates' => isset($pending[$l->id]) ? ($candidates[$l->course_id] ?? []) : [],
             'key' => 'l'.$l->ulid,
             'kind' => 'course',
             'title' => $l->title,
@@ -84,5 +102,24 @@ class InstructorController
             'manage_url' => route('formateur.courses.curriculum', $l->course->ulid),
             'manage_label' => 'Modifier',
         ]);
+    }
+
+    /** Rapproche un participant non reconnu (nom différent de celui du compte) d'un apprenant inscrit au cours. */
+    public function resolve(Request $request, LiveParticipant $participant, AttendanceProcessor $attendance): RedirectResponse
+    {
+        abort_if($participant->course_lesson_id === null, 404);
+        $lesson = $participant->lesson()->with('course')->firstOrFail();
+        abort_unless($request->user()->isStaff() || $lesson->course->instructors()->whereKey($request->user()->id)->exists(), 403);
+        $request->validate(['user' => ['nullable', 'string', 'size:26']]);
+
+        $userId = null;
+        if ($request->filled('user')) {
+            $userId = User::query()->where('ulid', $request->string('user')->toString())->value('id');
+            $enrolled = $userId !== null && CourseEnrollment::query()->where('course_id', $lesson->course_id)->where('user_id', $userId)->where('status', EnrollmentStatus::Active->value)->exists();
+            abort_unless($enrolled, 422, 'Cet utilisateur n’est pas inscrit à ce cours.');
+        }
+        $attendance->resolve($participant, $userId);
+
+        return back()->with('success', $userId ? 'Participant rapproché : la leçon est validée s’il a été assez présent.' : 'Participant ignoré.');
     }
 }

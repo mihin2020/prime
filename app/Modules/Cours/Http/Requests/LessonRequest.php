@@ -60,7 +60,9 @@ class LessonRequest extends FormRequest
                 LessonType::Document => ['max:51200', 'mimes:'.self::DOCUMENT_MIMES, 'extensions:'.self::DOCUMENT_MIMES],
                 default => ['prohibited'],
             }],
-            'external_url' => [in_array($type, [LessonType::Link, LessonType::Live], true) ? 'required' : 'nullable', 'url:https', 'max:500'],
+            'auto_meeting' => ['boolean'],
+            // Séance en direct : le lien est facultatif si la réunion est créée automatiquement.
+            'external_url' => [$type === LessonType::Link || ($type === LessonType::Live && ! $this->boolean('auto_meeting')) ? 'required' : 'nullable', 'url:https', 'max:500'],
             'live_starts_at' => [$type === LessonType::Live ? 'required' : 'nullable', 'date'],
             // Devoir (§9.2)
             'instructions' => ['nullable', 'string', 'max:20000'],

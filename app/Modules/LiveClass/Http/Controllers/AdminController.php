@@ -85,6 +85,9 @@ class AdminController extends Controller
                 'zoom_client_id' => $settings->get('zoom_client_id'),
                 'zoom_client_secret_mask' => $settings->mask('zoom_client_secret'),
                 'zoom_webhook_secret_mask' => $settings->mask('zoom_webhook_secret'),
+                'google_client_id' => $settings->get('google_client_id'),
+                'google_client_secret_mask' => $settings->mask('google_client_secret'),
+                'google_refresh_token_mask' => $settings->mask('google_refresh_token'),
                 'presence_threshold' => $settings->thresholdPercent(),
                 'auto_create' => $settings->autoCreate(),
                 'webhook_url' => route('liveclass.webhook'),
@@ -98,10 +101,10 @@ class AdminController extends Controller
         $settings->set('driver', $data['driver']);
         $settings->set('presence_threshold', (int) $data['presence_threshold']);
         $settings->set('auto_create', (bool) $data['auto_create']);
-        foreach (['zoom_account_id', 'zoom_client_id'] as $key) {
+        foreach (['zoom_account_id', 'zoom_client_id', 'google_client_id'] as $key) {
             $settings->set($key, trim((string) ($data[$key] ?? '')) ?: null);
         }
-        foreach (['zoom_client_secret', 'zoom_webhook_secret'] as $key) {
+        foreach (['zoom_client_secret', 'zoom_webhook_secret', 'google_client_secret', 'google_refresh_token'] as $key) {
             if (trim((string) ($data[$key] ?? '')) !== '') { // champ vide = conserver la valeur actuelle
                 $settings->set($key, trim((string) $data[$key]));
             }

@@ -58,7 +58,7 @@ interface Lesson {
     attachments: FileRef[];
     external_url: string | null;
     live_starts_at: string | null;
-    live: { state: 'upcoming' | 'open' | 'ended'; starts_at: string; ends_at: string; can_join: boolean; join_url: string; replay_embed: string | null } | null;
+    live: { state: 'upcoming' | 'open' | 'ended'; starts_at: string; ends_at: string; can_join: boolean; join_url: string; replay_embed: string | null; recording_url: string | null; tracked: boolean; threshold: number | null; can_catch_up: boolean } | null;
     quiz: {
         instructions: string | null;
         pass_percent: number;
@@ -253,7 +253,7 @@ const workErrors = computed(() => Object.entries(work.errors as Record<string, s
                         <Link v-if="navHref(neighbours.prev)" :href="navHref(neighbours.prev)!" class="btn btn-ghost btn-sm"><ArrowLeft class="size-3.5" aria-hidden="true" /> Précédente</Link>
                         <template v-if="mode === 'learner'">
                             <span v-if="lesson.completed" class="btn btn-sm cursor-default border-ok text-ok"><CheckCircle2 class="size-3.5" aria-hidden="true" /> Terminée</span>
-                            <button v-else-if="!lesson.auto_complete && (!lesson.live || lesson.live.state === 'ended')" type="button" class="btn btn-navy btn-sm" :disabled="completing" @click="complete">
+                            <button v-else-if="!lesson.auto_complete && (!lesson.live || (lesson.live.state === 'ended' && lesson.live.can_catch_up))" type="button" class="btn btn-navy btn-sm" :disabled="completing" @click="complete">
                                 <CheckCircle2 class="size-3.5" aria-hidden="true" /> Marquer comme terminée
                             </button>
                         </template>
@@ -279,13 +279,15 @@ const workErrors = computed(() => Object.entries(work.errors as Record<string, s
                     <p v-if="lesson.live.state === 'upcoming'" class="m-0 muted">Le bouton « Rejoindre » apparaît 15 minutes avant le début.</p>
                     <div v-if="lesson.live.can_join" class="flex flex-wrap items-center gap-3">
                         <a :href="lesson.live.join_url" target="_blank" rel="noopener noreferrer" class="btn btn-navy" @click="refreshSoon"><ExternalLink class="size-4" aria-hidden="true" /> Rejoindre la séance</a>
-                        <span class="muted">Votre présence est enregistrée quand vous rejoignez.</span>
+                        <span class="muted">{{ lesson.live.tracked ? `Votre présence est relevée automatiquement : restez au moins ${lesson.live.threshold} % de la séance, avec le même nom que sur la plateforme.` : 'Votre présence est enregistrée quand vous rejoignez.' }}</span>
                     </div>
                     <template v-if="lesson.live.state === 'ended'">
                         <div v-if="lesson.live.replay_embed" class="aspect-video overflow-hidden rounded-[18px] bg-[#0f2e52]">
                             <iframe :src="lesson.live.replay_embed" :title="`Replay : ${lesson.title}`" class="size-full" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen />
                         </div>
-                        <p v-else class="m-0 muted">La séance est terminée. Le replay sera ajouté ici par votre formateur.</p>
+                        <a v-else-if="lesson.live.recording_url" :href="lesson.live.recording_url" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm self-start"><ExternalLink class="size-3.5" aria-hidden="true" /> Voir l’enregistrement</a>
+                        <p v-else class="m-0 muted">La séance est terminée. Le replay sera ajouté ici dès qu’il est disponible.</p>
+                        <p v-if="lesson.live.tracked && !lesson.completed" class="m-0 muted">{{ lesson.live.can_catch_up ? 'Si vous n’avez pas pu suivre la séance, revoyez le replay puis marquez la leçon comme terminée.' : 'Votre présence est relevée automatiquement après la séance.' }}</p>
                     </template>
                 </section>
 

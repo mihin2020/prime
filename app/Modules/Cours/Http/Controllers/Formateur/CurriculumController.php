@@ -13,6 +13,7 @@ use App\Modules\Cours\Models\Course;
 use App\Modules\Cours\Models\CourseChapter;
 use App\Modules\Cours\Models\CourseLesson;
 use App\Modules\Cours\Services\CoursePresenter;
+use App\Modules\Cours\Services\LessonMeetings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -32,6 +33,8 @@ class CurriculumController
         $this->authorizeCourse($request->user(), $course);
         $course->load(['chapters.lessons.assignment', 'chapters.lessons.quiz' => fn ($q) => $q->withCount('questions')]);
         $totalMinutes = 0;
+        $meetings = app(LessonMeetings::class);
+        $tracked = $meetings->trackedIds($course->chapters->flatMap(fn ($c) => $c->lessons->pluck('id')));
 
         return Inertia::render('Formateur/Cours/Curriculum', [
             'space' => $this->space($request->user()),
@@ -45,12 +48,13 @@ class CurriculumController
             ],
             'canPublish' => $request->user()->can('lms.course.manage') && $request->user()->can('lms.course.publish'),
             'types' => LessonType::options(),
-            'chapters' => $course->chapters->map(function (CourseChapter $c) use (&$totalMinutes, $course) {
+            'liveProvider' => $meetings->providerLabel(),
+            'chapters' => $course->chapters->map(function (CourseChapter $c) use (&$totalMinutes, $course, $tracked) {
                 return [
                     'ulid' => $c->ulid,
                     'title' => $c->title,
                     'summary' => $c->summary,
-                    'lessons' => $c->lessons->map(function (CourseLesson $l) use (&$totalMinutes, $course) {
+                    'lessons' => $c->lessons->map(function (CourseLesson $l) use (&$totalMinutes, $course, $tracked) {
                         $totalMinutes += (int) $l->duration_minutes;
 
                         return [
@@ -65,6 +69,7 @@ class CurriculumController
                             'file_name' => $l->file_name,
                             'external_url' => $l->external_url,
                             'live_starts_at' => $l->live_starts_at?->format('Y-m-d\TH:i'),
+                            'auto_meeting' => in_array($l->id, $tracked, true),
                             'duration_minutes' => $l->duration_minutes,
                             'duration' => CoursePresenter::duration($l->duration_minutes),
                             'is_preview' => $l->is_preview,
@@ -114,7 +119,10 @@ class CurriculumController
         $this->authorizeCourse($request->user(), $chapter->course);
         $lessons = $chapter->lessons()->with('assignment')->get();
         DB::transaction(function () use ($chapter, $lessons): void {
-            $lessons->each(fn (CourseLesson $l) => $this->deleteFiles($l));
+            $lessons->each(function (CourseLesson $l): void {
+                app(LessonMeetings::class)->forget($l);
+                $this->deleteFiles($l);
+            });
             $chapter->delete();
         });
 
@@ -167,7 +175,7 @@ class CurriculumController
         $this->authorizeCourse($request->user(), $course);
         $type = $request->lessonType();
 
-        DB::transaction(function () use ($request, $chapter, $course, $type): void {
+        $lesson = DB::transaction(function () use ($request, $chapter, $course, $type): CourseLesson {
             $lesson = new CourseLesson([
                 'course_id' => $course->id,
                 'chapter_id' => $chapter->id,
@@ -183,9 +191,11 @@ class CurriculumController
             if ($type === LessonType::Assignment) {
                 $this->saveAssignment($lesson, $request);
             }
+
+            return $lesson;
         });
 
-        return back()->with('success', 'Leçon ajoutée.');
+        return $this->withMeeting(back(), $lesson, $request, 'Leçon ajoutée.');
     }
 
     public function updateLesson(LessonRequest $request, CourseLesson $lesson): RedirectResponse
@@ -204,7 +214,7 @@ class CurriculumController
             }
         });
 
-        return back()->with('success', 'Leçon enregistrée.');
+        return $this->withMeeting(back(), $lesson->refresh(), $request, 'Leçon enregistrée.');
     }
 
     /** Copie placée juste après l'original, quiz et devoir compris. */
@@ -223,6 +233,7 @@ class CurriculumController
     public function destroyLesson(Request $request, CourseLesson $lesson): RedirectResponse
     {
         $this->authorizeCourse($request->user(), $lesson->course);
+        app(LessonMeetings::class)->forget($lesson);
         $this->deleteFiles($lesson);
         $lesson->delete();
 
@@ -262,6 +273,14 @@ class CurriculumController
         });
     }
 
+    /** Aligne la réunion de la leçon (création automatique, mise à jour, annulation) puis répond. */
+    private function withMeeting(RedirectResponse $response, CourseLesson $lesson, LessonRequest $request, string $success): RedirectResponse
+    {
+        $error = app(LessonMeetings::class)->sync($lesson, $request->boolean('auto_meeting'));
+
+        return $error ? $response->with('success', $success)->with('error', $error) : $response->with('success', $success);
+    }
+
     private function fillLesson(CourseLesson $lesson, LessonRequest $request, LessonType $type): void
     {
         $data = $request->validated();
@@ -278,7 +297,12 @@ class CurriculumController
             'video_source' => $type === LessonType::Video ? $data['video_source'] : null,
             // Pour une séance en direct, « video_url » porte l'adresse du replay (YouTube ou Vimeo).
             'video_url' => ($type === LessonType::Video && ($data['video_source'] ?? null) !== VideoSource::File->value) || $type === LessonType::Live ? ($data['video_url'] ?? null) : null,
-            'external_url' => in_array($type, [LessonType::Link, LessonType::Live], true) ? $data['external_url'] : null,
+            // Séance en direct avec réunion automatique : le lien est posé par le fournisseur (Zoom, Google Meet).
+            'external_url' => match ($type) {
+                LessonType::Link => $data['external_url'],
+                LessonType::Live => $request->boolean('auto_meeting') && app(LessonMeetings::class)->available() ? $lesson->external_url : ($data['external_url'] ?? null),
+                default => null,
+            },
             'live_starts_at' => $type === LessonType::Live ? ($data['live_starts_at'] ?? null) : null,
         ]);
 

@@ -16,6 +16,7 @@ use App\Modules\Cours\Models\QuizAttempt;
 use App\Modules\Cours\Models\Submission;
 use App\Modules\Cours\Services\CourseAccess;
 use App\Modules\Cours\Services\CoursePresenter;
+use App\Modules\Cours\Services\LessonMeetings;
 use App\Modules\Cours\Services\ProgressService;
 use App\Modules\Cours\Services\QuizService;
 use App\Modules\Cours\Services\VideoEmbed;
@@ -37,6 +38,7 @@ class LearnController
         private readonly CoursePresenter $presenter,
         private readonly ProgressService $progress,
         private readonly QuizService $quizzes,
+        private readonly LessonMeetings $meetings,
     ) {}
 
     public function index(Request $request): Response
@@ -135,6 +137,9 @@ class LearnController
         if ($lesson->type === LessonType::Live && $lesson->liveState() !== 'ended') {
             return back()->with('error', 'Cette séance en direct n’est pas terminée : rejoignez-la pendant qu’elle a lieu, ou revoyez le replay ensuite.');
         }
+        if ($lesson->type === LessonType::Live && $this->meetings->isTracked($lesson) && $lesson->video_url === null && $lesson->live_recording_url === null) {
+            return back()->with('error', 'La présence à cette séance est relevée automatiquement. Le replay n’est pas encore disponible.');
+        }
 
         $this->progress->markComplete($enrollment, $lesson);
         $next = $this->neighbours($course, $lesson)['next'];
@@ -160,7 +165,7 @@ class LearnController
                 ? 'Le lien de la séance s’ouvre 15 minutes avant le début.'
                 : 'Cette séance est terminée.');
         }
-        if ($enrollment !== null && $lesson->liveState() === 'open') {
+        if ($enrollment !== null && $lesson->liveState() === 'open' && ! $this->meetings->isTracked($lesson)) {
             $this->progress->markComplete($enrollment, $lesson);
         }
 
@@ -281,6 +286,11 @@ class LearnController
                 'can_join' => ! $preview && $lesson->external_url !== null && ($staff || ($enrollment !== null && $lesson->liveState() === 'open')),
                 'join_url' => route('apprenant.courses.lessons.join', [$course, $lesson]),
                 'replay_embed' => $lesson->liveState() === 'ended' ? VideoEmbed::embedUrl($lesson->video_url) : null,
+                'recording_url' => $lesson->liveState() === 'ended' && ! $preview ? $lesson->live_recording_url : null,
+                // Réunion suivie (Zoom, Google Meet) : la présence est relevée automatiquement.
+                'tracked' => $tracked = $this->meetings->isTracked($lesson),
+                'threshold' => $tracked ? $this->meetings->threshold() : null,
+                'can_catch_up' => $lesson->video_url !== null || $lesson->live_recording_url !== null || ! $tracked,
             ] : null,
             'quiz' => null,
             'assignment' => null,

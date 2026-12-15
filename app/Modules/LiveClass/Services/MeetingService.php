@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\LiveClass\Services;
 
+use App\Modules\Cours\Models\CourseLesson;
 use App\Modules\LiveClass\Models\LiveMeeting;
 use App\Modules\LiveClass\Services\Providers\VideoProvider;
 use App\Modules\Programmes\Enums\SessionStatus;
@@ -85,6 +86,66 @@ class MeetingService
         }
         $meeting->delete();
         $session->forceFill(['meeting_url' => null])->save();
+    }
+
+    /** Crée la réunion d'une classe en direct de cours et pose le lien sur la leçon. */
+    public function createForLesson(CourseLesson $lesson): LiveMeeting
+    {
+        $existing = LiveMeeting::query()->where('course_lesson_id', $lesson->id)->first();
+        if ($existing !== null) {
+            return $existing;
+        }
+        abort_if($lesson->live_starts_at === null, 422, 'Indiquez d’abord la date de la séance.');
+        $provider = $this->providers->active();
+        $data = $provider->createMeeting($this->lessonTopic($lesson), $lesson->live_starts_at, $this->lessonDuration($lesson));
+        $meeting = LiveMeeting::query()->create([
+            'course_lesson_id' => $lesson->id,
+            'provider' => $provider->key(),
+            'meeting_id' => $data['id'],
+            'passcode' => $data['password'] ?? null,
+        ]);
+        $lesson->forceFill(['external_url' => $data['join_url']])->save();
+
+        return $meeting;
+    }
+
+    /** Met la réunion d'une leçon à jour après un changement de date ou de durée. */
+    public function rescheduleLesson(CourseLesson $lesson): void
+    {
+        $meeting = LiveMeeting::query()->where('course_lesson_id', $lesson->id)->first();
+        if ($meeting === null || $lesson->live_starts_at === null) {
+            return;
+        }
+        try {
+            $this->providers->get($meeting->provider)->updateMeeting($meeting->meeting_id, $this->lessonTopic($lesson), $lesson->live_starts_at, $this->lessonDuration($lesson));
+        } catch (\Throwable $e) {
+            Log::warning('LiveClass : mise à jour de réunion impossible', ['lecon' => $lesson->id, 'erreur' => $e->getMessage()]);
+        }
+    }
+
+    /** Annule la réunion d'une leçon chez le prestataire (le lien de la leçon est conservé par l'appelant). */
+    public function cancelLesson(CourseLesson $lesson): void
+    {
+        $meeting = LiveMeeting::query()->where('course_lesson_id', $lesson->id)->first();
+        if ($meeting === null) {
+            return;
+        }
+        try {
+            $this->providers->get($meeting->provider)->cancelMeeting($meeting->meeting_id);
+        } catch (\Throwable $e) {
+            Log::warning('LiveClass : annulation de réunion impossible', ['lecon' => $lesson->id, 'erreur' => $e->getMessage()]);
+        }
+        $meeting->delete();
+    }
+
+    private function lessonTopic(CourseLesson $lesson): string
+    {
+        return trim(($lesson->course()->value('title') ?: '').' - '.$lesson->title, ' -');
+    }
+
+    private function lessonDuration(CourseLesson $lesson): int
+    {
+        return max(1, (int) ($lesson->duration_minutes ?: CourseLesson::LIVE_DEFAULT_MINUTES));
     }
 
     private function create(CohortSession $session, Cohort $cohort, VideoProvider $provider): LiveMeeting

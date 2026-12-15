@@ -50,7 +50,7 @@ class ZoomWebhook
     public function handle(array $payload, LiveEvent $event): void
     {
         $object = $payload['payload']['object'] ?? [];
-        $meeting = LiveMeeting::query()->with('session')->where('meeting_id', (string) ($object['id'] ?? ''))->first();
+        $meeting = LiveMeeting::query()->with(['session', 'lesson'])->where('meeting_id', (string) ($object['id'] ?? ''))->first();
         if ($meeting === null) {
             $event->forceFill(['status' => 'ignored', 'processed_at' => now()])->save();
 
@@ -74,7 +74,7 @@ class ZoomWebhook
     public function ended(LiveMeeting $meeting): void
     {
         $meeting->forceFill(['ended_at' => now()])->save();
-        if ($meeting->session->status === SessionStatus::Scheduled) {
+        if ($meeting->session !== null && $meeting->session->status === SessionStatus::Scheduled) {
             $meeting->session->forceFill(['status' => SessionStatus::Completed])->save();
         }
         $this->processAttendance($meeting);
@@ -84,7 +84,9 @@ class ZoomWebhook
     public function processAttendance(LiveMeeting $meeting): array
     {
         $participants = $this->providers->get($meeting->provider)->participants($meeting->meeting_id);
-        $stats = $this->attendance->process($meeting->session, $participants);
+        $stats = $meeting->lesson !== null
+            ? $this->attendance->processLesson($meeting->lesson, $participants)
+            : $this->attendance->process($meeting->session, $participants);
         $meeting->forceFill(['attendance_processed_at' => now()])->save();
 
         return $stats;
@@ -136,7 +138,7 @@ class ZoomWebhook
         }
 
         return LiveParticipant::query()->firstOrCreate(
-            ['cohort_session_id' => $meeting->cohort_session_id, 'identity' => $identity],
+            ($meeting->course_lesson_id !== null ? ['course_lesson_id' => $meeting->course_lesson_id] : ['cohort_session_id' => $meeting->cohort_session_id]) + ['identity' => $identity],
             ['name' => $name, 'email' => $email, 'minutes' => 0, 'status' => LiveParticipant::PENDING],
         );
     }

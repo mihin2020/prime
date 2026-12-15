@@ -24,6 +24,7 @@ interface LessonRow {
     file_name: string | null;
     external_url: string | null;
     live_starts_at: string | null;
+    auto_meeting: boolean;
     duration_minutes: number | null;
     duration: string | null;
     is_preview: boolean;
@@ -46,6 +47,7 @@ const props = defineProps<{
     course: { ulid: string; title: string; status: string; status_label: string; status_tone: string; public_url: string };
     canPublish: boolean;
     types: Option[];
+    liveProvider: string | null;
     chapters: ChapterRow[];
     totals: { chapters: number; lessons: number; minutes: number };
 }>();
@@ -73,7 +75,7 @@ const move = (name: string, ulid: string, direction: 'up' | 'down') => router.po
 const panel = ref<{ chapter: string; lesson: LessonRow | null; type: string } | null>(null);
 const blankLesson = () => ({
     type: 'video', title: '', summary: '', content: '', video_source: 'youtube', video_url: '', file: null as File | null, external_url: '',
-    live_starts_at: '', duration_minutes: null as number | null, is_preview: false, is_required: true, drip_days: null as number | null, available_on: '', remove_attachments: [] as number[],
+    live_starts_at: '', auto_meeting: false, duration_minutes: null as number | null, is_preview: false, is_required: true, drip_days: null as number | null, available_on: '', remove_attachments: [] as number[],
     instructions: '', due_at: '', grading: 'score', pass_score: 10, allow_text: true, max_files: 3, attachments: [] as File[],
 });
 const lessonForm = useForm(blankLesson());
@@ -115,7 +117,10 @@ function openNew(chapter: string, type: string) {
     lessonForm.reset();
     lessonForm.clearErrors();
     lessonForm.type = type;
-    if (type === 'live') lessonForm.duration_minutes = 60;
+    if (type === 'live') {
+        lessonForm.duration_minutes = 60;
+        lessonForm.auto_meeting = !!props.liveProvider;
+    }
     panel.value = { chapter, lesson: null, type };
     showDialog();
 }
@@ -123,7 +128,7 @@ function openEdit(chapter: string, l: LessonRow) {
     lessonForm.clearErrors();
     Object.assign(lessonForm, {
         ...blankLesson(), type: l.type, title: l.title, summary: l.summary ?? '', content: l.content ?? '', video_source: l.video_source ?? 'youtube',
-        video_url: l.video_url ?? '', external_url: l.external_url ?? '', live_starts_at: l.live_starts_at ?? '', duration_minutes: l.duration_minutes,
+        video_url: l.video_url ?? '', external_url: l.external_url ?? '', live_starts_at: l.live_starts_at ?? '', auto_meeting: l.auto_meeting, duration_minutes: l.duration_minutes,
         is_preview: l.is_preview, is_required: l.is_required, drip_days: l.drip_days, available_on: l.available_on ?? '',
         ...(l.assignment ? { instructions: l.assignment.instructions ?? '', due_at: l.assignment.due_at ?? '', grading: l.assignment.grading, pass_score: l.assignment.pass_score, allow_text: l.assignment.allow_text, max_files: l.assignment.max_files } : {}),
     });
@@ -142,6 +147,7 @@ function saveLesson() {
             due_at: d.due_at || null,
             available_on: d.available_on || null,
             live_starts_at: d.live_starts_at || null,
+            auto_meeting: d.auto_meeting ? 1 : 0,
             drip_days: d.drip_days === null || (d.drip_days as unknown) === '' ? null : d.drip_days,
             duration_minutes: d.duration_minutes === null || (d.duration_minutes as unknown) === '' ? null : d.duration_minutes,
             ...(editing ? { _method: 'put' } : {}),
@@ -347,16 +353,20 @@ function drop(chapter: number, lesson?: number) {
                             <span class="help">{{ panel.lesson?.file_name ? `Actuel : ${panel.lesson.file_name}` : 'PDF, DOCX, PPTX, XLSX · 50 Mo max' }}</span>
                             <span v-if="err('file')" class="err-t">{{ err('file') }}</span>
                         </div>
-                        <div v-if="panel.type === 'link' || panel.type === 'live'" class="field">
+                        <label v-if="panel.type === 'live' && liveProvider" class="check items-start">
+                            <input v-model="lessonForm.auto_meeting" type="checkbox" />
+                            <span>Créer la réunion automatiquement ({{ liveProvider }})<span class="help block">Le lien est créé pour vous et la présence des apprenants est relevée automatiquement après la séance (leçon validée à partir du seuil de présence).</span></span>
+                        </label>
+                        <div v-if="panel.type === 'link' || (panel.type === 'live' && !lessonForm.auto_meeting)" class="field">
                             <label for="l-url">{{ panel.type === 'live' ? 'Lien de la visioconférence' : 'Adresse du lien' }}</label>
                             <input id="l-url" v-model="lessonForm.external_url" type="url" class="input" :class="{ 'is-err': err('external_url') }" :placeholder="panel.type === 'live' ? 'https://zoom.us/j/… ou https://meet.google.com/…' : 'https://…'" />
-                            <span v-if="panel.type === 'live'" class="help">Zoom, Google Meet, Teams… Le lien n’est montré aux apprenants que 15 minutes avant le début, via le bouton « Rejoindre ».</span>
+                            <span v-if="panel.type === 'live'" class="help">Zoom, Google Meet, Teams… Le lien n’est montré aux apprenants que 15 minutes avant le début. Avec un lien collé à la main, la présence est celle du clic sur « Rejoindre ».</span>
                             <span v-if="err('external_url')" class="err-t">{{ err('external_url') }}</span>
                         </div>
                         <div v-if="panel.type === 'live'" class="field">
                             <label for="l-live">Date et heure de début (GMT)</label>
                             <input id="l-live" v-model="lessonForm.live_starts_at" type="datetime-local" class="input" :class="{ 'is-err': err('live_starts_at') }" />
-                            <span class="help">La durée ci-dessous fixe l’heure de fin. Rejoindre la séance pendant qu’elle a lieu valide la leçon (présence).</span>
+                            <span class="help">La durée ci-dessous fixe l’heure de fin. {{ lessonForm.auto_meeting ? 'La présence est relevée par la visioconférence après la séance.' : 'Rejoindre la séance pendant qu’elle a lieu valide la leçon (présence).' }}</span>
                             <span v-if="err('live_starts_at')" class="err-t">{{ err('live_starts_at') }}</span>
                         </div>
                         <div v-if="panel.type === 'live'" class="field">

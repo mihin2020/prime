@@ -13,7 +13,7 @@ interface Candidate { ulid: string; name: string; email: string }
 interface EventRow { id: number; provider: string; type: string; meeting_id: string | null; status: string; error: string | null; at: string | null }
 interface Settings {
     driver: string; zoom_account_id: string | null; zoom_client_id: string | null; zoom_client_secret_mask: string | null;
-    zoom_webhook_secret_mask: string | null; presence_threshold: number; auto_create: boolean; webhook_url: string;
+    zoom_webhook_secret_mask: string | null; google_client_id: string | null; google_client_secret_mask: string | null; google_refresh_token_mask: string | null; presence_threshold: number; auto_create: boolean; webhook_url: string;
 }
 
 const props = defineProps<{
@@ -39,6 +39,9 @@ const form = useForm({
     zoom_client_id: props.settings.zoom_client_id ?? '',
     zoom_client_secret: '',
     zoom_webhook_secret: '',
+    google_client_id: props.settings.google_client_id ?? '',
+    google_client_secret: '',
+    google_refresh_token: '',
     presence_threshold: props.settings.presence_threshold,
     auto_create: props.settings.auto_create,
 });
@@ -96,11 +99,11 @@ const pager = usePager(() => props.cohorts);
                 </div>
             </div>
 
-            <form v-else-if="tab === 'configuration'" class="card grid gap-4 p-5 md:grid-cols-2" @submit.prevent="form.put(route('admin.live.settings'), { preserveScroll: true, onSuccess: () => form.reset('zoom_client_secret', 'zoom_webhook_secret') })">
+            <form v-else-if="tab === 'configuration'" class="card grid gap-4 p-5 md:grid-cols-2" @submit.prevent="form.put(route('admin.live.settings'), { preserveScroll: true, onSuccess: () => form.reset('zoom_client_secret', 'zoom_webhook_secret', 'google_client_secret', 'google_refresh_token') })">
                 <div class="field">
                     <label for="driver">Pilote de visioconférence</label>
-                    <select id="driver" v-model="form.driver" class="select"><option value="simulated">Simulateur (démonstration)</option><option value="zoom">Zoom</option></select>
-                    <p class="help">Tant que Zoom n’est pas configuré, le simulateur reste utilisé.</p>
+                    <select id="driver" v-model="form.driver" class="select"><option value="simulated">Simulateur (démonstration)</option><option value="zoom">Zoom</option><option value="google_meet">Google Meet</option></select>
+                    <p class="help">Tant que le pilote choisi n’est pas configuré, le simulateur reste utilisé.</p>
                 </div>
                 <div class="field">
                     <label for="thr">Seuil de présence (% de la durée)</label>
@@ -118,6 +121,18 @@ const pager = usePager(() => props.cohorts);
                     <label for="whs">Zoom : jeton secret du webhook</label>
                     <input id="whs" v-model="form.zoom_webhook_secret" type="password" class="input" autocomplete="new-password" :placeholder="settings.zoom_webhook_secret_mask ?? ''" />
                     <p class="help">URL à déclarer chez Zoom : <code>{{ settings.webhook_url }}</code></p>
+                </div>
+                <p class="help md:col-span-2"><b>Google Meet</b> : la réunion est créée dans l’agenda Google du compte organisateur. La présence et les enregistrements demandent un compte Google Workspace, les portées « calendar.events » et « meetings.space.readonly » et un jeton d’actualisation OAuth. Google ne donne pas l’e-mail des participants : le rapprochement se fait par nom, puis à la main.</p>
+                <div class="field"><label for="gcid">Google : identifiant client OAuth</label><input id="gcid" v-model="form.google_client_id" class="input" autocomplete="off" /></div>
+                <div class="field">
+                    <label for="gsec">Google : secret client OAuth</label>
+                    <input id="gsec" v-model="form.google_client_secret" type="password" class="input" autocomplete="new-password" :placeholder="settings.google_client_secret_mask ?? ''" />
+                    <p class="help">Laissez vide pour conserver la valeur actuelle.</p>
+                </div>
+                <div class="field md:col-span-2">
+                    <label for="grt">Google : jeton d’actualisation</label>
+                    <input id="grt" v-model="form.google_refresh_token" type="password" class="input" autocomplete="new-password" :placeholder="settings.google_refresh_token_mask ?? ''" />
+                    <p class="help">Laissez vide pour conserver la valeur actuelle.</p>
                 </div>
                 <label class="check md:col-span-2"><input v-model="form.auto_create" type="checkbox" /> Créer automatiquement la réunion à la génération des séances</label>
                 <p v-if="($page.props.errors as Record<string, string>).test" class="err-t md:col-span-2" role="alert">{{ ($page.props.errors as Record<string, string>).test }}</p>
