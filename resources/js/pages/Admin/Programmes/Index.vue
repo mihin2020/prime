@@ -119,7 +119,11 @@ const period = (c: CohortRow) => `${formatDay(c.starts_on, { day: 'numeric', mon
                         <tbody>
                             <tr v-if="!programmes.length"><td colspan="5" class="text-center muted">{{ trash ? 'Aucun programme dans la corbeille.' : 'Aucun programme. Créez le premier programme certifiant.' }}</td></tr>
                             <tr v-for="p in programmePager.rows.value" :key="p.ulid">
-                                <td><b>{{ p.title }}</b> <span v-if="p.is_featured" class="chip c-gold ml-1">Mis en avant</span><br /><a :href="route('programmes.show', p.slug)" class="text-xs" target="_blank" rel="noopener">/certificats/{{ p.slug }}</a></td>
+                                <td>
+                                    <a v-if="!trash" :href="route('programmes.show', p.slug)" class="font-bold" target="_blank" rel="noopener">{{ p.title }}</a>
+                                    <b v-else>{{ p.title }}</b>
+                                    <span v-if="p.is_featured" class="chip c-gold ml-1">Mis en avant</span>
+                                </td>
                                 <td>{{ p.price_label }}</td>
                                 <td>{{ p.cohorts_count }}</td>
                                 <td><span class="chip" :class="p.status === 'published' ? 'c-ok' : 'c-warn'">{{ p.status_label }}</span></td>

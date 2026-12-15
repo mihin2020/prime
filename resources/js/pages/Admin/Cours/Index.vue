@@ -138,7 +138,7 @@ const pager = usePager(() => props.courses);
                         <tr v-for="c in pager.rows.value" :key="c.ulid">
                             <td>
                                 <b>{{ c.title }}</b> <span v-if="c.is_featured" class="chip c-gold">Mis en avant</span> <span v-if="c.cohort_only" class="chip c-info">Cohorte</span><br />
-                                <span class="text-[12px] muted">{{ c.category ?? 'Sans catégorie' }} · {{ c.lessons_count }} leçon(s)<template v-if="c.submitted_at"> · soumis le {{ formatDate(c.submitted_at) }}</template></span>
+                                <span class="text-[12px] muted">{{ c.lessons_count }} leçon(s)<template v-if="c.submitted_at"> · soumis le {{ formatDate(c.submitted_at) }}</template></span>
                             </td>
                             <td class="text-[12px]">{{ c.instructors || '—' }}</td>
                             <td>{{ c.students_count }}</td>

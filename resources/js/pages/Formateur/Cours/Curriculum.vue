@@ -228,7 +228,7 @@ function drop(chapter: number, lesson?: number) {
                 </div>
 
                 <section v-for="(c, ci) in list" :key="c.ulid" class="card overflow-hidden" @dragover.prevent @drop="drop(ci)">
-                    <header class="flex items-center gap-2 bg-soft px-3 py-3" :class="{ 'border-b border-line': !closed.includes(c.ulid) }" draggable="true" @dragstart="start('chapter', ci, 0, $event)">
+                    <header class="flex items-center gap-2 border-l-4 border-l-gold bg-navy-100 px-3 py-3" :class="{ 'border-b border-line': !closed.includes(c.ulid) }" draggable="true" @dragstart="start('chapter', ci, 0, $event)">
                         <GripVertical class="size-4 flex-none cursor-grab text-muted" aria-hidden="true" />
                         <button type="button" class="min-w-0 flex-1 cursor-pointer bg-transparent p-0 text-left" :aria-expanded="!closed.includes(c.ulid)" @click="toggle(c.ulid)">
                             <b class="block text-sm">{{ c.title }}</b>

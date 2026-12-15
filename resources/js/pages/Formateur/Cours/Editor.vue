@@ -126,6 +126,25 @@ function pickImage(e: Event) {
     form.visual = (e.target as HTMLInputElement).files?.[0] ?? null;
     preview.value = form.visual ? URL.createObjectURL(form.visual) : (c?.visual_url ?? null);
 }
+/** Ajout rapide d'une catégorie (équipe) sans quitter l'éditeur ; la nouvelle catégorie est sélectionnée. */
+const newCategory = ref('');
+const addingCategory = ref(false);
+function addCategory() {
+    const name = newCategory.value.trim();
+    if (!name || addingCategory.value) return;
+    addingCategory.value = true;
+    router.post(route('admin.courses.categories.store'), { name, description: '', parent: null, position: 0, is_active: true }, {
+        preserveState: true,
+        preserveScroll: true,
+        only: ['categories', 'flash'],
+        onSuccess: () => {
+            const found = props.categories.find((o) => o.label === name);
+            if (found) form.category_ulid = found.value;
+            newCategory.value = '';
+        },
+        onFinish: () => (addingCategory.value = false),
+    });
+}
 const errorList = computed(() => Object.values(form.errors));
 </script>
 
@@ -143,9 +162,8 @@ const errorList = computed(() => Object.values(form.errors));
                         <div class="field">
                             <label for="t">Titre du cours</label>
                             <input id="t" v-model="form.title" class="input" :class="{ 'is-err': err('title') }" maxlength="150" />
-                            <span class="help flex flex-wrap items-center gap-1">Adresse : /formations/<input v-model="form.slug" aria-label="Adresse de la page du cours" class="min-w-0 flex-1 border-0 border-b border-dashed border-line bg-transparent p-0 text-[12px] outline-none focus:border-navy" maxlength="170" placeholder="générée depuis le titre" /></span>
                         </div>
-                        <div class="field"><label for="sub">Résumé en une phrase</label><input id="sub" v-model="form.subtitle" class="input" maxlength="250" /></div>
+                        <div class="field"><label for="sub">Résumé en une phrase</label><textarea id="sub" v-model="form.subtitle" class="textarea min-h-20" maxlength="250" rows="3" /></div>
                         <RichText id="desc" v-model="form.description" label="Description" :upload-url="images" :list-url="medias" />
                     </section>
 
@@ -199,7 +217,12 @@ const errorList = computed(() => Object.values(form.errors));
                             <div class="field"><label for="price">Prix (FCFA)</label><input id="price" v-model.number="form.price" type="number" min="0" step="500" class="input" /><span class="help">0 = gratuit</span></div>
                             <div class="field"><label for="old">Prix barré</label><input id="old" v-model.number="form.compare_at_price" type="number" min="0" step="500" class="input" placeholder="Aucun" /></div>
                         </div>
-                        <div class="field"><label for="cat">Catégorie</label><select id="cat" v-model="form.category_ulid" class="select"><option value="">Aucune</option><option v-for="o in categories" :key="o.value" :value="o.value">{{ o.label }}</option></select></div>
+                        <div class="field"><label for="cat">Catégorie</label><select id="cat" v-model="form.category_ulid" class="select"><option value="">Aucune</option><option v-for="o in categories" :key="o.value" :value="o.value">{{ o.label }}</option></select>
+                            <div v-if="isStaff" class="flex gap-2">
+                                <input v-model="newCategory" class="input min-w-0 flex-1" maxlength="100" placeholder="Nouvelle catégorie" aria-label="Nom de la nouvelle catégorie" @keydown.enter.prevent="addCategory" />
+                                <button type="button" class="btn btn-ghost btn-sm" :disabled="!newCategory.trim() || addingCategory" @click="addCategory"><Plus class="size-3.5" aria-hidden="true" /> Ajouter</button>
+                            </div>
+                        </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div class="field"><label for="lvl">Niveau</label><select id="lvl" v-model="form.level" class="select"><option v-for="o in levels" :key="o.value" :value="o.value">{{ o.label }}</option></select></div>
                             <div class="field"><label for="lng">Langue</label><select id="lng" v-model="form.language" class="select"><option v-for="o in languages" :key="o.value" :value="o.value">{{ o.label }}</option></select></div>

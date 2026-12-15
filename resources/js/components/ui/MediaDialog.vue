@@ -29,8 +29,11 @@ const found = computed(() => items.value.filter((i) => i.name.toLowerCase().incl
 const kindOf = (mime: string): Media['kind'] => (mime.startsWith('image/') ? 'image' : mime.startsWith('video/') ? 'video' : 'file');
 const embed = computed(() => videoEmbed(address.value));
 
+/** Un `<dialog>` modal natif passe au-dessus de tout : la boîte doit alors s'ouvrir à l'intérieur de celui-ci. */
+const target = ref<string | HTMLElement>('body');
 watch(open, (v) => {
     if (!v) return;
+    target.value = (document.querySelector('dialog[open]') as HTMLElement | null) ?? 'body';
     tab.value = props.uploadUrl ? 'upload' : 'url';
     address.value = '';
     error.value = '';
@@ -96,8 +99,8 @@ function fromAddress() {
 </script>
 
 <template>
-    <Teleport to="body">
-        <div v-if="open" data-bb-ui class="fixed inset-0 z-[80] grid place-items-center bg-navy-900/60 p-4" role="dialog" aria-modal="true" aria-label="Ajouter un média" @keydown.esc.stop="open = false" @click.self="open = false">
+    <Teleport :to="target">
+        <div v-if="open" data-bb-ui class="fixed inset-0 z-[80] grid place-items-center bg-navy-900/60 p-4" role="dialog" aria-modal="true" aria-label="Ajouter un média" @keydown.esc.stop.prevent="open = false" @click.self="open = false">
             <div class="flex h-[min(620px,90vh)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
                 <div class="flex items-center justify-between border-b border-line px-5 py-3">
                     <h2 class="text-lg font-semibold text-navy">Ajouter un média</h2>

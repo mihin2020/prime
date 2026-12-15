@@ -8,6 +8,7 @@ use App\Modules\Metier\Http\Controllers\Admin\MysteryController;
 use App\Modules\Metier\Http\Controllers\Admin\OnsiteController;
 use App\Modules\Metier\Http\Controllers\Admin\SurveyController;
 use App\Modules\Metier\Http\Controllers\Admin\VisitFieldController;
+use App\Modules\Metier\Http\Controllers\Formateur\InstructorCoachingController;
 use App\Modules\Metier\Http\Controllers\Organisation\PrestationsController;
 use App\Modules\Metier\Http\Controllers\Public\CharterPublicController;
 use App\Modules\Metier\Http\Controllers\Public\CoacheeController;
@@ -29,6 +30,8 @@ Route::middleware(['signed', 'throttle:30,1'])->prefix('metier')->group(function
     Route::get('/enquete/{invitation}', [SurveyPublicController::class, 'show'])->name('metier.survey.show');
     Route::post('/enquete/{invitation}', [SurveyPublicController::class, 'store'])->name('metier.survey.store');
 });
+
+Route::middleware(['auth', 'verified', 'role:instructor'])->get('/formateur/coaching', [InstructorCoachingController::class, 'index'])->name('formateur.coaching.index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Coachée : ses notes privées et son plan d'action.

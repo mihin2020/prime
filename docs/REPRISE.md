@@ -83,7 +83,7 @@ Cahier des charges : `docs/cdc-v1.1.txt`. Maquettes : `docs/maquettes/`.
 Figés : `HeroDigital.vue` (mot fixe), `TestimonialsCarousel.vue` (liste à faire glisser, sans défilement), `ApproachSteps.vue` (affichage fixe). `FeaturedCohort.vue` n'a qu'un compte à rebours : rien à figer.
 
 ### Petits compléments
-- Menu formateur : « Classes en direct » et « Coaching » n'ont pas de page (`formateur.live.index`, `formateur.coaching.index`). Les liens sont masqués ; créer les pages ou retirer les lignes 103-104 de `navigation.ts`.
+- Pages formateur « Classes en direct » (`LiveClass/InstructorController`) et « Coaching » (`Metier/Formateur/InstructorCoachingController`) créées, en lecture seule. Le lien Coaching n'apparaît que si le module « Services métier » est activé (il est désactivé dans la base de développement).
 - Renommer « Cours et packs » en « Cours en ligne » pour éviter la confusion avec les programmes (à valider).
 - `.env.example` : mettre les vraies valeurs attendues (MySQL, français, SMTP sans mot de passe).
 
@@ -104,6 +104,7 @@ Figés : `HeroDigital.vue` (mot fixe), `TestimonialsCarousel.vue` (liste à fair
 
 ## Pièges connus
 
+- Un `<dialog>` natif ouvert avec `showModal()` passe au-dessus de tout z-index : toute fenêtre ouverte depuis un tel dialogue doit être placée à l'intérieur (voir `MediaDialog.vue`, cible du Teleport).
 - Ne pas écrire `'{{'` dans une expression de gabarit Vue.
 - Le chargement différé des relations Eloquent est interdit : utiliser `with()`.
 - Ne pas modifier de PHP pendant que les tests tournent.

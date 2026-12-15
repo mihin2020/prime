@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\LiveClass\Http\Controllers\AdminController;
+use App\Modules\LiveClass\Http\Controllers\InstructorController;
 use App\Modules\LiveClass\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,3 +22,5 @@ Route::middleware(['auth', 'verified', 'role:super-admin|staff', 'can:live.sessi
         Route::post('/seances/{session}/presence', [AdminController::class, 'recompute'])->name('recompute');
         Route::put('/participants/{participant}', [AdminController::class, 'resolve'])->name('resolve');
     });
+
+Route::middleware(['auth', 'verified', 'role:instructor'])->get('/formateur/classes-en-direct', [InstructorController::class, 'index'])->name('formateur.live.index');
