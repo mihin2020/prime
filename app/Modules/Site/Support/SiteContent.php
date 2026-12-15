@@ -22,6 +22,7 @@ class SiteContent
     /** Flux lus pour les accueils (clé PublicFeeds => clé de la prop, limite). */
     private const FEEDS = [
         'programmes.featured' => ['programmes', 3],
+        'courses.featured' => ['courses', 6],
         'cohorts.upcoming' => ['cohorts', 3],
         'sectors.all' => ['sectors', 6],
         'formulas.featured' => ['formulas', 3],

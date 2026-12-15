@@ -6,6 +6,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
+import { startTranslation } from './lib/translate';
 
 const appName = import.meta.env.VITE_APP_NAME || 'PRIME RISE ACADEMY';
 
@@ -18,6 +19,7 @@ createInertiaApp({
             .use(plugin)
             .use(ZiggyVue)
             .mount(el);
+        startTranslation((props.initialPage.props.translations as Record<string, string> | null) ?? {});
     },
     progress: {
         color: '#C19537',

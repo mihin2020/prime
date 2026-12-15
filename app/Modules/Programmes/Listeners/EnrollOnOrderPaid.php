@@ -37,6 +37,12 @@ class EnrollOnOrderPaid
                 continue;
             }
 
+            // Achat de groupe : les places sont affectées aux collaborateurs (événement SeatAssigned),
+            // pas à l'acheteur.
+            if (str_starts_with((string) ($item['source'] ?? ''), 'org:')) {
+                continue;
+            }
+
             // Le module Commerce peut transmettre la source mémorisée au panier (qr, lien, whatsapp…).
             $source = EnrollmentSource::tryFrom((string) ($item['source'] ?? '')) ?? EnrollmentSource::Site;
 

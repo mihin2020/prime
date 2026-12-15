@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import NameFields from '@/components/ui/NameFields.vue';
+import PhoneInput from '@/components/ui/PhoneInput.vue';
 import HoneypotField from '@/components/site/HoneypotField.vue';
 import PageHero from '@/components/site/PageHero.vue';
 import SeoHead from '@/components/site/SeoHead.vue';
@@ -146,9 +148,9 @@ const err = (k: keyof typeof form.errors | string) => (form.errors as Record<str
                     <div v-show="step === 3" class="flex flex-col gap-4">
                         <h2 :id="`devis-step-3`" tabindex="-1" class="text-[24px] font-bold outline-none">Vos coordonnées</h2>
                         <div class="grid gap-4 sm:grid-cols-2">
-                            <div class="field"><label for="p1">Nom et prénom *</label><input id="p1" v-model="form.contact_name" class="input" :class="{ 'is-err': err('contact_name') }" autocomplete="name" /><span class="err-t">{{ err('contact_name') }}</span></div>
+                            <NameFields id="p1" v-model="form.contact_name" :error="err('contact_name')" />
                             <div class="field"><label for="p2">Fonction *</label><select id="p2" v-model="form.contact_role" class="select"><option v-for="r in roles" :key="r" :value="r">{{ r }}</option></select><span class="err-t">{{ err('contact_role') }}</span></div>
-                            <div class="field"><label for="p3">Téléphone WhatsApp *</label><input id="p3" v-model="form.contact_phone" class="input" :class="{ 'is-err': err('contact_phone') }" type="tel" autocomplete="tel" /><span class="err-t">{{ err('contact_phone') }}</span></div>
+                            <div class="field"><label for="p3">Téléphone WhatsApp *</label><PhoneInput id="p3" v-model="form.contact_phone" :invalid="!!err('contact_phone')" required /><span class="err-t">{{ err('contact_phone') }}</span></div>
                             <div class="field"><label for="p4">E-mail *</label><input id="p4" v-model="form.contact_email" class="input" :class="{ 'is-err': err('contact_email') }" type="email" autocomplete="email" /><span class="err-t">{{ err('contact_email') }}</span></div>
                         </div>
                     </div>

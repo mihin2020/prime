@@ -1,0 +1,9 @@
+{
+    "name": "Administration",
+    "slug": "admin-core",
+    "version": "1.0.0",
+    "description": "Utilisateurs, rôles et permissions, paramètres, journal d’audit et profil (CDC §4, §11, §13, §20.10).",
+    "core": false,
+    "requires": [],
+    "provider": "App\\Modules\\AdminCore\\AdminCoreServiceProvider"
+}

@@ -1,7 +1,6 @@
 <?php
 
 use App\Modules\Commerce\Http\Controllers\AccountOrderController;
-use App\Modules\Commerce\Http\Controllers\Admin\CouponController;
 use App\Modules\Commerce\Http\Controllers\Admin\OrderController;
 use App\Modules\Commerce\Http\Controllers\Admin\PaymentMethodController;
 use App\Modules\Commerce\Http\Controllers\Admin\RefundController;
@@ -20,7 +19,6 @@ use Illuminate\Support\Facades\Route;
 // Panier : visiteurs et utilisateurs connectés (ECO-01).
 Route::get('/panier', [CartController::class, 'index'])->name('cart.index');
 Route::post('/panier', [CartController::class, 'store'])->middleware('throttle:60,1')->name('cart.add');
-Route::post('/panier/coupon', [CartController::class, 'coupon'])->middleware('throttle:20,1')->name('cart.coupon');
 Route::patch('/panier/{type}/{ulid}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/panier/{type}/{ulid}', [CartController::class, 'destroy'])->name('cart.remove');
 
@@ -65,10 +63,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:su
     Route::put('/commandes/moyens-de-paiement/{driver}', [PaymentMethodController::class, 'update'])
         ->middleware('can:commerce.gateway.manage')->name('payment-methods.update');
 
-    Route::get('/coupons', [CouponController::class, 'index'])->middleware('can:commerce.coupon.view')->name('coupons.index');
-    Route::middleware('can:commerce.coupon.manage')->group(function () {
-        Route::post('/coupons', [CouponController::class, 'store'])->name('coupons.store');
-        Route::put('/coupons/{coupon}', [CouponController::class, 'update'])->name('coupons.update');
-        Route::delete('/coupons/{coupon}', [CouponController::class, 'destroy'])->name('coupons.destroy');
-    });
 });

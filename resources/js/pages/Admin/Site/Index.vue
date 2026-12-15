@@ -52,7 +52,7 @@ const stats = [
                 </article>
             </div>
             <a :href="route('home')" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 self-start text-sm font-medium">Voir le site public <ExternalLink class="size-4" aria-hidden="true" /></a>
-            <p class="text-[12px] muted">Le constructeur de pages visuel (modification et duplication des sections, CDC §7) arrive dans un prochain lot.</p>
+            <p class="text-[12px] muted">Pour modifier les textes, images et sections, ouvrez le constructeur de pages.</p>
         </section>
     </AppLayout>
 </template>

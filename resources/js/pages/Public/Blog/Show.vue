@@ -66,7 +66,7 @@ async function copy() {
                 <h1 class="text-[29px] leading-[1.15] font-bold md:text-[40px]">{{ post.title }}</h1>
                 <div class="flex flex-wrap items-center gap-3.5">
                     <span class="av" aria-hidden="true">{{ initials }}</span>
-                    <span><b class="block text-sm">{{ post.author }}</b><span class="text-[12px] muted">{{ formatDate(post.published_at) }} · {{ post.reading_minutes }} min de lecture</span></span>
+                    <span><b class="block text-sm">{{ post.author }}</b><span class="text-[12px] muted">{{ formatDate(post.published_at) }} · {{ post.reading_minutes }} min</span></span>
                     <span class="flex-1" />
                     <span class="flex gap-2">
                         <a :href="whatsappLink('', `${post.title} ${url}`)" target="_blank" rel="noopener" class="icon-btn" aria-label="Partager sur WhatsApp"><MessageCircle class="size-[18px]" aria-hidden="true" /></a>
@@ -82,12 +82,11 @@ async function copy() {
                     <a v-for="t in post.toc" :key="t.id" :href="`#${t.id}`" class="border-l-2 border-transparent text-muted no-underline hover:border-gold hover:text-navy" :class="t.level === 3 ? 'pl-6' : 'pl-3'">{{ t.text }}</a>
                 </nav>
                 <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px] text-base leading-[1.8]">
-                    <p v-if="post.excerpt" class="text-lg font-medium">{{ post.excerpt }}</p>
                     <!-- Corps purifié par Purify::clean à l'enregistrement (modèle Post). -->
                     <div class="prose-article" v-html="post.html" />
                     <div v-if="post.tags.length" class="mt-3 flex flex-wrap gap-2"><span v-for="t in post.tags" :key="t" class="tag">#{{ t }}</span></div>
                     <div class="card mt-3 flex flex-wrap items-center gap-[18px] p-[26px]">
-                        <span class="flex-[1_1_300px]"><b class="block text-lg">{{ post.cta_label || 'Allez plus loin avec nos formations' }}</b><span class="text-sm muted">Premier entretien de cadrage offert pour les organisations.</span></span>
+                        <span class="flex-[1_1_300px]"><b class="block text-lg">{{ post.cta_label || 'Allez plus loin avec nos formations' }}</b></span>
                         <Link :href="post.cta_url || routeOr('devis')" class="btn btn-navy">Découvrir</Link>
                     </div>
                 </div>

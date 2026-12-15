@@ -1,0 +1,8 @@
+{
+    "name": "Abonnements",
+    "slug": "abonnements",
+    "version": "1.0.0",
+    "description": "Formules d’abonnement à l’Académie : plans, essai, reconduction, annulation et accès aux cours inclus (CDC §15.2).",
+    "requires": [],
+    "provider": "App\\Modules\\Abonnements\\AbonnementsServiceProvider"
+}

@@ -278,3 +278,79 @@
         @apply sr-only;
     }
 }
+
+/* Site public : aucun mouvement automatique, seulement des effets au survol (désactivés par la règle « prefers-reduced-motion » ci-dessus). */
+@layer components {
+    /* Les textes `sr-only` (absolus) d'un tableau défilant ne doivent pas élargir la page. */
+    .overflow-x-auto {
+        position: relative;
+    }
+    .img-zoom {
+        transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lift {
+        transition:
+            box-shadow 0.35s ease,
+            transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lift:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 48px -24px rgb(6 30 58 / 0.28);
+    }
+    .lift:hover .img-zoom {
+        scale: 1.06;
+    }
+}
+
+/* Images et vidéos ajoutées dans un contenu (« Ajouter un média ») */
+.media-embed,
+.media-image {
+    margin: 14px 0;
+}
+.media-embed iframe,
+.media-embed video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-navy-900);
+}
+.media-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* Contenu protégé en mode apprenant (voir lib/contentGuard.ts). */
+.guarded {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+.guarded :is(input, textarea, [contenteditable='true']) {
+    -webkit-user-select: text;
+    user-select: text;
+}
+.guarded :is(img, video) {
+    -webkit-user-drag: none;
+}
+.guarded-hidden {
+    filter: blur(22px);
+}
+.watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.09;
+}
+@media print {
+    .guarded {
+        display: none !important;
+    }
+    body:has(.guarded)::before {
+        content: 'L’impression de ce contenu n’est pas autorisée.';
+    }
+}

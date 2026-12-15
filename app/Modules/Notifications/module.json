@@ -1,0 +1,8 @@
+{
+    "name": "Notifications, annonces et support",
+    "slug": "notifications",
+    "version": "1.0.0",
+    "description": "Notifications internes, rappels de séance, modèles d’e-mails éditables, annonces et tickets de support (CDC §12).",
+    "requires": [],
+    "provider": "App\\Modules\\Notifications\\NotificationsServiceProvider"
+}

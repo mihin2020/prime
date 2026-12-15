@@ -1,0 +1,8 @@
+{
+    "name": "Espace organisation",
+    "slug": "organisation",
+    "version": "1.0.0",
+    "description": "Espace B2B : collaborateurs, invitations, import CSV, inscriptions de groupe, suivi, factures et accompagnements.",
+    "requires": [],
+    "provider": "App\\Modules\\Organisation\\OrganisationServiceProvider"
+}

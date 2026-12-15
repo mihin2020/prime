@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import Placeholder from '@/components/site/Placeholder.vue';
+import PageHero from '@/components/site/PageHero.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import { formatFcfa } from '@/lib/format';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { ArrowLeft, ArrowUpRight, Info, Lock, Minus, Plus, ShoppingCart, Trash2 } from 'lucide-vue-next';
 import { computed } from 'vue';
 
@@ -23,9 +25,6 @@ interface Quote {
     lines: QuoteLine[];
     subtotal: number;
     discount: number;
-    coupon: { code: string; label: string; description: string | null } | null;
-    coupon_code: string | null;
-    coupon_error: string | null;
     tax_rate: number;
     tax: number;
     total: number;
@@ -36,9 +35,6 @@ const props = defineProps<{ quote: Quote; methods: string[] }>();
 const page = usePage();
 const errors = computed(() => page.props.errors as Record<string, string>);
 
-const couponForm = useForm({ code: props.quote.coupon?.code ?? '' });
-const palettes = ['bg-navy text-gold-100', 'bg-[#1F4E5F] text-gold-100', 'bg-[#6E5013] text-white'];
-
 function setQuantity(line: QuoteLine, quantity: number) {
     if (quantity < 1 || quantity > 100) return;
     router.patch(route('cart.update', { type: line.type, ulid: line.ulid }), { quantity }, { preserveScroll: true });
@@ -48,15 +44,6 @@ function remove(line: QuoteLine) {
     router.delete(route('cart.remove', { type: line.type, ulid: line.ulid }), { preserveScroll: true });
 }
 
-function applyCoupon() {
-    couponForm.post(route('cart.coupon'), { preserveScroll: true });
-}
-
-function removeCoupon() {
-    couponForm.code = '';
-    couponForm.post(route('cart.coupon'), { preserveScroll: true });
-}
-
 const articles = computed(() => props.quote.lines.length);
 const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.length === 0);
 </script>
@@ -64,23 +51,13 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
 <template>
     <Head title="Mon panier" />
     <PublicLayout>
-        <section class="pagehead">
-            <span aria-hidden="true" class="absolute -top-20 -right-15 size-80 rounded-full border-[44px] border-navy-100" />
-            <span aria-hidden="true" class="absolute bottom-7 left-[6%] size-[18px] rotate-45 bg-gold" />
-            <div class="wrap relative flex flex-wrap items-end justify-between gap-5 pt-16">
-                <h1 class="pb-10 text-[31px] font-bold md:text-[42px]">Mon panier</h1>
-                <nav aria-label="Fil d’Ariane" class="flex gap-2 pb-10 text-sm">
-                    <Link :href="route('home')" class="text-muted no-underline">Accueil</Link><span class="text-gold" aria-hidden="true">•</span><span class="font-medium text-navy">Panier</span>
-                </nav>
-            </div>
-        </section>
+        <PageHero title="Mon panier" :crumbs="[{ label: 'Accueil', href: route('home') }, { label: 'Panier' }]" />
 
         <section class="sec">
             <div v-if="!articles" class="wrap">
                 <div class="card mx-auto flex max-w-xl flex-col items-center gap-4 p-10 text-center">
                     <ShoppingCart class="size-10 text-navy" aria-hidden="true" />
                     <h2 class="text-xl font-semibold">Votre panier est vide</h2>
-                    <p class="m-0 muted">Parcourez nos formations et programmes certifiants pour commencer.</p>
                     <Link :href="route().has('programmes.index') ? route('programmes.index') : route('home')" class="btn btn-navy">Découvrir les formations</Link>
                 </div>
             </div>
@@ -90,8 +67,8 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
                     <b class="text-lg">{{ articles }} article{{ articles > 1 ? 's' : '' }}</b>
                     <p v-if="errors.cart" class="err-t m-0" role="alert">{{ errors.cart }}</p>
 
-                    <article v-for="(line, i) in quote.lines" :key="`${line.type}-${line.ulid}`" class="card flex flex-wrap items-center gap-[18px] p-[18px]" :class="{ 'border-err/40 bg-[#FFFBFA]': !line.available }">
-                        <span class="flex h-20 w-[120px] shrink-0 items-end rounded-xl p-2.5 text-xs font-semibold" :class="palettes[i % palettes.length]" aria-hidden="true">{{ line.type }}</span>
+                    <article v-for="line in quote.lines" :key="`${line.type}-${line.ulid}`" class="card flex flex-wrap items-center gap-[18px] p-[18px]" :class="{ 'border-err/40 bg-[#FFFBFA]': !line.available }">
+                        <Placeholder :label="line.title" class="h-20 w-[120px] shrink-0 rounded-xl" />
                         <div class="flex min-w-[200px] flex-1 flex-col gap-1">
                             <component :is="line.url ? 'a' : 'b'" :href="line.url ?? undefined" class="font-semibold text-ink no-underline">{{ line.title }}</component>
                             <span class="text-[12px] muted">{{ formatFcfa(line.unit_price) }} l’unité</span>
@@ -125,20 +102,9 @@ const canCheckout = computed(() => articles.value > 0 && props.quote.blocking.le
 
                 <aside class="soft flex flex-[1_1_340px] flex-col gap-3.5 p-[26px]" aria-label="Récapitulatif">
                     <b class="text-[17px]">Récapitulatif</b>
-                    <form class="flex gap-2" @submit.prevent="applyCoupon">
-                        <label for="cp" class="sr-only">Code promo</label>
-                        <input id="cp" v-model="couponForm.code" class="input pill uppercase" placeholder="Code promo" autocomplete="off" :class="{ 'is-err': errors.coupon }" />
-                        <button class="btn btn-ghost btn-sm" type="submit" :disabled="couponForm.processing || !couponForm.code">Appliquer</button>
-                    </form>
-                    <span v-if="errors.coupon" class="err-t" role="alert">{{ errors.coupon }}</span>
-                    <span v-else-if="quote.coupon_error" class="err-t">{{ quote.coupon_error }}</span>
-                    <span v-if="quote.coupon" class="chip c-ok self-start">
-                        Code {{ quote.coupon.code }} appliqué · −{{ quote.coupon.label }}
-                        <button type="button" class="ml-1 underline" @click="removeCoupon">Retirer</button>
-                    </span>
                     <dl class="m-0 flex flex-col gap-2.5 text-sm">
                         <div class="flex justify-between"><dt>Sous-total</dt><dd class="m-0">{{ formatFcfa(quote.subtotal) }}</dd></div>
-                        <div v-if="quote.discount" class="flex justify-between text-ok"><dt>Remise {{ quote.coupon?.code }}</dt><dd class="m-0">−{{ formatFcfa(quote.discount) }}</dd></div>
+                        <div v-if="quote.discount" class="flex justify-between text-ok"><dt>Remise</dt><dd class="m-0">−{{ formatFcfa(quote.discount) }}</dd></div>
                         <div class="flex justify-between"><dt>Taxe ({{ quote.tax_rate }} %)</dt><dd class="m-0">{{ formatFcfa(quote.tax) }}</dd></div>
                         <div class="flex justify-between border-t border-navy-100 pt-3 text-lg font-bold"><dt>Total</dt><dd class="m-0">{{ formatFcfa(quote.total) }}</dd></div>
                     </dl>

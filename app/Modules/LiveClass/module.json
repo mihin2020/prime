@@ -1,0 +1,8 @@
+{
+    "name": "Classes en direct (LiveClass)",
+    "slug": "liveclass",
+    "version": "1.0.0",
+    "description": "Visioconférence par pilotes (Zoom, simulateur) : création des réunions de séance, webhook, présence automatique et enregistrements (CDC §15.1, COH-05/06/08).",
+    "requires": ["programmes"],
+    "provider": "App\\Modules\\LiveClass\\LiveClassServiceProvider"
+}

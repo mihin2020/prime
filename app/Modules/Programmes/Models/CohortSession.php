@@ -40,6 +40,12 @@ class CohortSession extends Model
         'status', 'meeting_url', 'recording_url',
     ];
 
+    /** Une cohorte à la corbeille masque ses séances partout ; sa restauration les fait réapparaître. */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('cohort_not_trashed', fn (Builder $q) => $q->whereHas('cohort'));
+    }
+
     protected function casts(): array
     {
         return [

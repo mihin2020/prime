@@ -11,6 +11,8 @@ use App\Modules\Site\Http\Requests\Admin\UpdateQuoteStatusRequest;
 use App\Modules\Site\Models\QuoteRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -65,7 +67,25 @@ class QuoteRequestController extends Controller
                 'created_at' => $quote->created_at?->toIso8601String(),
             ],
             'statuses' => self::statuses(),
+            'priced' => self::pricedQuotes($quote),
         ]);
+    }
+
+    /**
+     * Devis chiffrés liés à la demande (lecture SQL gardée : le module Devis n'est pas importé).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private static function pricedQuotes(QuoteRequest $quote): array
+    {
+        if (! Schema::hasTable('crm_quotes')) {
+            return [];
+        }
+
+        return DB::table('crm_quotes as q')->join('crm_opportunities as o', 'o.id', '=', 'q.opportunity_id')
+            ->where('o.quote_request_id', $quote->id)->orderByDesc('q.id')
+            ->get(['q.ulid', 'q.number', 'q.status', 'q.total_amount', 'q.sent_at', 'q.decided_at', 'q.refusal_reason'])
+            ->map(fn ($q) => ['id' => $q->ulid, 'number' => $q->number, 'status' => $q->status, 'total' => (int) $q->total_amount, 'refusal_reason' => $q->refusal_reason])->all();
     }
 
     public function update(UpdateQuoteStatusRequest $request, QuoteRequest $quote): RedirectResponse

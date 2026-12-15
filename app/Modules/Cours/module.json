@@ -1,0 +1,8 @@
+{
+    "name": "Cours en ligne (LMS)",
+    "slug": "cours",
+    "version": "1.0.0",
+    "description": "Catalogue, cours, curriculum, quiz, devoirs, lecteur, progression, avis, liste de souhaits et packs de cours (CDC §8 et §9.1 à 9.3).",
+    "requires": [],
+    "provider": "App\\Modules\\Cours\\CoursServiceProvider"
+}

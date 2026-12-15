@@ -150,6 +150,10 @@ it('répond 404 et ne fournit aucun flux quand le module est désactivé', funct
     cohortFixture();
     expect(app(PublicFeeds::class)->get('programmes.featured'))->toHaveCount(1);
 
+    // Les modules qui dépendent de Programmes doivent être désactivés d'abord.
+    foreach (['liveclass'] as $dependent) {
+        app(ModuleRegistry::class)->disable($dependent);
+    }
     app(ModuleRegistry::class)->disable('programmes');
 
     $this->get('/certificats')->assertNotFound();

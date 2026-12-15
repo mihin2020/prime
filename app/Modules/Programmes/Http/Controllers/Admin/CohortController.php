@@ -77,6 +77,26 @@ class CohortController
         return back()->with('success', "Cohorte enregistrée : {$count} séances au calendrier.");
     }
 
+    /** Mise à la corbeille : réversible, inscriptions et présences conservées. */
+    public function destroy(Request $request, Cohort $cohort): RedirectResponse
+    {
+        $cohort->delete();
+        activity('programmes')->causedBy($request->user())->performedOn($cohort)->log('cohort.deleted');
+
+        return redirect()->route('admin.programmes.index')->with('success', "Cohorte « {$cohort->name} » mise à la corbeille.");
+    }
+
+    public function restore(Request $request, Cohort $cohort): RedirectResponse
+    {
+        if ($cohort->programme()->doesntExist()) {
+            return back()->with('error', 'Restaurez d’abord le programme de cette cohorte.');
+        }
+        $cohort->restore();
+        activity('programmes')->causedBy($request->user())->performedOn($cohort)->log('cohort.restored');
+
+        return back()->with('success', "Cohorte « {$cohort->name} » restaurée.");
+    }
+
     public function generate(Request $request, Cohort $cohort): RedirectResponse
     {
         $count = $this->generator->generate($cohort);

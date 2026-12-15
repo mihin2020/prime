@@ -1,23 +1,19 @@
 <script setup lang="ts">
+import { photoFor } from '@/lib/photos';
+import { computed } from 'vue';
+
 /**
- * Emplacement photo (pas de banque d'images, CDC §5.3) : dégradé de la charte
- * et libellé décrivant la photo attendue.
+ * Image du site public. Le libellé décrit l'image (texte alternatif) et choisit la photo.
+ * Un portrait de la fondatrice reste un dessin : jamais la photo d'une autre personne.
  */
-withDefaults(defineProps<{ label: string; tone?: 'navy' | 'gold' | 'soft' | 'dark' }>(), { tone: 'navy' });
+const props = withDefaults(defineProps<{ label: string; tone?: 'navy' | 'gold' | 'soft' | 'dark'; eager?: boolean }>(), { tone: 'navy', eager: false });
+
+const isPortrait = computed(() => /portrait|fondatrice/i.test(props.label));
+const src = computed(() => (isPortrait.value ? '/images/illustrations/portrait.svg' : photoFor(props.label)));
 </script>
 
 <template>
-    <div
-        role="img"
-        :aria-label="label"
-        class="flex items-center justify-center p-3 text-center text-[12px]"
-        :class="{
-            'bg-linear-to-br from-navy-100 to-[#c8d7ea] text-navy': tone === 'navy',
-            'bg-linear-to-br from-gold-100 to-[#efdcb1] text-gold-700': tone === 'gold',
-            'bg-linear-to-br from-navy-50 to-navy-100 text-navy': tone === 'soft',
-            'bg-linear-to-br from-navy-700 to-navy-900 text-navy-100': tone === 'dark',
-        }"
-    >
-        <span aria-hidden="true">{{ label }}</span>
+    <div class="relative overflow-hidden bg-navy-50">
+        <img :src="src" :alt="label" :loading="eager ? 'eager' : 'lazy'" decoding="async" class="img-zoom absolute inset-0 size-full object-cover" />
     </div>
 </template>

@@ -24,7 +24,8 @@ class CreateNewUser implements CreatesNewUsers
             'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'string', 'email:rfc', 'max:190', Rule::unique(User::class)],
-            'phone' => ['nullable', 'string', 'max:30', 'regex:/^[+0-9 ]{8,20}$/'],
+            'phone' => ['nullable', 'string', 'max:30', 'regex:/^[+0-9 .-]{8,24}$/'],
+            'country' => ['nullable', 'string', 'size:2', 'alpha:ascii'],
             'password' => $this->passwordRules(),
             'terms' => ['accepted'],
         ], [
@@ -38,6 +39,8 @@ class CreateNewUser implements CreatesNewUsers
             'name' => trim($input['first_name'].' '.$input['last_name']),
             'email' => mb_strtolower($input['email']),
             'phone' => $input['phone'] ?? null,
+            'country' => mb_strtoupper($input['country'] ?? 'BF'),
+            'locale' => app()->getLocale(),
             'password' => $input['password'],
         ]);
         $user->assignRole('student');

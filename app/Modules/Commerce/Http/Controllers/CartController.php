@@ -8,7 +8,6 @@ use App\Core\Contracts\PurchasableResolver;
 use App\Http\Controllers\Controller;
 use App\Modules\Commerce\Gateways\GatewayRegistry;
 use App\Modules\Commerce\Http\Requests\AddToCartRequest;
-use App\Modules\Commerce\Http\Requests\CouponCodeRequest;
 use App\Modules\Commerce\Http\Requests\UpdateCartRequest;
 use App\Modules\Commerce\Services\CartService;
 use App\Modules\Commerce\Services\PricingService;
@@ -63,23 +62,5 @@ class CartController extends Controller
         $this->cart->remove($type, $ulid);
 
         return back()->with('success', 'Article retiré du panier.');
-    }
-
-    public function coupon(CouponCodeRequest $request): RedirectResponse
-    {
-        $code = $request->input('code');
-        if ($code === null || trim((string) $code) === '') {
-            $this->cart->setCoupon(null);
-
-            return back()->with('success', 'Code promo retiré.');
-        }
-
-        $quote = $this->pricing->quote($this->cart->lines(), $request->user(), (string) $code);
-        if ($quote->couponError !== null) {
-            return back()->withErrors(['coupon' => $quote->couponError]);
-        }
-        $this->cart->setCoupon((string) $code);
-
-        return back()->with('success', 'Code '.$quote->coupon?->code.' appliqué.');
     }
 }

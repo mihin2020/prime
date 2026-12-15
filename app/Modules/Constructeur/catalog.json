@@ -1,0 +1,3422 @@
+{
+ "maxDepth": 6,
+ "widgets": [
+  {
+   "type": "section",
+   "label": "Conteneur",
+   "group": "Mise en page",
+   "icon": "square",
+   "fields": [
+    {
+     "key": "dir",
+     "label": "Disposition",
+     "kind": "select",
+     "options": [
+      {
+       "value": "column",
+       "label": "Les uns sous les autres"
+      },
+      {
+       "value": "row",
+       "label": "Côte à côte"
+      }
+     ]
+    },
+    {
+     "key": "boxed",
+     "label": "Largeur du contenu",
+     "kind": "select",
+     "options": [
+      {
+       "value": "boxed",
+       "label": "Centrée"
+      },
+      {
+       "value": "full",
+       "label": "Pleine largeur"
+      }
+     ]
+    },
+    {
+     "key": "gap",
+     "label": "Espace entre les éléments (px)",
+     "kind": "number",
+     "min": 0,
+     "max": 200
+    },
+    {
+     "key": "justify",
+     "label": "Répartition horizontale",
+     "kind": "select",
+     "options": [
+      {
+       "value": "flex-start",
+       "label": "Début"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "flex-end",
+       "label": "Fin"
+      },
+      {
+       "value": "space-between",
+       "label": "Espacée"
+      }
+     ]
+    },
+    {
+     "key": "items",
+     "label": "Alignement vertical",
+     "kind": "select",
+     "options": [
+      {
+       "value": "stretch",
+       "label": "Étiré"
+      },
+      {
+       "value": "flex-start",
+       "label": "Haut"
+      },
+      {
+       "value": "center",
+       "label": "Milieu"
+      },
+      {
+       "value": "flex-end",
+       "label": "Bas"
+      }
+     ]
+    },
+    {
+     "key": "wrap",
+     "label": "Passer à la ligne si nécessaire",
+     "kind": "toggle"
+    },
+    {
+     "key": "row_m",
+     "label": "Rester côte à côte sur mobile",
+     "kind": "toggle"
+    },
+    {
+     "key": "link",
+     "label": "Lien sur tout le conteneur",
+     "kind": "url"
+    }
+   ],
+   "defaults": {
+    "dir": "column",
+    "boxed": "boxed",
+    "gap": 20,
+    "justify": "flex-start",
+    "items": "stretch",
+    "wrap": false,
+    "row_m": false,
+    "link": ""
+   },
+   "container": true
+  },
+  {
+   "type": "columns",
+   "label": "Colonnes",
+   "group": "Mise en page",
+   "icon": "columns-2",
+   "fields": [
+    {
+     "key": "count",
+     "label": "Nombre de colonnes",
+     "kind": "select",
+     "options": [
+      {
+       "value": "2",
+       "label": "2"
+      },
+      {
+       "value": "3",
+       "label": "3"
+      },
+      {
+       "value": "4",
+       "label": "4"
+      },
+      {
+       "value": "5",
+       "label": "5"
+      },
+      {
+       "value": "6",
+       "label": "6"
+      }
+     ],
+     "int": true
+    },
+    {
+     "key": "ratio",
+     "label": "Proportions (2 colonnes)",
+     "kind": "select",
+     "options": [
+      {
+       "value": "1-1",
+       "label": "Égales"
+      },
+      {
+       "value": "1-2",
+       "label": "1/3 – 2/3"
+      },
+      {
+       "value": "2-1",
+       "label": "2/3 – 1/3"
+      },
+      {
+       "value": "1-3",
+       "label": "1/4 – 3/4"
+      },
+      {
+       "value": "3-1",
+       "label": "3/4 – 1/4"
+      },
+      {
+       "value": "2-3",
+       "label": "2/5 – 3/5"
+      },
+      {
+       "value": "3-2",
+       "label": "3/5 – 2/5"
+      }
+     ]
+    },
+    {
+     "key": "gap",
+     "label": "Espace entre les colonnes (px)",
+     "kind": "number",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "key": "items",
+     "label": "Alignement vertical",
+     "kind": "select",
+     "options": [
+      {
+       "value": "stretch",
+       "label": "Étiré"
+      },
+      {
+       "value": "start",
+       "label": "Haut"
+      },
+      {
+       "value": "center",
+       "label": "Milieu"
+      },
+      {
+       "value": "end",
+       "label": "Bas"
+      }
+     ]
+    },
+    {
+     "key": "reverse",
+     "label": "Inverser l’ordre sur mobile",
+     "kind": "toggle"
+    }
+   ],
+   "defaults": {
+    "count": 2,
+    "ratio": "1-1",
+    "gap": 24,
+    "items": "stretch",
+    "reverse": false
+   },
+   "container": true
+  },
+  {
+   "type": "spacer",
+   "label": "Espaceur",
+   "group": "Mise en page",
+   "icon": "move-vertical",
+   "fields": [
+    {
+     "key": "height",
+     "label": "Hauteur (px)",
+     "kind": "number",
+     "min": 8,
+     "max": 400
+    }
+   ],
+   "defaults": {
+    "height": 48
+   }
+  },
+  {
+   "type": "divider",
+   "label": "Séparateur",
+   "group": "Mise en page",
+   "icon": "minus",
+   "fields": [
+    {
+     "key": "kind",
+     "label": "Trait",
+     "kind": "select",
+     "options": [
+      {
+       "value": "solid",
+       "label": "Plein"
+      },
+      {
+       "value": "dashed",
+       "label": "Tirets"
+      },
+      {
+       "value": "dotted",
+       "label": "Pointillés"
+      },
+      {
+       "value": "double",
+       "label": "Double"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Épaisseur (px)",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "width",
+     "label": "Largeur (%)",
+     "kind": "number",
+     "min": 5,
+     "max": 100
+    },
+    {
+     "key": "tint",
+     "label": "Couleur",
+     "kind": "color"
+    }
+   ],
+   "defaults": {
+    "kind": "solid",
+    "size": 1,
+    "width": 100,
+    "tint": ""
+   }
+  },
+  {
+   "type": "heading",
+   "label": "Titre",
+   "group": "Essentiels",
+   "icon": "heading",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "textarea"
+    },
+    {
+     "key": "eyebrow",
+     "label": "Surtitre",
+     "kind": "text"
+    },
+    {
+     "key": "subtitle",
+     "label": "Sous-titre",
+     "kind": "textarea"
+    },
+    {
+     "key": "level",
+     "label": "Niveau",
+     "kind": "select",
+     "options": [
+      {
+       "value": "2",
+       "label": "Titre 2"
+      },
+      {
+       "value": "1",
+       "label": "Titre 1"
+      },
+      {
+       "value": "3",
+       "label": "Titre 3"
+      },
+      {
+       "value": "4",
+       "label": "Titre 4"
+      },
+      {
+       "value": "5",
+       "label": "Titre 5"
+      },
+      {
+       "value": "6",
+       "label": "Titre 6"
+      }
+     ]
+    },
+    {
+     "key": "link",
+     "label": "Lien (facultatif)",
+     "kind": "url"
+    }
+   ],
+   "defaults": {
+    "title": "Votre titre ici",
+    "eyebrow": "",
+    "subtitle": "",
+    "level": "2",
+    "link": ""
+   }
+  },
+  {
+   "type": "text",
+   "label": "Texte",
+   "group": "Essentiels",
+   "icon": "type",
+   "fields": [
+    {
+     "key": "html",
+     "label": "Contenu",
+     "kind": "rich"
+    },
+    {
+     "key": "cols",
+     "label": "Colonnes de texte",
+     "kind": "number",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "key": "dropcap",
+     "label": "Lettrine",
+     "kind": "toggle"
+    }
+   ],
+   "defaults": {
+    "html": "<p>Cliquez ici pour écrire votre texte. Vous pouvez le mettre en gras, ajouter des listes et des liens.</p>",
+    "cols": 1,
+    "dropcap": false
+   }
+  },
+  {
+   "type": "button",
+   "label": "Bouton",
+   "group": "Essentiels",
+   "icon": "mouse-pointer-click",
+   "fields": [
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    },
+    {
+     "key": "url",
+     "label": "Lien",
+     "kind": "url"
+    },
+    {
+     "key": "variant",
+     "label": "Style",
+     "kind": "select",
+     "options": [
+      {
+       "value": "gold",
+       "label": "Or"
+      },
+      {
+       "value": "navy",
+       "label": "Bleu marine"
+      },
+      {
+       "value": "ghost",
+       "label": "Contour"
+      },
+      {
+       "value": "link",
+       "label": "Lien simple"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Taille",
+     "kind": "select",
+     "options": [
+      {
+       "value": "md",
+       "label": "Moyenne"
+      },
+      {
+       "value": "sm",
+       "label": "Petite"
+      },
+      {
+       "value": "lg",
+       "label": "Grande"
+      }
+     ]
+    },
+    {
+     "key": "icon",
+     "label": "Icône",
+     "kind": "icon",
+     "optional": true
+    },
+    {
+     "key": "icon_pos",
+     "label": "Position de l’icône",
+     "kind": "select",
+     "options": [
+      {
+       "value": "right",
+       "label": "À droite"
+      },
+      {
+       "value": "left",
+       "label": "À gauche"
+      }
+     ]
+    },
+    {
+     "key": "full",
+     "label": "Toute la largeur",
+     "kind": "toggle"
+    },
+    {
+     "key": "blank",
+     "label": "Ouvrir dans un nouvel onglet",
+     "kind": "toggle"
+    }
+   ],
+   "defaults": {
+    "label": "En savoir plus",
+    "url": "/contact",
+    "variant": "gold",
+    "size": "md",
+    "icon": "arrow-right",
+    "icon_pos": "right",
+    "full": false,
+    "blank": false
+   }
+  },
+  {
+   "type": "buttons",
+   "label": "Groupe de boutons",
+   "group": "Essentiels",
+   "icon": "rectangle-ellipsis",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Boutons",
+     "kind": "list",
+     "item": [
+      {
+       "key": "label",
+       "label": "Texte du bouton",
+       "kind": "text"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      },
+      {
+       "key": "variant",
+       "label": "Style",
+       "kind": "select",
+       "options": [
+        {
+         "value": "gold",
+         "label": "Or"
+        },
+        {
+         "value": "navy",
+         "label": "Bleu marine"
+        },
+        {
+         "value": "ghost",
+         "label": "Contour"
+        }
+       ]
+      }
+     ],
+     "maxItems": 6
+    }
+   ],
+   "defaults": {
+    "items": [
+     {
+      "label": "S’inscrire",
+      "url": "/certificats",
+      "variant": "gold"
+     },
+     {
+      "label": "Nous contacter",
+      "url": "/contact",
+      "variant": "ghost"
+     }
+    ]
+   }
+  },
+  {
+   "type": "icon",
+   "label": "Icône",
+   "group": "Essentiels",
+   "icon": "star",
+   "fields": [
+    {
+     "key": "icon",
+     "label": "Icône",
+     "kind": "icon"
+    },
+    {
+     "key": "size",
+     "label": "Taille (px)",
+     "kind": "number",
+     "min": 12,
+     "max": 240
+    },
+    {
+     "key": "shape",
+     "label": "Forme",
+     "kind": "select",
+     "options": [
+      {
+       "value": "none",
+       "label": "Aucune"
+      },
+      {
+       "value": "circle",
+       "label": "Cercle"
+      },
+      {
+       "value": "square",
+       "label": "Carré"
+      },
+      {
+       "value": "ring",
+       "label": "Contour"
+      }
+     ]
+    },
+    {
+     "key": "tint",
+     "label": "Couleur de l’icône",
+     "kind": "color"
+    },
+    {
+     "key": "shape_color",
+     "label": "Couleur de la forme",
+     "kind": "color"
+    },
+    {
+     "key": "link",
+     "label": "Lien",
+     "kind": "url"
+    }
+   ],
+   "defaults": {
+    "icon": "star",
+    "size": 40,
+    "shape": "circle",
+    "tint": "",
+    "shape_color": "",
+    "link": ""
+   }
+  },
+  {
+   "type": "icon_list",
+   "label": "Liste à icônes",
+   "group": "Essentiels",
+   "icon": "list-checks",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Lignes",
+     "kind": "list",
+     "item": [
+      {
+       "key": "icon",
+       "label": "Icône",
+       "kind": "icon"
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "kind": "textarea"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      }
+     ],
+     "maxItems": 30
+    },
+    {
+     "key": "inline",
+     "label": "Sur une seule ligne",
+     "kind": "toggle"
+    },
+    {
+     "key": "gap",
+     "label": "Espace (px)",
+     "kind": "number",
+     "min": 0,
+     "max": 60
+    }
+   ],
+   "defaults": {
+    "inline": false,
+    "gap": 12,
+    "items": [
+     {
+      "icon": "circle-check",
+      "text": "Premier avantage",
+      "url": ""
+     },
+     {
+      "icon": "circle-check",
+      "text": "Deuxième avantage",
+      "url": ""
+     },
+     {
+      "icon": "circle-check",
+      "text": "Troisième avantage",
+      "url": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "quote",
+   "label": "Citation",
+   "group": "Essentiels",
+   "icon": "quote",
+   "fields": [
+    {
+     "key": "quote",
+     "label": "Citation",
+     "kind": "textarea"
+    },
+    {
+     "key": "author",
+     "label": "Auteur",
+     "kind": "text"
+    }
+   ],
+   "defaults": {
+    "quote": "Une phrase marquante.",
+    "author": ""
+   }
+  },
+  {
+   "type": "alert",
+   "label": "Encadré",
+   "group": "Essentiels",
+   "icon": "info",
+   "fields": [
+    {
+     "key": "kind",
+     "label": "Type",
+     "kind": "select",
+     "options": [
+      {
+       "value": "info",
+       "label": "Information"
+      },
+      {
+       "value": "ok",
+       "label": "Succès"
+      },
+      {
+       "value": "warn",
+       "label": "Attention"
+      },
+      {
+       "value": "err",
+       "label": "Important"
+      }
+     ]
+    },
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "text",
+     "label": "Texte",
+     "kind": "textarea"
+    }
+   ],
+   "defaults": {
+    "kind": "info",
+    "title": "À savoir",
+    "text": "Votre message."
+   }
+  },
+  {
+   "type": "table",
+   "label": "Tableau",
+   "group": "Essentiels",
+   "icon": "table",
+   "fields": [
+    {
+     "key": "head",
+     "label": "En-têtes (séparés par |)",
+     "kind": "text"
+    },
+    {
+     "key": "rows",
+     "label": "Lignes",
+     "kind": "list",
+     "item": [
+      {
+       "key": "cells",
+       "label": "Cellules (séparées par |)",
+       "kind": "textarea"
+      }
+     ],
+     "maxItems": 60
+    },
+    {
+     "key": "striped",
+     "label": "Lignes alternées",
+     "kind": "toggle"
+    }
+   ],
+   "defaults": {
+    "head": "Formule | Durée | Prix",
+    "striped": true,
+    "rows": [
+     {
+      "cells": "Essentielle | 3 mois | 250 000 FCFA"
+     },
+     {
+      "cells": "Complète | 6 mois | 450 000 FCFA"
+     }
+    ]
+   }
+  },
+  {
+   "type": "image",
+   "label": "Image",
+   "group": "Médias",
+   "icon": "image",
+   "fields": [
+    {
+     "key": "src",
+     "label": "Image",
+     "kind": "media",
+     "altKey": "alt"
+    },
+    {
+     "key": "alt",
+     "label": "Texte alternatif",
+     "kind": "text"
+    },
+    {
+     "key": "caption",
+     "label": "Légende",
+     "kind": "text"
+    },
+    {
+     "key": "link",
+     "label": "Lien (facultatif)",
+     "kind": "url"
+    },
+    {
+     "key": "img_w",
+     "label": "Largeur (%)",
+     "kind": "number",
+     "min": 5,
+     "max": 100
+    },
+    {
+     "key": "img_h",
+     "label": "Hauteur fixe (px, 0 = libre)",
+     "kind": "number",
+     "min": 0,
+     "max": 1200
+    },
+    {
+     "key": "fit",
+     "label": "Cadrage",
+     "kind": "select",
+     "options": [
+      {
+       "value": "cover",
+       "label": "Remplir"
+      },
+      {
+       "value": "contain",
+       "label": "Image entière"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "src": "",
+    "alt": "",
+    "caption": "",
+    "link": "",
+    "img_w": 100,
+    "img_h": 0,
+    "fit": "cover"
+   }
+  },
+  {
+   "type": "gallery",
+   "label": "Galerie",
+   "group": "Médias",
+   "icon": "images",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "ratio",
+     "label": "Format",
+     "kind": "select",
+     "options": [
+      {
+       "value": "4/3",
+       "label": "4:3"
+      },
+      {
+       "value": "1/1",
+       "label": "Carré"
+      },
+      {
+       "value": "16/9",
+       "label": "16:9"
+      },
+      {
+       "value": "3/4",
+       "label": "Portrait"
+      },
+      {
+       "value": "auto",
+       "label": "Original"
+      }
+     ]
+    },
+    {
+     "key": "gap",
+     "label": "Espace (px)",
+     "kind": "number",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "key": "zoom",
+     "label": "Agrandir au clic",
+     "kind": "toggle"
+    },
+    {
+     "key": "images",
+     "label": "Images",
+     "kind": "list",
+     "item": [
+      {
+       "key": "src",
+       "label": "Image",
+       "kind": "media",
+       "altKey": "alt"
+      },
+      {
+       "key": "alt",
+       "label": "Texte alternatif",
+       "kind": "text"
+      }
+     ],
+     "maxItems": 40
+    }
+   ],
+   "defaults": {
+    "columns": 3,
+    "ratio": "4/3",
+    "gap": 12,
+    "zoom": true,
+    "images": []
+   }
+  },
+  {
+   "type": "carousel",
+   "label": "Carrousel",
+   "group": "Médias",
+   "icon": "gallery-horizontal",
+   "fields": [
+    {
+     "key": "per",
+     "label": "Éléments visibles (ordinateur)",
+     "kind": "number",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "key": "items",
+     "label": "Diapositives",
+     "kind": "list",
+     "item": [
+      {
+       "key": "src",
+       "label": "Image",
+       "kind": "media"
+      },
+      {
+       "key": "title",
+       "label": "Titre",
+       "kind": "text"
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "kind": "textarea"
+      },
+      {
+       "key": "label",
+       "label": "Texte du bouton",
+       "kind": "text"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      }
+     ],
+     "maxItems": 20
+    }
+   ],
+   "defaults": {
+    "per": 1,
+    "items": [
+     {
+      "src": "/images/photos/pexels-6684514.jpg",
+      "title": "Première diapositive",
+      "text": "Un texte court.",
+      "label": "",
+      "url": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "video",
+   "label": "Vidéo",
+   "group": "Médias",
+   "icon": "video",
+   "fields": [
+    {
+     "key": "url",
+     "label": "Lien YouTube ou Vimeo",
+     "kind": "url"
+    },
+    {
+     "key": "title",
+     "label": "Titre (accessibilité)",
+     "kind": "text"
+    }
+   ],
+   "defaults": {
+    "url": "",
+    "title": "Vidéo"
+   }
+  },
+  {
+   "type": "map",
+   "label": "Carte",
+   "group": "Médias",
+   "icon": "map",
+   "fields": [
+    {
+     "key": "lat",
+     "label": "Latitude",
+     "kind": "text"
+    },
+    {
+     "key": "lng",
+     "label": "Longitude",
+     "kind": "text"
+    },
+    {
+     "key": "height",
+     "label": "Hauteur (px)",
+     "kind": "number",
+     "min": 150,
+     "max": 800
+    },
+    {
+     "key": "label",
+     "label": "Texte sous la carte",
+     "kind": "text"
+    }
+   ],
+   "defaults": {
+    "lat": "12.3714",
+    "lng": "-1.5197",
+    "height": 360,
+    "label": "Ouagadougou, Burkina Faso"
+   }
+  },
+  {
+   "type": "logos",
+   "label": "Logos partenaires",
+   "group": "Médias",
+   "icon": "building",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "gray",
+     "label": "En niveaux de gris",
+     "kind": "toggle"
+    },
+    {
+     "key": "items",
+     "label": "Logos",
+     "kind": "list",
+     "item": [
+      {
+       "key": "src",
+       "label": "Logo",
+       "kind": "media"
+      },
+      {
+       "key": "alt",
+       "label": "Nom",
+       "kind": "text"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      }
+     ],
+     "maxItems": 30
+    }
+   ],
+   "defaults": {
+    "columns": 5,
+    "gray": true,
+    "items": []
+   }
+  },
+  {
+   "type": "hero",
+   "label": "Bannière principale",
+   "group": "Mise en valeur",
+   "icon": "sparkles",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Surtitre",
+     "kind": "text"
+    },
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "textarea"
+    },
+    {
+     "key": "subtitle",
+     "label": "Sous-titre",
+     "kind": "textarea"
+    },
+    {
+     "key": "btn1_label",
+     "label": "Bouton 1 : texte",
+     "kind": "text"
+    },
+    {
+     "key": "btn1_url",
+     "label": "Bouton 1 : lien",
+     "kind": "url"
+    },
+    {
+     "key": "btn2_label",
+     "label": "Bouton 2 : texte",
+     "kind": "text"
+    },
+    {
+     "key": "btn2_url",
+     "label": "Bouton 2 : lien",
+     "kind": "url"
+    },
+    {
+     "key": "image",
+     "label": "Image",
+     "kind": "media"
+    },
+    {
+     "key": "layout",
+     "label": "Disposition",
+     "kind": "select",
+     "options": [
+      {
+       "value": "simple",
+       "label": "Texte seul"
+      },
+      {
+       "value": "right",
+       "label": "Image à droite"
+      },
+      {
+       "value": "left",
+       "label": "Image à gauche"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "eyebrow": "",
+    "title": "Titre principal",
+    "subtitle": "Un sous-titre qui explique votre offre.",
+    "btn1_label": "En savoir plus",
+    "btn1_url": "/contact",
+    "btn2_label": "",
+    "btn2_url": "",
+    "image": "",
+    "layout": "simple"
+   }
+  },
+  {
+   "type": "cta",
+   "label": "Appel à l’action",
+   "group": "Mise en valeur",
+   "icon": "megaphone",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "text",
+     "label": "Texte",
+     "kind": "textarea"
+    },
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    },
+    {
+     "key": "url",
+     "label": "Lien",
+     "kind": "url"
+    },
+    {
+     "key": "label2",
+     "label": "Second bouton : texte",
+     "kind": "text"
+    },
+    {
+     "key": "url2",
+     "label": "Second bouton : lien",
+     "kind": "url"
+    }
+   ],
+   "defaults": {
+    "title": "Prêt à démarrer ?",
+    "text": "Contactez-nous dès aujourd’hui.",
+    "label": "Nous contacter",
+    "url": "/contact",
+    "label2": "",
+    "url2": ""
+   }
+  },
+  {
+   "type": "banner",
+   "label": "Bannière image",
+   "group": "Mise en valeur",
+   "icon": "panel-top",
+   "fields": [
+    {
+     "key": "src",
+     "label": "Image",
+     "kind": "media"
+    },
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "text",
+     "label": "Texte",
+     "kind": "textarea"
+    },
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    },
+    {
+     "key": "url",
+     "label": "Lien",
+     "kind": "url"
+    },
+    {
+     "key": "height",
+     "label": "Hauteur (px)",
+     "kind": "number",
+     "min": 120,
+     "max": 900
+    },
+    {
+     "key": "shade",
+     "label": "Assombrir l’image (%)",
+     "kind": "number",
+     "min": 0,
+     "max": 95
+    }
+   ],
+   "defaults": {
+    "src": "/images/photos/pexels-6684514.jpg",
+    "title": "Titre sur image",
+    "text": "",
+    "label": "",
+    "url": "",
+    "height": 380,
+    "shade": 50
+   }
+  },
+  {
+   "type": "image_text",
+   "label": "Image et texte",
+   "group": "Mise en valeur",
+   "icon": "panels-top-left",
+   "fields": [
+    {
+     "key": "src",
+     "label": "Image",
+     "kind": "media",
+     "altKey": "alt"
+    },
+    {
+     "key": "alt",
+     "label": "Texte alternatif",
+     "kind": "text"
+    },
+    {
+     "key": "side",
+     "label": "Position de l’image",
+     "kind": "select",
+     "options": [
+      {
+       "value": "left",
+       "label": "À gauche"
+      },
+      {
+       "value": "right",
+       "label": "À droite"
+      }
+     ]
+    },
+    {
+     "key": "eyebrow",
+     "label": "Surtitre",
+     "kind": "text"
+    },
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "html",
+     "label": "Texte",
+     "kind": "rich"
+    },
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    },
+    {
+     "key": "url",
+     "label": "Lien",
+     "kind": "url"
+    }
+   ],
+   "defaults": {
+    "src": "/images/photos/pexels-6684514.jpg",
+    "alt": "",
+    "side": "left",
+    "eyebrow": "",
+    "title": "Un titre parlant",
+    "html": "<p>Présentez ici votre activité.</p>",
+    "label": "En savoir plus",
+    "url": "/a-propos"
+   }
+  },
+  {
+   "type": "image_box",
+   "label": "Carte avec image",
+   "group": "Mise en valeur",
+   "icon": "id-card",
+   "fields": [
+    {
+     "key": "src",
+     "label": "Image",
+     "kind": "media",
+     "altKey": "alt"
+    },
+    {
+     "key": "alt",
+     "label": "Texte alternatif",
+     "kind": "text"
+    },
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "text",
+     "label": "Texte",
+     "kind": "textarea"
+    },
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    },
+    {
+     "key": "url",
+     "label": "Lien",
+     "kind": "url"
+    }
+   ],
+   "defaults": {
+    "src": "/images/photos/pexels-6684514.jpg",
+    "alt": "",
+    "title": "Titre de la carte",
+    "text": "Description courte.",
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "type": "icon_box",
+   "label": "Bloc icône",
+   "group": "Mise en valeur",
+   "icon": "badge-check",
+   "fields": [
+    {
+     "key": "icon",
+     "label": "Icône",
+     "kind": "icon"
+    },
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "text",
+     "label": "Texte",
+     "kind": "textarea"
+    },
+    {
+     "key": "url",
+     "label": "Lien",
+     "kind": "url"
+    },
+    {
+     "key": "pos",
+     "label": "Position de l’icône",
+     "kind": "select",
+     "options": [
+      {
+       "value": "top",
+       "label": "Au-dessus"
+      },
+      {
+       "value": "left",
+       "label": "À gauche"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "icon": "star",
+    "title": "Un avantage",
+    "text": "Expliquez-le en une phrase.",
+    "url": "",
+    "pos": "top"
+   }
+  },
+  {
+   "type": "cards",
+   "label": "Cartes",
+   "group": "Mise en valeur",
+   "icon": "layout-grid",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "items",
+     "label": "Cartes",
+     "kind": "list",
+     "item": [
+      {
+       "key": "icon",
+       "label": "Icône",
+       "kind": "icon",
+       "optional": true
+      },
+      {
+       "key": "image",
+       "label": "Image",
+       "kind": "media"
+      },
+      {
+       "key": "title",
+       "label": "Titre",
+       "kind": "text"
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "kind": "textarea"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      }
+     ],
+     "maxItems": 24
+    }
+   ],
+   "defaults": {
+    "columns": 3,
+    "items": [
+     {
+      "icon": "star",
+      "image": "",
+      "title": "Carte 1",
+      "text": "Description courte.",
+      "url": ""
+     },
+     {
+      "icon": "star",
+      "image": "",
+      "title": "Carte 2",
+      "text": "Description courte.",
+      "url": ""
+     },
+     {
+      "icon": "star",
+      "image": "",
+      "title": "Carte 3",
+      "text": "Description courte.",
+      "url": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "stats",
+   "label": "Chiffres clés",
+   "group": "Mise en valeur",
+   "icon": "chart-column",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "items",
+     "label": "Chiffres",
+     "kind": "list",
+     "item": [
+      {
+       "key": "value",
+       "label": "Valeur",
+       "kind": "text"
+      },
+      {
+       "key": "label",
+       "label": "Libellé",
+       "kind": "text"
+      }
+     ],
+     "maxItems": 12
+    }
+   ],
+   "defaults": {
+    "columns": 4,
+    "items": [
+     {
+      "value": "100 %",
+      "label": "Cours en direct"
+     },
+     {
+      "value": "5",
+      "label": "Étapes"
+     }
+    ]
+   }
+  },
+  {
+   "type": "progress",
+   "label": "Barres de progression",
+   "group": "Mise en valeur",
+   "icon": "chart-no-axes-column",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Barres",
+     "kind": "list",
+     "item": [
+      {
+       "key": "label",
+       "label": "Libellé",
+       "kind": "text"
+      },
+      {
+       "key": "value",
+       "label": "Valeur (%)",
+       "kind": "number",
+       "min": 0,
+       "max": 100
+      },
+      {
+       "key": "tint",
+       "label": "Couleur",
+       "kind": "color"
+      }
+     ],
+     "maxItems": 20
+    }
+   ],
+   "defaults": {
+    "items": [
+     {
+      "label": "Satisfaction",
+      "value": 90,
+      "tint": ""
+     },
+     {
+      "label": "Réussite",
+      "value": 75,
+      "tint": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "faq",
+   "label": "Accordéon",
+   "group": "Mise en valeur",
+   "icon": "circle-help",
+   "fields": [
+    {
+     "key": "open_first",
+     "label": "Ouvrir le premier",
+     "kind": "toggle"
+    },
+    {
+     "key": "items",
+     "label": "Questions",
+     "kind": "list",
+     "item": [
+      {
+       "key": "q",
+       "label": "Question",
+       "kind": "text"
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "kind": "rich"
+      }
+     ],
+     "maxItems": 40
+    }
+   ],
+   "defaults": {
+    "open_first": false,
+    "items": [
+     {
+      "q": "Une question ?",
+      "a": "<p>Une réponse.</p>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "tabs",
+   "label": "Onglets",
+   "group": "Mise en valeur",
+   "icon": "folder",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Onglets",
+     "kind": "list",
+     "item": [
+      {
+       "key": "label",
+       "label": "Onglet",
+       "kind": "text"
+      },
+      {
+       "key": "html",
+       "label": "Contenu",
+       "kind": "rich"
+      }
+     ],
+     "maxItems": 10
+    }
+   ],
+   "defaults": {
+    "items": [
+     {
+      "label": "Premier",
+      "html": "<p>Contenu du premier onglet.</p>"
+     },
+     {
+      "label": "Deuxième",
+      "html": "<p>Contenu du deuxième onglet.</p>"
+     }
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "label": "Étapes numérotées",
+   "group": "Mise en valeur",
+   "icon": "list-ordered",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "items",
+     "label": "Étapes",
+     "kind": "list",
+     "item": [
+      {
+       "key": "title",
+       "label": "Titre",
+       "kind": "text"
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "kind": "textarea"
+      }
+     ],
+     "maxItems": 12
+    }
+   ],
+   "defaults": {
+    "columns": 3,
+    "items": [
+     {
+      "title": "Je m’inscris",
+      "text": "En quelques minutes."
+     },
+     {
+      "title": "Je me forme",
+      "text": "En direct et en ligne."
+     },
+     {
+      "title": "Je suis certifié",
+      "text": "Attestation vérifiable."
+     }
+    ]
+   }
+  },
+  {
+   "type": "timeline",
+   "label": "Frise chronologique",
+   "group": "Mise en valeur",
+   "icon": "git-commit-vertical",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Dates",
+     "kind": "list",
+     "item": [
+      {
+       "key": "date",
+       "label": "Date",
+       "kind": "text"
+      },
+      {
+       "key": "title",
+       "label": "Titre",
+       "kind": "text"
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "kind": "textarea"
+      }
+     ],
+     "maxItems": 30
+    }
+   ],
+   "defaults": {
+    "items": [
+     {
+      "date": "2013",
+      "title": "Création",
+      "text": "Nos débuts."
+     },
+     {
+      "date": "2027",
+      "title": "Première cohorte",
+      "text": "Le 11 janvier."
+     }
+    ]
+   }
+  },
+  {
+   "type": "pricing",
+   "label": "Tableau de prix",
+   "group": "Mise en valeur",
+   "icon": "tag",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Offres",
+     "kind": "list",
+     "item": [
+      {
+       "key": "name",
+       "label": "Nom",
+       "kind": "text"
+      },
+      {
+       "key": "price",
+       "label": "Prix",
+       "kind": "text"
+      },
+      {
+       "key": "period",
+       "label": "Précision (ex. par mois)",
+       "kind": "text"
+      },
+      {
+       "key": "features",
+       "label": "Éléments inclus (un par ligne)",
+       "kind": "textarea"
+      },
+      {
+       "key": "label",
+       "label": "Texte du bouton",
+       "kind": "text"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      },
+      {
+       "key": "hot",
+       "label": "Mettre en avant",
+       "kind": "toggle"
+      }
+     ],
+     "maxItems": 6
+    }
+   ],
+   "defaults": {
+    "items": [
+     {
+      "name": "Essentielle",
+      "price": "250 000 FCFA",
+      "period": "",
+      "features": "Cours en direct\nAttestation",
+      "label": "Choisir",
+      "url": "/offres",
+      "hot": false
+     },
+     {
+      "name": "Complète",
+      "price": "450 000 FCFA",
+      "period": "",
+      "features": "Cours en direct\nAttestation\nAccompagnement",
+      "label": "Choisir",
+      "url": "/offres",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "countdown",
+   "label": "Compte à rebours",
+   "group": "Mise en valeur",
+   "icon": "timer",
+   "fields": [
+    {
+     "key": "date",
+     "label": "Date et heure",
+     "kind": "datetime"
+    },
+    {
+     "key": "done",
+     "label": "Message une fois la date passée",
+     "kind": "text"
+    }
+   ],
+   "defaults": {
+    "date": "2027-01-11T09:00",
+    "done": "C’est commencé !"
+   }
+  },
+  {
+   "type": "testimonial",
+   "label": "Témoignage",
+   "group": "Mise en valeur",
+   "icon": "message-circle",
+   "fields": [
+    {
+     "key": "quote",
+     "label": "Citation",
+     "kind": "textarea"
+    },
+    {
+     "key": "author",
+     "label": "Auteur",
+     "kind": "text"
+    },
+    {
+     "key": "role",
+     "label": "Fonction",
+     "kind": "text"
+    },
+    {
+     "key": "photo",
+     "label": "Photo",
+     "kind": "media"
+    }
+   ],
+   "defaults": {
+    "quote": "Une formation concrète et exigeante.",
+    "author": "Nom Prénom",
+    "role": "Fonction, organisation",
+    "photo": ""
+   }
+  },
+  {
+   "type": "testimonials",
+   "label": "Plusieurs témoignages",
+   "group": "Mise en valeur",
+   "icon": "messages-square",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "items",
+     "label": "Témoignages",
+     "kind": "list",
+     "item": [
+      {
+       "key": "quote",
+       "label": "Citation",
+       "kind": "textarea"
+      },
+      {
+       "key": "author",
+       "label": "Auteur",
+       "kind": "text"
+      },
+      {
+       "key": "role",
+       "label": "Fonction",
+       "kind": "text"
+      },
+      {
+       "key": "photo",
+       "label": "Photo",
+       "kind": "media"
+      }
+     ],
+     "maxItems": 20
+    }
+   ],
+   "defaults": {
+    "columns": 3,
+    "items": [
+     {
+      "quote": "Votre témoignage ici.",
+      "author": "Nom Prénom",
+      "role": "Fonction",
+      "photo": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "team",
+   "label": "Équipe",
+   "group": "Mise en valeur",
+   "icon": "users",
+   "fields": [
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "key": "items",
+     "label": "Membres",
+     "kind": "list",
+     "item": [
+      {
+       "key": "photo",
+       "label": "Photo",
+       "kind": "media"
+      },
+      {
+       "key": "name",
+       "label": "Nom",
+       "kind": "text"
+      },
+      {
+       "key": "role",
+       "label": "Fonction",
+       "kind": "text"
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "kind": "textarea"
+      },
+      {
+       "key": "url",
+       "label": "Lien",
+       "kind": "url"
+      }
+     ],
+     "maxItems": 30
+    }
+   ],
+   "defaults": {
+    "columns": 4,
+    "items": [
+     {
+      "photo": "",
+      "name": "Nom Prénom",
+      "role": "Fonction",
+      "text": "",
+      "url": ""
+     }
+    ]
+   }
+  },
+  {
+   "type": "programmes",
+   "label": "Programmes certifiants",
+   "group": "Contenu du site",
+   "icon": "graduation-cap",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Nos certificats",
+    "limit": 3,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "cohorts",
+   "label": "Prochaines cohortes",
+   "group": "Contenu du site",
+   "icon": "calendar-clock",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Prochaines cohortes",
+    "limit": 3,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "courses",
+   "label": "Cours en ligne",
+   "group": "Contenu du site",
+   "icon": "book-open",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Nos cours en ligne",
+    "limit": 3,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "posts",
+   "label": "Articles du blog",
+   "group": "Contenu du site",
+   "icon": "newspaper",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Nos actualités",
+    "limit": 3,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "sectors",
+   "label": "Secteurs",
+   "group": "Contenu du site",
+   "icon": "layers",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Nos secteurs",
+    "limit": 6,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "formulas",
+   "label": "Formules",
+   "group": "Contenu du site",
+   "icon": "list-checks",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Nos formules",
+    "limit": 3,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "services",
+   "label": "Services",
+   "group": "Contenu du site",
+   "icon": "briefcase",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "limit",
+     "label": "Nombre d’éléments",
+     "kind": "number",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "key": "columns",
+     "label": "Colonnes",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "title": "Nos services",
+    "limit": 6,
+    "columns": 3
+   },
+   "feed": true
+  },
+  {
+   "type": "form",
+   "label": "Formulaire",
+   "group": "Contenu du site",
+   "icon": "clipboard-list",
+   "fields": [
+    {
+     "key": "form_id",
+     "label": "Formulaire",
+     "kind": "form"
+    }
+   ],
+   "defaults": {
+    "form_id": ""
+   }
+  },
+  {
+   "type": "newsletter",
+   "label": "Lettre d’information",
+   "group": "Contenu du site",
+   "icon": "mail",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Titre",
+     "kind": "text"
+    },
+    {
+     "key": "text",
+     "label": "Texte",
+     "kind": "textarea"
+    }
+   ],
+   "defaults": {
+    "title": "Restez informé",
+    "text": "Recevez nos actualités et nos prochaines sessions."
+   }
+  },
+  {
+   "type": "contact_info",
+   "label": "Coordonnées",
+   "group": "Contenu du site",
+   "icon": "phone",
+   "fields": [
+    {
+     "key": "inline",
+     "label": "Sur une seule ligne",
+     "kind": "toggle"
+    }
+   ],
+   "defaults": {
+    "inline": false
+   }
+  },
+  {
+   "type": "social",
+   "label": "Réseaux sociaux",
+   "group": "Contenu du site",
+   "icon": "share-2",
+   "fields": [
+    {
+     "key": "size",
+     "label": "Taille (px)",
+     "kind": "number",
+     "min": 24,
+     "max": 80
+    }
+   ],
+   "defaults": {
+    "size": 40
+   }
+  },
+  {
+   "type": "whatsapp",
+   "label": "Bouton WhatsApp",
+   "group": "Contenu du site",
+   "icon": "message-circle",
+   "fields": [
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    },
+    {
+     "key": "message",
+     "label": "Message prérempli",
+     "kind": "textarea"
+    }
+   ],
+   "defaults": {
+    "label": "Écrire sur WhatsApp",
+    "message": "Bonjour, je souhaite des informations."
+   }
+  },
+  {
+   "type": "search",
+   "label": "Recherche de formation",
+   "group": "Contenu du site",
+   "icon": "search",
+   "fields": [
+    {
+     "key": "placeholder",
+     "label": "Texte d’aide",
+     "kind": "text"
+    },
+    {
+     "key": "label",
+     "label": "Texte du bouton",
+     "kind": "text"
+    }
+   ],
+   "defaults": {
+    "placeholder": "Rechercher une formation…",
+    "label": "Rechercher"
+   }
+  },
+  {
+   "type": "logo",
+   "label": "Logo du site",
+   "group": "Contenu du site",
+   "icon": "badge",
+   "fields": [
+    {
+     "key": "light",
+     "label": "Version pour fond sombre",
+     "kind": "toggle"
+    },
+    {
+     "key": "size",
+     "label": "Taille",
+     "kind": "select",
+     "options": [
+      {
+       "value": "md",
+       "label": "Moyenne"
+      },
+      {
+       "value": "sm",
+       "label": "Petite"
+      },
+      {
+       "value": "lg",
+       "label": "Grande"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "light": false,
+    "size": "lg"
+   }
+  },
+  {
+   "type": "menu",
+   "label": "Menu de navigation",
+   "group": "Contenu du site",
+   "icon": "menu",
+   "fields": [
+    {
+     "key": "location",
+     "label": "Menu",
+     "kind": "select",
+     "options": [
+      {
+       "value": "main",
+       "label": "Menu principal"
+      },
+      {
+       "value": "footer",
+       "label": "Menu du pied de page"
+      }
+     ]
+    },
+    {
+     "key": "vertical",
+     "label": "Vertical",
+     "kind": "toggle"
+    }
+   ],
+   "defaults": {
+    "location": "main",
+    "vertical": false
+   }
+  },
+  {
+   "type": "breadcrumb",
+   "label": "Fil d’Ariane",
+   "group": "Contenu du site",
+   "icon": "chevrons-right",
+   "fields": [
+    {
+     "key": "label",
+     "label": "Nom de la page",
+     "kind": "text"
+    }
+   ],
+   "defaults": {
+    "label": "Page"
+   }
+  },
+  {
+   "type": "html",
+   "label": "Code HTML",
+   "group": "Avancé",
+   "icon": "code",
+   "fields": [
+    {
+     "key": "code",
+     "label": "Code HTML (filtré et journalisé)",
+     "kind": "code"
+    }
+   ],
+   "defaults": {
+    "code": "<p>Votre code</p>"
+   },
+   "restricted": true
+  },
+  {
+   "type": "page_part",
+   "label": "Section d’origine",
+   "group": "Avancé",
+   "icon": "layout-template",
+   "fields": [
+    {
+     "key": "part",
+     "label": "Partie",
+     "kind": "number",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "key": "name",
+     "label": "Nom",
+     "kind": "text"
+    },
+    {
+     "key": "texts",
+     "label": "Textes remplacés",
+     "kind": "list",
+     "item": [
+      {
+       "key": "from",
+       "label": "Texte d’origine",
+       "kind": "textarea"
+      },
+      {
+       "key": "to",
+       "label": "Nouveau texte",
+       "kind": "textarea"
+      }
+     ],
+     "maxItems": 400
+    },
+    {
+     "key": "images",
+     "label": "Images remplacées",
+     "kind": "list",
+     "item": [
+      {
+       "key": "from",
+       "label": "Image d’origine",
+       "kind": "url"
+      },
+      {
+       "key": "to",
+       "label": "Nouvelle image",
+       "kind": "media"
+      }
+     ],
+     "maxItems": 80
+    },
+    {
+     "key": "links",
+     "label": "Liens remplacés",
+     "kind": "list",
+     "item": [
+      {
+       "key": "from",
+       "label": "Lien d’origine",
+       "kind": "url"
+      },
+      {
+       "key": "to",
+       "label": "Nouveau lien",
+       "kind": "url"
+      }
+     ],
+     "maxItems": 120
+    }
+   ],
+   "defaults": {
+    "part": 0,
+    "name": "",
+    "texts": [],
+    "images": [],
+    "links": []
+   },
+   "internal": true
+  }
+ ],
+ "style": [
+  {
+   "tab": "style",
+   "title": "Alignement",
+   "fields": [
+    {
+     "key": "align",
+     "label": "Alignement du texte",
+     "kind": "select",
+     "responsive": true,
+     "options": [
+      {
+       "value": "left",
+       "label": "Gauche"
+      },
+      {
+       "value": "center",
+       "label": "Centré"
+      },
+      {
+       "value": "right",
+       "label": "Droite"
+      },
+      {
+       "value": "justify",
+       "label": "Justifié"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "style",
+   "title": "Titres",
+   "fields": [
+    {
+     "key": "h_color",
+     "label": "Couleur",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "h_fs",
+     "label": "Taille (px)",
+     "kind": "number",
+     "responsive": true,
+     "min": 8,
+     "max": 160,
+     "unit": "px"
+    },
+    {
+     "key": "h_fw",
+     "label": "Graisse",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "",
+       "label": "Par défaut"
+      },
+      {
+       "value": "300",
+       "label": "Léger"
+      },
+      {
+       "value": "400",
+       "label": "Normal"
+      },
+      {
+       "value": "500",
+       "label": "Moyen"
+      },
+      {
+       "value": "600",
+       "label": "Semi-gras"
+      },
+      {
+       "value": "700",
+       "label": "Gras"
+      },
+      {
+       "value": "800",
+       "label": "Très gras"
+      }
+     ]
+    },
+    {
+     "key": "h_ff",
+     "label": "Police",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "",
+       "label": "Police du site"
+      },
+      {
+       "value": "serif",
+       "label": "Avec empattements"
+      },
+      {
+       "value": "mono",
+       "label": "Machine à écrire"
+      },
+      {
+       "value": "system",
+       "label": "Police de l’appareil"
+      }
+     ]
+    },
+    {
+     "key": "h_lh",
+     "label": "Interligne (%)",
+     "kind": "number",
+     "responsive": true,
+     "min": 70,
+     "max": 300,
+     "unit": "%"
+    },
+    {
+     "key": "h_ls",
+     "label": "Espace entre lettres (px)",
+     "kind": "number",
+     "responsive": false,
+     "min": -5,
+     "max": 30,
+     "unit": "px"
+    },
+    {
+     "key": "h_tt",
+     "label": "Casse",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "",
+       "label": "Normale"
+      },
+      {
+       "value": "uppercase",
+       "label": "MAJUSCULES"
+      },
+      {
+       "value": "capitalize",
+       "label": "Première Lettre"
+      },
+      {
+       "value": "lowercase",
+       "label": "minuscules"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "style",
+   "title": "Textes",
+   "fields": [
+    {
+     "key": "t_color",
+     "label": "Couleur",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "t_fs",
+     "label": "Taille (px)",
+     "kind": "number",
+     "responsive": true,
+     "min": 8,
+     "max": 80,
+     "unit": "px"
+    },
+    {
+     "key": "t_fw",
+     "label": "Graisse",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "",
+       "label": "Par défaut"
+      },
+      {
+       "value": "300",
+       "label": "Léger"
+      },
+      {
+       "value": "400",
+       "label": "Normal"
+      },
+      {
+       "value": "500",
+       "label": "Moyen"
+      },
+      {
+       "value": "600",
+       "label": "Semi-gras"
+      },
+      {
+       "value": "700",
+       "label": "Gras"
+      },
+      {
+       "value": "800",
+       "label": "Très gras"
+      }
+     ]
+    },
+    {
+     "key": "t_ff",
+     "label": "Police",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "",
+       "label": "Police du site"
+      },
+      {
+       "value": "serif",
+       "label": "Avec empattements"
+      },
+      {
+       "value": "mono",
+       "label": "Machine à écrire"
+      },
+      {
+       "value": "system",
+       "label": "Police de l’appareil"
+      }
+     ]
+    },
+    {
+     "key": "t_lh",
+     "label": "Interligne (%)",
+     "kind": "number",
+     "responsive": true,
+     "min": 70,
+     "max": 300,
+     "unit": "%"
+    },
+    {
+     "key": "t_tt",
+     "label": "Casse",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "",
+       "label": "Normale"
+      },
+      {
+       "value": "uppercase",
+       "label": "MAJUSCULES"
+      },
+      {
+       "value": "capitalize",
+       "label": "Première Lettre"
+      },
+      {
+       "value": "lowercase",
+       "label": "minuscules"
+      }
+     ]
+    },
+    {
+     "key": "a_color",
+     "label": "Couleur des liens",
+     "kind": "color",
+     "responsive": false
+    }
+   ]
+  },
+  {
+   "tab": "style",
+   "title": "Boutons",
+   "fields": [
+    {
+     "key": "b_bg",
+     "label": "Fond",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "b_color",
+     "label": "Texte",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "b_hover",
+     "label": "Fond au survol",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "b_br",
+     "label": "Arrondi (px)",
+     "kind": "number",
+     "responsive": false,
+     "min": 0,
+     "max": 60,
+     "unit": "px"
+    },
+    {
+     "key": "b_fs",
+     "label": "Taille du texte (px)",
+     "kind": "number",
+     "responsive": true,
+     "min": 8,
+     "max": 40,
+     "unit": "px"
+    }
+   ]
+  },
+  {
+   "tab": "style",
+   "title": "Cartes et icônes",
+   "fields": [
+    {
+     "key": "c_bg",
+     "label": "Fond des cartes",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "c_br",
+     "label": "Arrondi des cartes (px)",
+     "kind": "number",
+     "responsive": false,
+     "min": 0,
+     "max": 60,
+     "unit": "px"
+    },
+    {
+     "key": "i_color",
+     "label": "Couleur des icônes",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "m_br",
+     "label": "Arrondi des images (px)",
+     "kind": "number",
+     "responsive": false,
+     "min": 0,
+     "max": 400,
+     "unit": "px"
+    }
+   ]
+  },
+  {
+   "tab": "style",
+   "title": "Fond",
+   "fields": [
+    {
+     "key": "bg",
+     "label": "Fond",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "none",
+       "label": "Aucun"
+      },
+      {
+       "value": "soft",
+       "label": "Gris clair"
+      },
+      {
+       "value": "navy",
+       "label": "Bleu marine"
+      },
+      {
+       "value": "gold",
+       "label": "Or clair"
+      },
+      {
+       "value": "gradient",
+       "label": "Dégradé marine"
+      },
+      {
+       "value": "image",
+       "label": "Image"
+      },
+      {
+       "value": "color",
+       "label": "Couleur au choix"
+      },
+      {
+       "value": "gradient2",
+       "label": "Dégradé au choix"
+      }
+     ]
+    },
+    {
+     "key": "bg_color",
+     "label": "Couleur 1",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "bg_color2",
+     "label": "Couleur 2",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "bg_angle",
+     "label": "Angle du dégradé (°)",
+     "kind": "number",
+     "responsive": false,
+     "min": 0,
+     "max": 360,
+     "unit": "°"
+    },
+    {
+     "key": "bg_image",
+     "label": "Image de fond",
+     "kind": "media",
+     "responsive": false
+    },
+    {
+     "key": "bg_size",
+     "label": "Taille de l’image",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "cover",
+       "label": "Remplir"
+      },
+      {
+       "value": "contain",
+       "label": "Image entière"
+      },
+      {
+       "value": "auto",
+       "label": "Originale"
+      }
+     ]
+    },
+    {
+     "key": "bg_pos",
+     "label": "Position de l’image",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top",
+       "label": "Haut"
+      },
+      {
+       "value": "bottom",
+       "label": "Bas"
+      },
+      {
+       "value": "left",
+       "label": "Gauche"
+      },
+      {
+       "value": "right",
+       "label": "Droite"
+      }
+     ]
+    },
+    {
+     "key": "bg_shade",
+     "label": "Assombrir l’image (%)",
+     "kind": "number",
+     "responsive": false,
+     "min": 0,
+     "max": 95,
+     "unit": "%"
+    },
+    {
+     "key": "bg_fixed",
+     "label": "Image fixe au défilement",
+     "kind": "toggle",
+     "responsive": false
+    }
+   ]
+  },
+  {
+   "tab": "style",
+   "title": "Bordure et ombre",
+   "fields": [
+    {
+     "key": "bw",
+     "label": "Épaisseur (px)",
+     "kind": "number",
+     "responsive": false,
+     "min": 0,
+     "max": 30,
+     "unit": "px"
+    },
+    {
+     "key": "bs",
+     "label": "Trait",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "solid",
+       "label": "Plein"
+      },
+      {
+       "value": "dashed",
+       "label": "Tirets"
+      },
+      {
+       "value": "dotted",
+       "label": "Pointillés"
+      },
+      {
+       "value": "double",
+       "label": "Double"
+      }
+     ]
+    },
+    {
+     "key": "bc",
+     "label": "Couleur",
+     "kind": "color",
+     "responsive": false
+    },
+    {
+     "key": "br",
+     "label": "Arrondi (px)",
+     "kind": "number",
+     "responsive": true,
+     "min": 0,
+     "max": 200,
+     "unit": "px"
+    },
+    {
+     "key": "shadow",
+     "label": "Ombre",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "none",
+       "label": "Aucune"
+      },
+      {
+       "value": "sm",
+       "label": "Légère"
+      },
+      {
+       "value": "md",
+       "label": "Moyenne"
+      },
+      {
+       "value": "lg",
+       "label": "Forte"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "advanced",
+   "title": "Marges intérieures",
+   "fields": [
+    {
+     "key": "padding",
+     "label": "Réglage rapide (vertical)",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "none",
+       "label": "Aucune"
+      },
+      {
+       "value": "sm",
+       "label": "Petite"
+      },
+      {
+       "value": "md",
+       "label": "Moyenne"
+      },
+      {
+       "value": "lg",
+       "label": "Grande"
+      }
+     ]
+    },
+    {
+     "key": "pt",
+     "label": "Haut",
+     "kind": "number",
+     "responsive": true,
+     "min": 0,
+     "max": 400,
+     "unit": "px"
+    },
+    {
+     "key": "pr",
+     "label": "Droite",
+     "kind": "number",
+     "responsive": true,
+     "min": 0,
+     "max": 400,
+     "unit": "px"
+    },
+    {
+     "key": "pb",
+     "label": "Bas",
+     "kind": "number",
+     "responsive": true,
+     "min": 0,
+     "max": 400,
+     "unit": "px"
+    },
+    {
+     "key": "pl",
+     "label": "Gauche",
+     "kind": "number",
+     "responsive": true,
+     "min": 0,
+     "max": 400,
+     "unit": "px"
+    }
+   ]
+  },
+  {
+   "tab": "advanced",
+   "title": "Marges extérieures",
+   "fields": [
+    {
+     "key": "mt",
+     "label": "Haut",
+     "kind": "number",
+     "responsive": true,
+     "min": -300,
+     "max": 400,
+     "unit": "px"
+    },
+    {
+     "key": "mr",
+     "label": "Droite",
+     "kind": "number",
+     "responsive": true,
+     "min": -300,
+     "max": 400,
+     "unit": "px"
+    },
+    {
+     "key": "mb",
+     "label": "Bas",
+     "kind": "number",
+     "responsive": true,
+     "min": -300,
+     "max": 400,
+     "unit": "px"
+    },
+    {
+     "key": "ml",
+     "label": "Gauche",
+     "kind": "number",
+     "responsive": true,
+     "min": -300,
+     "max": 400,
+     "unit": "px"
+    }
+   ]
+  },
+  {
+   "tab": "advanced",
+   "title": "Dimensions",
+   "fields": [
+    {
+     "key": "w",
+     "label": "Largeur dans la ligne (%)",
+     "kind": "number",
+     "responsive": true,
+     "min": 5,
+     "max": 100,
+     "unit": "%"
+    },
+    {
+     "key": "fit",
+     "label": "Largeur ajustée au contenu",
+     "kind": "toggle",
+     "responsive": false
+    },
+    {
+     "key": "maxw",
+     "label": "Largeur maximale du contenu (px)",
+     "kind": "number",
+     "responsive": true,
+     "min": 120,
+     "max": 2400,
+     "unit": "px"
+    },
+    {
+     "key": "minh",
+     "label": "Hauteur minimale (px)",
+     "kind": "number",
+     "responsive": true,
+     "min": 0,
+     "max": 1400,
+     "unit": "px"
+    },
+    {
+     "key": "full",
+     "label": "Contenu sur toute la largeur",
+     "kind": "toggle",
+     "responsive": false
+    }
+   ]
+  },
+  {
+   "tab": "advanced",
+   "title": "Position et effets",
+   "fields": [
+    {
+     "key": "sticky",
+     "label": "Reste collé en haut au défilement",
+     "kind": "toggle",
+     "responsive": false
+    },
+    {
+     "key": "z",
+     "label": "Ordre d’empilement",
+     "kind": "number",
+     "responsive": false,
+     "min": -5,
+     "max": 90,
+     "unit": ""
+    },
+    {
+     "key": "order",
+     "label": "Ordre dans la ligne",
+     "kind": "number",
+     "responsive": true,
+     "min": -20,
+     "max": 20,
+     "unit": ""
+    },
+    {
+     "key": "opacity",
+     "label": "Opacité (%)",
+     "kind": "number",
+     "responsive": false,
+     "min": 5,
+     "max": 100,
+     "unit": "%"
+    },
+    {
+     "key": "rotate",
+     "label": "Rotation (°)",
+     "kind": "number",
+     "responsive": false,
+     "min": -180,
+     "max": 180,
+     "unit": "°"
+    },
+    {
+     "key": "hover",
+     "label": "Effet au survol",
+     "kind": "select",
+     "responsive": false,
+     "options": [
+      {
+       "value": "none",
+       "label": "Aucun"
+      },
+      {
+       "value": "lift",
+       "label": "Se soulève"
+      },
+      {
+       "value": "zoom",
+       "label": "S’agrandit"
+      },
+      {
+       "value": "shadow",
+       "label": "Ombre"
+      },
+      {
+       "value": "fade",
+       "label": "S’estompe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "advanced",
+   "title": "Visibilité",
+   "fields": [
+    {
+     "key": "desktop",
+     "label": "Visible sur ordinateur",
+     "kind": "toggle",
+     "responsive": false,
+     "default": true
+    },
+    {
+     "key": "tablet",
+     "label": "Visible sur tablette",
+     "kind": "toggle",
+     "responsive": false,
+     "default": true
+    },
+    {
+     "key": "mobile",
+     "label": "Visible sur mobile",
+     "kind": "toggle",
+     "responsive": false,
+     "default": true
+    }
+   ]
+  },
+  {
+   "tab": "advanced",
+   "title": "Identifiant et CSS",
+   "fields": [
+    {
+     "key": "anchor",
+     "label": "Ancre (lien #nom)",
+     "kind": "id",
+     "responsive": false
+    },
+    {
+     "key": "css",
+     "label": "CSS personnalisé",
+     "kind": "css",
+     "responsive": false,
+     "help": "Écrivez des propriétés, par exemple : letter-spacing: 2px; Utilisez & pour cibler l’intérieur : & h2 { color: red; }"
+    }
+   ]
+  }
+ ]
+}

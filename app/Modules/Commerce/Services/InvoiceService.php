@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Commerce\Services;
 
+use App\Core\Settings\Branding;
 use App\Modules\Commerce\Enums\InvoiceType;
 use App\Modules\Commerce\Enums\PaymentPlan;
 use App\Modules\Commerce\Models\Invoice;
@@ -111,7 +112,6 @@ class InvoiceService
     public function render(Invoice $invoice): string
     {
         $invoice->loadMissing('order');
-        $logo = public_path('images/logo.png');
 
         return Pdf::loadView('pdf.commerce.invoice', [
             'invoice' => $invoice,
@@ -119,7 +119,7 @@ class InvoiceService
             'seller' => $invoice->seller,
             'billing' => $invoice->billing,
             'taxNote' => $invoice->tax_rate_bp === 0 ? $this->settings->taxNote() : null,
-            'logo' => is_file($logo) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logo)) : null,
+            'logo' => app(Branding::class)->logoDataUri(),
         ])->setPaper('a4')->output();
     }
 

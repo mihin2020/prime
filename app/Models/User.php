@@ -31,6 +31,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'phone', 'job_title', 'city', 'country', 'locale',
     ];
 
+    protected $attributes = ['first_name' => null, 'last_name' => null, 'must_change_password' => false, 'locale' => 'fr'];
+
     protected $hidden = [
         'id', 'password', 'remember_token',
         'two_factor_secret', 'two_factor_recovery_codes',
@@ -43,7 +45,19 @@ class User extends Authenticatable implements MustVerifyEmail
             'last_login_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
             'password' => 'hashed',
+            'must_change_password' => 'boolean',
         ];
+    }
+
+    /** Le nom affiché suit toujours le prénom et le nom. */
+    protected static function booted(): void
+    {
+        static::saving(function (User $user): void {
+            $full = trim($user->first_name.' '.$user->last_name);
+            if ($full !== '' && $user->isDirty(['first_name', 'last_name']) && ! $user->isDirty('name')) {
+                $user->name = $full;
+            }
+        });
     }
 
     public function isStaff(): bool

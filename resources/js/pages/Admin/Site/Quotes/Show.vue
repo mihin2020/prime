@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import ContentTabs from '@/components/site/admin/ContentTabs.vue';
+import QuoteTabs from '@/components/site/admin/QuoteTabs.vue';
 import FieldError from '@/components/site/admin/FieldError.vue';
 import { statusChip } from '@/components/site/admin/status';
 import { useCanManage } from '@/components/site/admin/useCanManage';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { formatDate, whatsappLink } from '@/lib/format';
+import { useShared } from '@/composables/useShared';
+import { formatDate, formatFcfa, whatsappLink } from '@/lib/format';
 import { Link, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, Mail, MessageCircle } from 'lucide-vue-next';
+import { ArrowLeft, FilePlus2, Mail, MessageCircle } from 'lucide-vue-next';
 
 /** Fiche d'une demande de devis (CRM-01). */
 interface Quote {
@@ -15,15 +16,19 @@ interface Quote {
     contact_name: string; contact_role: string; contact_phone: string; contact_email: string; meeting_mode: string; meeting_at: string | null;
     internal_notes: string | null; source: string; created_at: string | null;
 }
-const props = defineProps<{ quote: Quote; statuses: { value: string; label: string }[] }>();
+interface Priced { id: string; number: string; status: string; total: number; refusal_reason: string | null }
+const props = defineProps<{ quote: Quote; statuses: { value: string; label: string }[]; priced: Priced[] }>();
+const { can, hasRole, page } = useShared();
+const canPrice = (hasRole('super-admin') || can('crm.quote.manage')) && !page.props.hiddenRoutes.includes('admin.crm.quotes.prepare');
+const PRICED: Record<string, [string, string]> = { draft: ['Brouillon', 'c-mute'], sent: ['Envoyé', 'c-info'], accepted: ['Accepté', 'c-ok'], refused: ['Refusé', 'c-err'], expired: ['Expiré', 'c-warn'] };
 const canManage = useCanManage();
 const form = useForm({ status: props.quote.status, internal_notes: props.quote.internal_notes ?? '' });
 const save = () => form.put(route('admin.pages.quotes.update', props.quote.id), { preserveScroll: true });
 </script>
 
 <template>
-    <AppLayout space="admin" :title="`Devis ${quote.reference}`" active="pages">
-        <ContentTabs current="quotes" />
+    <AppLayout space="admin" :title="`Devis ${quote.reference}`" active="quotes">
+        <QuoteTabs current="requests" />
         <Link :href="route('admin.pages.quotes.index')" class="mb-4 inline-flex items-center gap-1.5 text-sm"><ArrowLeft class="size-4" aria-hidden="true" /> Toutes les demandes</Link>
         <div class="grid gap-6 lg:grid-cols-[1fr_340px]">
             <div class="flex flex-col gap-4">
@@ -65,11 +70,22 @@ const save = () => form.put(route('admin.pages.quotes.update', props.quote.id), 
                     <p class="mt-2 text-[12px] muted">Reçue le {{ formatDate(quote.created_at, { dateStyle: 'long', timeStyle: 'short' }) }} · source : {{ quote.source }}</p>
                 </section>
             </div>
-            <form v-if="canManage" class="card flex flex-col gap-4 self-start p-5" @submit.prevent="save">
+            <div class="flex flex-col gap-4 self-start">
+            <section v-if="canPrice || priced.length" class="card flex flex-col gap-3 p-5" aria-labelledby="h-priced">
+                <h2 id="h-priced" class="text-lg font-semibold">Devis chiffré</h2>
+                <p v-if="!priced.length" class="text-sm muted">Après l’entretien de cadrage, chiffrez le devis puis envoyez-le : le client l’accepte ou le refuse en ligne.</p>
+                <Link v-for="p in priced" :key="p.id" :href="route('admin.crm.quotes.show', p.id)" class="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line p-3 text-sm text-ink no-underline hover:border-gold">
+                    <b>{{ p.number }}</b><span class="chip" :class="PRICED[p.status]?.[1]">{{ PRICED[p.status]?.[0] ?? p.status }}</span><span class="w-full muted">{{ formatFcfa(p.total) }}</span>
+                    <span v-if="p.refusal_reason" class="w-full text-[12px] text-err">Motif : {{ p.refusal_reason }}</span>
+                </Link>
+                <Link v-if="canPrice" :href="route('admin.crm.quotes.prepare', quote.id)" class="btn btn-gold"><FilePlus2 class="size-4" aria-hidden="true" /> {{ priced.some((p) => p.status === 'draft') ? 'Continuer le brouillon' : priced.length ? 'Préparer un autre devis' : 'Préparer le devis' }}</Link>
+            </section>
+            <form v-if="canManage" class="card flex flex-col gap-4 p-5" @submit.prevent="save">
                 <div class="field"><label for="q-status">Statut</label><select id="q-status" v-model="form.status" class="select"><option v-for="s in statuses" :key="s.value" :value="s.value">{{ s.label }}</option></select><FieldError :message="form.errors.status" /></div>
                 <div class="field"><label for="q-notes">Notes internes</label><textarea id="q-notes" v-model="form.internal_notes" class="textarea" /><FieldError :message="form.errors.internal_notes" /></div>
                 <button type="submit" class="btn btn-navy" :disabled="form.processing">Mettre à jour</button>
             </form>
+            </div>
         </div>
     </AppLayout>
 </template>

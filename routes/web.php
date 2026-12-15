@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Auth\FirstPasswordController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\SpaceController;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -10,6 +13,13 @@ use Inertia\Inertia;
 | Routes du socle. Les routes métier sont déclarées par chaque module
 | (app/Modules/<Nom>/routes/web.php) et chargées par son fournisseur.
 */
+
+Route::get('/langue/{locale}', LocaleController::class)->whereIn('locale', SetLocale::LOCALES)->name('locale');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/choisir-mon-mot-de-passe', [FirstPasswordController::class, 'show'])->name('password.first');
+    Route::post('/choisir-mon-mot-de-passe', [FirstPasswordController::class, 'store'])->middleware('throttle:10,1')->name('password.first.store');
+});
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/mon-espace', SpaceController::class)->name('space');

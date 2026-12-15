@@ -2,25 +2,29 @@ import type { AuthUser } from '@/types';
 import type { Component } from 'vue';
 import {
     Award,
+    Blocks,
+    Bell,
     BookOpen,
     Briefcase,
     CalendarDays,
     ClipboardCheck,
     CreditCard,
     FileText,
+    GraduationCap,
     LayoutGrid,
     Layers,
+    Mail,
+    Megaphone,
+    Repeat,
     LineChart,
-    MessageSquare,
+    ScrollText,
     Settings,
     Shield,
     ShoppingCart,
-    Tag,
     Target,
     User,
     Users,
-    Video,
-} from 'lucide-vue-next';
+    Video, Languages } from 'lucide-vue-next';
 
 export interface NavItem {
     key: string;
@@ -44,15 +48,17 @@ const admin: NavGroup[] = [
         label: 'Pilotage',
         items: [
             { key: 'dash', label: 'Tableau de bord', route: 'admin.dashboard', icon: LayoutGrid },
-            { key: 'crm', label: 'Prospects et devis', route: 'admin.crm.index', icon: Briefcase, permission: 'crm.lead.view' },
-            { key: 'missions', label: 'Missions et diagnostics', route: 'admin.missions.index', icon: Target, permission: 'missions.mission.view' },
+            { key: 'quotes', label: 'Demandes de devis', route: 'admin.pages.quotes.index', icon: Briefcase, permission: 'cms.page.view' },
+            { key: 'metier', label: 'Services métier', route: 'admin.metier.index', icon: ClipboardCheck },
         ],
     },
     {
         label: 'Formation',
         items: [
             { key: 'programmes', label: 'Programmes et cohortes', route: 'admin.programmes.index', icon: CalendarDays, permission: 'programmes.programme.view' },
+            { key: 'live', label: 'Classes en direct', route: 'admin.live.index', icon: Video, permission: 'live.session.manage' },
             { key: 'courses', label: 'Cours et packs', route: 'admin.courses.index', icon: BookOpen, permission: 'lms.course.view' },
+            { key: 'instructors', label: 'Formateurs', route: 'admin.instructors.index', icon: GraduationCap, permission: 'core.user.view' },
             { key: 'users', label: 'Utilisateurs', route: 'admin.users.index', icon: Users, permission: 'core.user.view' },
             { key: 'certs', label: 'Certificats', route: 'admin.certificates.index', icon: Award, permission: 'certificates.certificate.view' },
         ],
@@ -62,14 +68,16 @@ const admin: NavGroup[] = [
         items: [
             { key: 'orders', label: 'Commandes et paiements', route: 'admin.orders.index', icon: CreditCard, permission: 'commerce.order.view' },
             { key: 'offers', label: 'Offres et formules', route: 'admin.offers.index', icon: Layers, permission: 'offers.offer.view' },
-            { key: 'coupons', label: 'Coupons', route: 'admin.coupons.index', icon: Tag, permission: 'commerce.coupon.view' },
+            { key: 'subscriptions', label: 'Abonnements', route: 'admin.subscriptions.index', icon: Repeat, permission: 'subscriptions.subscription.view' },
         ],
     },
     {
         label: 'Site et contenus',
         items: [
             { key: 'pages', label: 'Pages et contenus', route: 'admin.pages.index', icon: FileText, permission: 'cms.page.view' },
-            { key: 'tickets', label: 'Support', route: 'admin.tickets.index', icon: MessageSquare, permission: 'support.ticket.view' },
+            { key: 'builder', label: 'Constructeur de pages', route: 'admin.builder.pages.index', icon: Blocks, permission: 'builder.page.view' },
+            { key: 'announcements', label: 'Annonces', route: 'admin.announcements.index', icon: Megaphone, permission: 'notifications.announcement.manage' },
+            { key: 'notifications', label: 'Notifications et e-mails', route: 'admin.notifications.index', icon: Mail, permission: 'notifications.template.manage' },
         ],
     },
     {
@@ -77,7 +85,9 @@ const admin: NavGroup[] = [
         items: [
             { key: 'roles', label: 'Rôles et permissions', route: 'admin.roles.index', icon: Shield, permission: 'core.role.manage' },
             { key: 'modules', label: 'Modules', route: 'admin.modules.index', icon: LayoutGrid, permission: 'core.module.manage' },
-            { key: 'settings', label: 'Paramètres', route: 'admin.settings.edit', icon: Settings, permission: 'core.setting.manage' },
+            { key: 'translations', label: 'Traductions', route: 'admin.translations.index', icon: Languages, permission: 'core.setting.manage' },
+            { key: 'settings', label: 'Paramètres', route: 'admin.settings.index', icon: Settings, permission: 'core.setting.manage' },
+            { key: 'audit', label: 'Journal d’audit', route: 'admin.audit.index', icon: ScrollText, permission: 'core.audit.view' },
         ],
     },
 ];
@@ -102,8 +112,9 @@ const organization: NavGroup[] = [
         items: [
             { key: 'dash', label: 'Tableau de bord', route: 'organisation.dashboard', icon: LayoutGrid },
             { key: 'members', label: 'Collaborateurs', route: 'organisation.members.index', icon: Users },
-            { key: 'mission', label: 'Mon accompagnement', route: 'organisation.mission', icon: Target },
+            { key: 'groups', label: 'Inscriptions de groupe', route: 'organisation.groups.index', icon: ShoppingCart },
             { key: 'impact', label: 'Indicateurs d’impact', route: 'organisation.impact', icon: LineChart },
+            { key: 'metier', label: 'Mes prestations', route: 'organisation.metier.index', icon: ClipboardCheck },
             { key: 'billing', label: 'Devis et factures', route: 'organisation.billing', icon: FileText },
         ],
     },
@@ -115,6 +126,7 @@ const student: NavGroup[] = [
         items: [
             { key: 'dash', label: 'Tableau de bord', route: 'apprenant.dashboard', icon: LayoutGrid },
             { key: 'courses', label: 'Mes formations', route: 'apprenant.formations', icon: BookOpen },
+            { key: 'mycourses', label: 'Mes cours en ligne', route: 'apprenant.courses.index', icon: BookOpen },
             { key: 'quiz', label: 'Quiz et devoirs', route: 'apprenant.quiz', icon: ClipboardCheck },
             { key: 'certs', label: 'Certificats', route: 'apprenant.certificates', icon: Award },
             { key: 'live', label: 'Séances en direct', route: 'apprenant.sessions', icon: Video },
@@ -124,7 +136,8 @@ const student: NavGroup[] = [
         label: 'Mon compte',
         items: [
             { key: 'orders', label: 'Achats et factures', route: 'apprenant.orders', icon: ShoppingCart },
-            { key: 'support', label: 'Support', route: 'apprenant.support', icon: MessageSquare },
+            { key: 'subscription', label: 'Mon abonnement', route: 'apprenant.subscription', icon: Repeat },
+            { key: 'notifications', label: 'Notifications', route: 'apprenant.notifications', icon: Bell },
             { key: 'profile', label: 'Profil et sécurité', route: 'profile.edit', icon: User },
         ],
     },
@@ -136,14 +149,14 @@ export function spaceLabel(space: Space): string {
     return { admin: 'Administration', formateur: 'Espace formateur', organisation: 'Espace organisation', apprenant: 'Espace apprenant' }[space];
 }
 
-export function navigationFor(space: Space, user: AuthUser | null): NavGroup[] {
+export function navigationFor(space: Space, user: AuthUser | null, hiddenRoutes: string[] = []): NavGroup[] {
     const groups = { admin, formateur: instructor, organisation: organization, apprenant: student }[space];
     const isSuper = user?.roles.includes('super-admin') ?? false;
 
     return groups
         .map((g) => ({
             ...g,
-            items: g.items.filter((i) => route().has(i.route) && (!i.permission || isSuper || (user?.permissions.includes(i.permission) ?? false))),
+            items: g.items.filter((i) => route().has(i.route) && !hiddenRoutes.includes(i.route) && (!i.permission || isSuper || (user?.permissions.includes(i.permission) ?? false))),
         }))
         .filter((g) => g.items.length > 0);
 }

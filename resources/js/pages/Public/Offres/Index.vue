@@ -44,7 +44,7 @@ function pick(slug: string) {
             <div class="wrap flex flex-col gap-8">
                 <div class="flex flex-col items-center gap-2.5 text-center">
                     <h2 class="h2">Une offre par secteur, des formules à la carte</h2>
-                    <p class="max-w-[760px] muted">Chaque formule regroupe des modules de formation et des services. Son prix dépend des modules choisis, du nombre de participants et du format.</p>
+                    
                 </div>
 
                 <template v-if="sector">
@@ -64,16 +64,18 @@ function pick(slug: string) {
                         </button>
                     </div>
                     <div id="panneau-formules" role="tabpanel" :aria-labelledby="`onglet-${sector.slug}`" class="flex flex-col gap-6">
-                        <p v-if="sector.description" class="mx-auto max-w-[820px] text-center text-sm muted">{{ sector.description }}</p>
+                        
                         <div v-if="sector.formulas.length" class="grid items-stretch gap-[22px] sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                             <FormulaCard v-for="f in sector.formulas" :key="f.ulid" :formula="f" />
                         </div>
                         <p v-else class="soft p-6 text-center">Aucune formule publiée pour ce secteur : composez votre estimation ci-dessous ou demandez un devis.</p>
-                        <div v-if="conditions.length || sector.discounts.length" class="goldsoft flex flex-col gap-1.5 p-5 text-sm">
-                            <b>Modalités</b>
+                        <details v-if="conditions.length || sector.discounts.length" class="goldsoft p-5 text-sm">
+                            <summary class="cursor-pointer font-semibold">Remises et modalités</summary>
+                            <div class="mt-3 flex flex-col gap-1.5">
                             <span v-for="d in sector.discounts" :key="d">{{ d }}.</span>
                             <span v-for="c in conditions" :key="c">{{ c }}</span>
                         </div>
+                        </details>
                         <Link v-if="sector.url" :href="sector.url" class="self-center text-sm font-medium">Voir la page du secteur « {{ sector.name }} »</Link>
                     </div>
                 </template>
@@ -86,7 +88,7 @@ function pick(slug: string) {
                 <div class="flex flex-[1_1_420px] flex-col gap-[18px]">
                     <span class="eyebrow">Composer ma formule</span>
                     <h2 class="h2 text-[28px]">Choisissez vos modules, obtenez une estimation</h2>
-                    <p class="muted">L’estimation se calcule selon les tarifs définis par PRIME RISE (par participant, par jour ou forfait) et applique les remises automatiques. Le devis définitif suit l’entretien de cadrage.</p>
+                    <p class="muted">Estimation immédiate, devis définitif après un échange.</p>
                     <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                         <span class="card flex gap-2.5 p-3.5"><CreditCard class="size-[18px] shrink-0 text-navy" aria-hidden="true" /> Paiement en plusieurs fois</span>
                         <span class="card flex gap-2.5 p-3.5"><Users class="size-[18px] shrink-0 text-navy" aria-hidden="true" /> Tarifs de groupe</span>

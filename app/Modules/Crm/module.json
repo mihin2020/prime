@@ -1,0 +1,8 @@
+{
+    "name": "Devis",
+    "slug": "crm",
+    "version": "1.0.0",
+    "description": "Devis chiffrés à partir des demandes reçues sur le site : envoi par e-mail, PDF, acceptation ou refus en ligne par le client.",
+    "requires": [],
+    "provider": "App\\Modules\\Crm\\CrmServiceProvider"
+}

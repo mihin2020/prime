@@ -1,0 +1,8 @@
+{
+    "name": "Certificats et attestations",
+    "slug": "certificats",
+    "version": "1.0.0",
+    "description": "Modèles de certificats, délivrance automatique à l’achèvement, PDF avec QR code, registre vérifiable publiquement, révocation et partage LinkedIn (CDC §9.5).",
+    "requires": [],
+    "provider": "App\\Modules\\Certificats\\CertificatsServiceProvider"
+}

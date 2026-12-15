@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PhoneInput from '@/components/ui/PhoneInput.vue';
 import { Landmark } from 'lucide-vue-next';
 
 export interface CheckoutMethod {
@@ -46,7 +47,7 @@ const isSimulated = (m: CheckoutMethod) => m.driver === 'simulated_mobile_money'
             <div v-if="method === m.key && m.needs_phone" class="flex flex-col gap-2.5 pb-1.5 pl-6 sm:pl-[58px]">
                 <div class="field">
                     <label :for="`${prefix}-phone`">Numéro {{ m.label }}</label>
-                    <input :id="`${prefix}-phone`" v-model="phone" type="tel" class="input" :class="{ 'is-err': phoneError }" placeholder="+226 07 12 34 56" autocomplete="tel" inputmode="tel" required />
+                    <PhoneInput :id="`${prefix}-phone`" v-model="phone" :invalid="!!phoneError" required />
                     <span v-if="phoneError" class="err-t">{{ phoneError }}</span>
                 </div>
                 <span class="help">Vous recevrez une demande de confirmation. Composez votre code secret uniquement sur votre téléphone.</span>

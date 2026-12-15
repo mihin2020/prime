@@ -14,7 +14,6 @@ const tabs = computed(() =>
         { key: 'figures', label: 'Chiffres clés', route: 'admin.pages.figures.index' },
         { key: 'legal', label: 'Pages légales', route: 'admin.pages.legal.index' },
         { key: 'messages', label: 'Messages', route: 'admin.pages.messages.index' },
-        { key: 'quotes', label: 'Demandes de devis', route: 'admin.pages.quotes.index' },
     ].filter((t) => route().has(t.route)),
 );
 </script>

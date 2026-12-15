@@ -8,6 +8,7 @@ use App\Core\Concerns\HasPublicUlid;
 use App\Models\User;
 use App\Modules\Programmes\Enums\EnrollmentSource;
 use App\Modules\Programmes\Enums\EnrollmentStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -34,6 +35,12 @@ class CohortEnrollment extends Model
     use HasPublicUlid;
 
     protected $fillable = ['cohort_id', 'user_id', 'status', 'source', 'order_item_id', 'enrolled_at', 'cancelled_at', 'final_score', 'final_passed'];
+
+    /** Une cohorte à la corbeille masque ses inscriptions partout ; sa restauration les fait réapparaître. */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('cohort_not_trashed', fn (Builder $q) => $q->whereHas('cohort'));
+    }
 
     protected function casts(): array
     {

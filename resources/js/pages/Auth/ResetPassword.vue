@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PasswordInput from '@/components/ui/PasswordInput.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 
@@ -17,13 +18,12 @@ const form = useForm({ token: props.token, email: props.email, password: '', pas
             </div>
             <div class="field">
                 <label for="password">Nouveau mot de passe</label>
-                <input id="password" v-model="form.password" type="password" class="input" :class="{ 'is-err': form.errors.password }" autocomplete="new-password" required />
+                <PasswordInput id="password" v-model="form.password" rules autocomplete="new-password" :invalid="!!form.errors.password" />
                 <span v-if="form.errors.password" class="err-t">{{ form.errors.password }}</span>
-                <span v-else class="help">12 caractères minimum, avec des lettres et des chiffres.</span>
             </div>
             <div class="field">
                 <label for="password_confirmation">Confirmer</label>
-                <input id="password_confirmation" v-model="form.password_confirmation" type="password" class="input" autocomplete="new-password" required />
+                <PasswordInput id="password_confirmation" v-model="form.password_confirmation" autocomplete="new-password" />
             </div>
             <button type="submit" class="btn btn-navy w-full" :disabled="form.processing">Enregistrer</button>
         </form>

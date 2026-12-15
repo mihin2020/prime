@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Core\Modules;
 
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 
@@ -68,6 +69,28 @@ class ModuleRegistry
 
         // Un module jamais enregistré est actif par défaut (premier déploiement).
         return $this->states()[$slug] ?? true;
+    }
+
+    /**
+     * Noms des routes d'un module désactivé : le front retire ces liens des menus.
+     *
+     * @return list<string>
+     */
+    public function hiddenRoutes(): array
+    {
+        $off = array_map(fn (string $slug) => 'module:'.$slug, array_filter(array_keys($this->manifests()), fn (string $slug) => ! $this->enabled($slug)));
+        if ($off === []) {
+            return [];
+        }
+
+        $names = [];
+        foreach (Route::getRoutes() as $route) {
+            if ($route->getName() !== null && array_intersect($off, (array) $route->middleware()) !== []) {
+                $names[] = $route->getName();
+            }
+        }
+
+        return $names;
     }
 
     public function enable(string $slug): void

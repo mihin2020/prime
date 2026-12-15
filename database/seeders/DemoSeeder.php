@@ -35,7 +35,12 @@ class DemoSeeder extends Seeder
             $user->syncRoles([$role]);
         }
 
-        foreach (glob(app_path('Modules/*/Database/Seeders/*DemoSeeder.php')) ?: [] as $file) {
+        // Programmes, Offres et Commerce d'abord : d'autres modules s'appuient sur leurs données.
+        $files = glob(app_path('Modules/*/Database/Seeders/*DemoSeeder.php')) ?: [];
+        $priority = ['Programmes' => 0, 'Offres' => 1, 'Commerce' => 2];
+        usort($files, fn ($a, $b) => ($priority[basename(dirname($a, 3))] ?? 9) <=> ($priority[basename(dirname($b, 3))] ?? 9));
+
+        foreach ($files as $file) {
             $module = basename(dirname($file, 3));
             $class = 'App\\Modules\\'.$module.'\\Database\\Seeders\\'.basename($file, '.php');
             if (class_exists($class)) {

@@ -20,7 +20,9 @@ class SecurityHeaders
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $response->headers->set('X-Frame-Options', 'DENY');
+        // Seul l'éditeur de pages affiche le site dans un cadre, sur la même adresse.
+        $canvas = $request->query('constructeur') !== null && $request->user()?->can('builder.page.view');
+        $response->headers->set('X-Frame-Options', $canvas ? 'SAMEORIGIN' : 'DENY');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
         return $response;

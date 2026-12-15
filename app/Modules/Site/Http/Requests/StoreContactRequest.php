@@ -32,7 +32,7 @@ class StoreContactRequest extends FormRequest
     /** @return array<string, string> */
     public function attributes(): array
     {
-        return ['name' => 'nom complet', 'email' => 'e-mail', 'phone' => 'téléphone', 'subject' => 'objet', 'message' => 'message', 'consent' => 'consentement'];
+        return ['name' => 'nom et prénom', 'email' => 'e-mail', 'phone' => 'téléphone', 'subject' => 'objet', 'message' => 'message', 'consent' => 'consentement'];
     }
 
     /** @return array<string, string> */

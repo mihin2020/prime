@@ -1,47 +1,48 @@
 <script setup lang="ts">
 import { formatDate } from '@/lib/format';
 import { Link } from '@inertiajs/vue3';
-import { ArrowUpRight, Award, Globe, Monitor, ShieldCheck } from 'lucide-vue-next';
-import Placeholder from '../Placeholder.vue';
+import { ArrowRight, ArrowUpRight, CalendarDays } from 'lucide-vue-next';
 import { routeOr, type CohortFeedItem } from '../types';
+import WaveDivider from './WaveDivider.vue';
 
-/** Héros de l'accueil Institutionnel (CDC §6.1, maquette Main). */
+/** Héros de l'accueil Institutionnel (CDC §6.1) : photo entière, prochaine cohorte dessous, rien ne recouvre l'image. */
 defineProps<{ nextCohort?: CohortFeedItem | null }>();
+
+const facts = [
+    { value: '17 ans', label: 'd’expertise mutualiste' },
+    { value: '100 %', label: 'en ligne et en direct' },
+    { value: '12 sem.', label: 'par certificat' },
+];
 </script>
 
 <template>
-    <section class="relative overflow-hidden bg-navy-50">
-        <div class="wrap flex flex-wrap items-center gap-12 pt-14 pb-20 md:pt-[72px] md:pb-24">
-            <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-[22px]">
-                <span class="eyebrow">Former • Accompagner • Transformer</span>
-                <h1 class="text-[33px] leading-[1.12] font-bold tracking-[-.02em] md:text-[48px]">Élever l’expertise africaine en <span class="underline-gold">protection sociale</span></h1>
-                <p class="max-w-[580px] text-[16px] muted">Formations certifiantes, accompagnement et transformation des organisations : mutuelles sociales, acteurs de la couverture sanitaire universelle, structures de santé et leurs équipes.</p>
+    <section class="relative overflow-hidden bg-navy text-white">
+        <div class="wrap grid items-center gap-10 pt-10 pb-24 md:pt-14 md:pb-40 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14">
+            <div class="flex min-w-0 flex-col gap-6">
+                <span class="eyebrow !text-[#e9d3a3]">Former • Accompagner • Transformer</span>
+                <h1 class="text-[34px] leading-[1.12] font-bold tracking-[-.02em] text-white md:text-[50px]">Élever l’expertise africaine en <span class="text-[#e8bd5f]">protection sociale</span></h1>
+                <p class="max-w-[480px] text-[16px] text-[#dbe5f2]">Certifications, accompagnement et transformation des organisations.</p>
                 <div class="flex flex-wrap gap-3.5">
                     <Link :href="routeOr('programmes.index', undefined, routeOr('catalogue.index'))" class="btn btn-gold">Voir les certificats <ArrowUpRight class="size-4" aria-hidden="true" /></Link>
-                    <Link :href="routeOr('devis')" class="btn btn-ghost">Parler de mon projet</Link>
+                    <Link :href="routeOr('devis')" class="btn border-white/50 text-white hover:border-white hover:bg-white hover:text-navy">Parler de mon projet</Link>
                 </div>
-                <ul class="mt-1.5 flex flex-wrap gap-2.5" aria-label="Nos atouts">
-                    <li class="tag"><Monitor class="size-3.5" aria-hidden="true" /> 100 % en ligne ou en présentiel</li>
-                    <li class="tag"><Globe class="size-3.5" aria-hidden="true" /> Ouagadougou • Bobo-Dioulasso • Afrique de l’Ouest</li>
-                    <li class="tag"><ShieldCheck class="size-3.5" aria-hidden="true" /> Conforme au règlement UEMOA</li>
+                <ul class="m-0 grid list-none grid-cols-3 gap-4 border-t border-white/20 p-0 pt-5">
+                    <li v-for="f in facts" :key="f.value"><b class="block text-[20px] leading-tight text-[#e8bd5f] md:text-[26px]">{{ f.value }}</b><span class="text-[12px] text-[#dbe5f2] md:text-[13px]">{{ f.label }}</span></li>
                 </ul>
             </div>
-            <div class="relative min-h-[380px] w-full flex-[1_1_440px] md:min-h-[460px]">
-                <Placeholder label="Photo : professionnelle en formation" class="absolute inset-[0_0_40px_0] rounded-[28px] sm:left-[60px]" />
-                <div class="card absolute bottom-0 left-0 flex items-center gap-3.5 px-5 py-[18px] shadow-[0_18px_40px_rgba(6,30,58,.12)]">
-                    <span class="flex size-12 items-center justify-center rounded-[14px] bg-gold-100 text-gold-700"><Award class="size-6" aria-hidden="true" /></span>
-                    <span><b class="block text-[20px]">17 ans</b><span class="text-[12px] muted">en mutualité et protection sociale</span></span>
-                </div>
-                <Link
-                    v-if="nextCohort"
-                    :href="nextCohort.url ?? routeOr('agenda')"
-                    class="card absolute top-[34px] right-0 flex w-[230px] flex-col gap-1.5 px-[18px] py-4 no-underline shadow-[0_18px_40px_rgba(6,30,58,.12)] sm:-right-2"
-                >
-                    <span class="text-xs muted">Prochaine cohorte</span>
-                    <b class="text-base leading-[1.3] text-navy">{{ nextCohort.title }}</b>
-                    <span class="chip c-gold self-start">{{ formatDate(nextCohort.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</span>
+
+            <div class="overflow-hidden rounded-[24px] bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
+                <img src="/images/photos/pexels-3894376.jpg" alt="Quatre professionnelles réunies autour d’un ordinateur" width="1200" height="800" fetchpriority="high" class="block aspect-[3/2] w-full object-cover" />
+                <Link v-if="nextCohort" :href="nextCohort.url ?? routeOr('agenda')" class="group flex items-center gap-3.5 p-4 text-ink no-underline transition-colors hover:bg-gold-50 hover:text-ink md:px-5">
+                    <span class="flex size-12 flex-none items-center justify-center rounded-2xl bg-gold-100 text-gold-700"><CalendarDays class="size-[22px]" aria-hidden="true" /></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-[12px] muted">Prochaine cohorte : {{ formatDate(nextCohort.date, { day: 'numeric', month: 'long', year: 'numeric' }) }}</span>
+                        <b class="block text-[15px] leading-snug text-navy">{{ nextCohort.title }}</b>
+                    </span>
+                    <ArrowRight class="size-5 flex-none text-gold-700 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
             </div>
         </div>
+        <WaveDivider />
     </section>
 </template>

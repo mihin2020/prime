@@ -1,0 +1,8 @@
+{
+    "name": "Services métier",
+    "slug": "metier",
+    "version": "1.0.0",
+    "description": "Diagnostic 360°, visite mystère, coaching et leadership, présentiel, chartes de service, enquêtes et impact (CDC §16.3 à §16.8).",
+    "requires": [],
+    "provider": "App\\Modules\\Metier\\MetierServiceProvider"
+}

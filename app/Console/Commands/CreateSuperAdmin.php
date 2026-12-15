@@ -23,7 +23,7 @@ class CreateSuperAdmin extends Command
     public function handle(PermissionCatalog $catalog): int
     {
         $email = mb_strtolower((string) $this->argument('email'));
-        $name = $this->option('name') ?: $this->ask('Nom complet');
+        $name = $this->option('name') ?: $this->ask('Prénom et nom');
         $password = $this->secret('Mot de passe (12 caractères minimum)');
 
         $validator = Validator::make(compact('email', 'name', 'password'), [

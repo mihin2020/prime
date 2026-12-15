@@ -66,8 +66,8 @@ Route::middleware(['auth', 'verified', 'role:super-admin|staff', 'can:cms.page.v
         Route::get('/pages', [AdminPageController::class, 'index'])->name('legal.index');
         Route::get('/messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::get('/messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
-        Route::get('/devis', [QuoteRequestController::class, 'index'])->name('quotes.index');
-        Route::get('/devis/{quote}', [QuoteRequestController::class, 'show'])->name('quotes.show');
+        Route::get('/demandes-de-devis', [QuoteRequestController::class, 'index'])->name('quotes.index');
+        Route::get('/demandes-de-devis/{quote}', [QuoteRequestController::class, 'show'])->name('quotes.show');
 
         Route::middleware('can:cms.page.manage')->group(function () {
             Route::put('/accueil', [ContentController::class, 'updateHome'])->name('home.update');
@@ -101,6 +101,6 @@ Route::middleware(['auth', 'verified', 'role:super-admin|staff', 'can:cms.page.v
             Route::delete('/pages/{page}', [AdminPageController::class, 'destroy'])->name('legal.destroy');
 
             Route::put('/messages/{message}', [ContactMessageController::class, 'update'])->name('messages.update');
-            Route::put('/devis/{quote}', [QuoteRequestController::class, 'update'])->name('quotes.update');
+            Route::put('/demandes-de-devis/{quote}', [QuoteRequestController::class, 'update'])->name('quotes.update');
         });
     });

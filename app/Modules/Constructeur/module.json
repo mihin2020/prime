@@ -1,0 +1,8 @@
+{
+    "name": "Constructeur de pages",
+    "slug": "constructeur",
+    "version": "1.0.0",
+    "description": "Pages composées de blocs, formulaires personnalisés, menus, médiathèque, redirections, plan du site.",
+    "requires": [],
+    "provider": "App\\Modules\\Constructeur\\ConstructeurServiceProvider"
+}

@@ -11,6 +11,7 @@ use App\Modules\Site\Enums\OrganizationType;
 use App\Modules\Site\Enums\QuoteNeed;
 use App\Modules\Site\Http\Requests\StoreQuoteRequest;
 use App\Modules\Site\Models\QuoteRequest;
+use App\Modules\Site\Notifications\QuoteRequestAcknowledged;
 use App\Modules\Site\Notifications\QuoteRequestReceived;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
@@ -56,6 +57,8 @@ class QuoteController extends Controller
         if ($to !== '') {
             Notification::route('mail', $to)->notify(new QuoteRequestReceived($quote));
         }
+
+        Notification::route('mail', $quote->contact_email)->notify(new QuoteRequestAcknowledged($quote));
 
         return redirect()->route('devis.confirmation')->with('quote_reference', $quote->ulid);
     }

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import NameFields from '@/components/ui/NameFields.vue';
+import CountrySelect from '@/components/ui/CountrySelect.vue';
+import { useShared } from '@/composables/useShared';
 import CheckoutSteps from '@/components/commerce/CheckoutSteps.vue';
 import PaymentMethodPicker, { type CheckoutMethod } from '@/components/commerce/PaymentMethodPicker.vue';
 import FlashToasts from '@/components/ui/FlashToasts.vue';
@@ -22,7 +25,7 @@ interface Plan {
 }
 
 const props = defineProps<{
-    quote: { lines: Line[]; subtotal: number; discount: number; coupon: { code: string } | null; coupon_code: string | null; tax_rate: number; tax: number; total: number; blocking: string[] };
+    quote: { lines: Line[]; subtotal: number; discount: number; tax_rate: number; tax: number; total: number; blocking: string[] };
     methods: CheckoutMethod[];
     plans: Plan[];
     billing: { name: string; organization: string; ifu: string; address: string; city: string; country: string; phone: string };
@@ -36,13 +39,13 @@ const form = useForm({
     address: props.billing.address,
     city: props.billing.city,
     country: props.billing.country,
-    coupon: props.quote.coupon?.code ?? '',
     payment_method: props.methods[0]?.key ?? '',
     phone: props.billing.phone,
     payment_plan: 'full',
     terms: false,
 });
 
+const shared = useShared();
 const countries = [
     { code: 'BF', label: 'Burkina Faso' },
     { code: 'CI', label: 'Côte d’Ivoire' },
@@ -74,11 +77,7 @@ function submit() {
                 <section class="card flex flex-col gap-4 p-5 sm:p-7">
                     <h2 class="text-xl font-semibold">1. Coordonnées de facturation</h2>
                     <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                        <div class="field">
-                            <label for="b-name">Nom complet</label>
-                            <input id="b-name" v-model="form.name" class="input" :class="{ 'is-err': form.errors.name }" autocomplete="name" required />
-                            <span v-if="form.errors.name" class="err-t">{{ form.errors.name }}</span>
-                        </div>
+                        <NameFields id="b-name" v-model="form.name" :error="form.errors.name" :first-name="shared.user.value?.first_name" :last-name="shared.user.value?.last_name" />
                         <div class="field">
                             <label for="b-org">Organisation / société (facultatif)</label>
                             <input id="b-org" v-model="form.organization" class="input" autocomplete="organization" />
@@ -101,9 +100,7 @@ function submit() {
                         </div>
                         <div class="field">
                             <label for="b-country">Pays</label>
-                            <select id="b-country" v-model="form.country" class="select" autocomplete="country">
-                                <option v-for="c in countries" :key="c.code" :value="c.code">{{ c.label }}</option>
-                            </select>
+                            <CountrySelect id="b-country" v-model="form.country" :only="countries.map((c) => c.code)" />
                         </div>
                     </div>
                 </section>
@@ -130,7 +127,6 @@ function submit() {
                     <span>J’ai lu et j’accepte les <a :href="route().has('pages.terms') ? route('pages.terms') : '#'" target="_blank" rel="noopener">conditions générales de vente</a>.</span>
                 </label>
                 <span v-if="form.errors.terms" class="err-t">{{ form.errors.terms }}</span>
-                <span v-if="form.errors.coupon" class="err-t" role="alert">{{ form.errors.coupon }}</span>
 
                 <button type="submit" class="btn btn-gold self-start" :disabled="form.processing || !methods.length">
                     Payer {{ formatFcfa(firstAmount) }} <Lock class="size-4" aria-hidden="true" />
@@ -143,14 +139,14 @@ function submit() {
                     <span>{{ l.title }}<template v-if="l.quantity > 1"> × {{ l.quantity }}</template></span>
                     <span class="whitespace-nowrap">{{ formatFcfa(l.subtotal) }}</span>
                 </div>
-                <div v-if="quote.discount" class="flex justify-between text-ok"><span>Remise {{ quote.coupon?.code }}</span><span>−{{ formatFcfa(quote.discount) }}</span></div>
+                <div v-if="quote.discount" class="flex justify-between text-ok"><span>Remise</span><span>−{{ formatFcfa(quote.discount) }}</span></div>
                 <div v-if="quote.tax" class="flex justify-between"><span>Taxe ({{ quote.tax_rate }} %)</span><span>{{ formatFcfa(quote.tax) }}</span></div>
                 <div class="flex justify-between border-t border-line pt-3 text-lg font-bold"><span>Total</span><span>{{ formatFcfa(quote.total) }}</span></div>
                 <div v-if="selectedPlan && selectedPlan.schedule.length > 1" class="soft flex flex-col gap-1 p-3 text-xs">
                     <b>{{ selectedPlan.label }}</b>
                     <span v-for="s in selectedPlan.schedule" :key="s.sequence">{{ s.label }} : {{ formatFcfa(s.amount) }} — {{ formatDate(s.due_date) }}</span>
                 </div>
-                <span class="text-xs muted">La facture PDF sera disponible dans votre espace après paiement.</span>
+                
                 <Link :href="route('cart.index')" class="text-[12px]">Modifier le panier</Link>
             </aside>
         </div>

@@ -3,10 +3,13 @@ import AttendanceSheet from '@/components/programmes/AttendanceSheet.vue';
 import CohortSessionsTable from '@/components/programmes/CohortSessionsTable.vue';
 import type { CohortDashboardData, EnrollmentRow, ManagedSession, Option } from '@/components/programmes/types';
 import { formatDay, formatSessionDay } from '@/components/programmes/types';
+import Pager from '@/components/ui/Pager.vue';
+import { usePager } from '@/composables/usePager';
+import { useShared } from '@/composables/useShared';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, formatTimeGmt } from '@/lib/format';
 import { Link, router, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, CalendarPlus, Download, Plus, Save, Trash2, UserPlus, X } from 'lucide-vue-next';
+import { ArrowLeft, Award, CalendarPlus, Download, Plus, Save, Trash2, UserPlus, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 
 /**
@@ -23,6 +26,17 @@ const props = defineProps<{
 }>();
 
 const c = computed(() => props.dashboard?.cohort ?? null);
+
+// Délivrance des certificats (module Certificats, si actif et autorisé).
+const { can, modules } = useShared();
+const canIssueCertificates = computed(
+    () => modules.value?.certificats !== false && route().has('admin.certificates.evaluate-cohort') && can('certificates.certificate.manage'),
+);
+function issueCertificates() {
+    if (!c.value) return;
+    if (!confirm('Évaluer la présence et délivrer les certificats aux inscrits éligibles ?')) return;
+    router.post(route('admin.certificates.evaluate-cohort', c.value.ulid), {}, { preserveScroll: true });
+}
 const initial = props.dashboard?.cohort;
 const startTab = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('seance') ? 'attendance' : props.dashboard ? 'sessions' : 'settings';
 const tab = ref<'settings' | 'sessions' | 'enrollments' | 'attendance'>(startTab);
@@ -60,6 +74,12 @@ function saveCohort() {
 }
 
 // ---- Inscrits ---------------------------------------------------------------
+const enrollmentPager = usePager(() => props.dashboard?.enrollments ?? []);
+function deleteCohort() {
+    if (!c.value) return;
+    const people = activeCount.value ? ` Ses ${activeCount.value} inscrit(s) n’y auront plus accès.` : '';
+    if (confirm(`Mettre la cohorte « ${c.value.name} » à la corbeille ?${people} Vous pourrez la restaurer.`)) router.delete(route('admin.programmes.cohorts.destroy', c.value.ulid));
+}
 const enrollForm = useForm({ email: '' });
 function addEnrollment() {
     if (c.value) enrollForm.post(route('admin.programmes.enrollments.store', c.value.ulid), { preserveScroll: true, onSuccess: () => enrollForm.reset() });
@@ -95,6 +115,15 @@ const firstSessions = computed(() => (props.dashboard?.sessions ?? []).filter((x
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <Link :href="route('admin.programmes.index')" class="inline-flex items-center gap-1.5 text-sm"><ArrowLeft class="size-4" aria-hidden="true" /> Cohortes et sessions</Link>
                 <span class="text-sm muted">Programme : <b class="text-ink">{{ programme.title }}</b></span>
+                <button
+                    v-if="c && canIssueCertificates"
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    @click="issueCertificates"
+                >
+                    <Award class="size-4" aria-hidden="true" /> Évaluer et délivrer les certificats
+                </button>
+                <button v-if="c && canManage" type="button" class="btn btn-ghost btn-sm" @click="deleteCohort"><Trash2 class="size-4" aria-hidden="true" /> Supprimer</button>
             </div>
 
             <nav v-if="dashboard" class="tabs self-start" aria-label="Sections de la cohorte">
@@ -254,7 +283,7 @@ const firstSessions = computed(() => (props.dashboard?.sessions ?? []).filter((x
                                 </thead>
                                 <tbody>
                                     <tr v-if="!dashboard.enrollments.length"><td colspan="6" class="text-center muted">Aucun inscrit pour le moment.</td></tr>
-                                    <tr v-for="e in dashboard.enrollments" :key="e.ulid">
+                                    <tr v-for="e in enrollmentPager.rows.value" :key="e.ulid">
                                         <td>
                                             <span class="flex items-center gap-2.5"><span class="av size-8 text-xs">{{ e.user.initials }}</span><span><b class="block font-medium">{{ e.user.name }}</b><span class="text-xs muted">{{ e.user.email }} · {{ formatDate(e.enrolled_at, { dateStyle: 'medium' }) }}</span></span></span>
                                         </td>
@@ -277,6 +306,7 @@ const firstSessions = computed(() => (props.dashboard?.sessions ?? []).filter((x
                                 </tbody>
                             </table>
                         </div>
+                        <Pager :page="enrollmentPager.page.value" :pages="enrollmentPager.pages.value" :total="enrollmentPager.total.value" label="inscrits" @go="enrollmentPager.go" />
                     </section>
 
                     <!-- Présence -->

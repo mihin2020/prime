@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandLogo from '@/components/ui/BrandLogo.vue';
 import { Check, Lock } from 'lucide-vue-next';
 
 /** En-tête simplifié du tunnel d'achat (maquette Paiement) : Panier → Paiement → Confirmation. */
@@ -10,8 +11,7 @@ const steps = ['Panier', 'Paiement', 'Confirmation'];
     <header class="border-b border-line bg-white">
         <div class="wrap flex min-h-[76px] flex-wrap items-center justify-between gap-4 py-3">
             <a :href="route('home')" class="flex items-center gap-2.5 no-underline">
-                <img src="/images/logo.png" alt="" width="44" height="42" class="h-[42px] w-11 object-contain" />
-                <b class="text-navy">PRIME RISE ACADEMY</b>
+                <BrandLogo />
             </a>
             <ol class="m-0 flex list-none flex-wrap items-center gap-[18px] p-0 text-sm" aria-label="Étapes de l’achat">
                 <li v-for="(label, i) in steps" :key="label" class="flex items-center gap-2" :class="{ 'font-semibold': i + 1 === props.step, muted: i + 1 > props.step }" :aria-current="i + 1 === props.step ? 'step' : undefined">

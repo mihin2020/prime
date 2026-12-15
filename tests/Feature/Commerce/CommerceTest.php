@@ -4,12 +4,9 @@ use App\Core\Events\OrderPaid;
 use App\Core\Events\OrderRefunded;
 use App\Core\Modules\ModuleRegistry;
 use App\Models\User;
-use App\Modules\Commerce\Enums\CouponScope;
-use App\Modules\Commerce\Enums\CouponType;
 use App\Modules\Commerce\Enums\InvoiceType;
 use App\Modules\Commerce\Enums\OrderStatus;
 use App\Modules\Commerce\Enums\PaymentStatus;
-use App\Modules\Commerce\Models\Coupon;
 use App\Modules\Commerce\Models\Invoice;
 use App\Modules\Commerce\Models\Order;
 use App\Modules\Commerce\Models\Payment;
@@ -73,48 +70,6 @@ it('signale un élément devenu non achetable et bloque la commande', function (
         ->where('quote.lines.0.available', false)->where('quote.lines.0.reason', 'Inscriptions closes.'));
     $this->actingAs($user)->post(route('checkout.store'), CommerceKit::checkoutData())->assertSessionHasErrors('cart');
     expect(Order::count())->toBe(0);
-});
-
-it('applique un coupon valable et refuse un coupon expiré ou sous le minimum', function () {
-    $product = CommerceKit::product(50000);
-    Coupon::create(['code' => 'BIENVENUE10', 'scope' => CouponScope::Global, 'discount_type' => CouponType::Percent, 'value' => 10, 'is_active' => true]);
-    Coupon::create(['code' => 'EXPIRE', 'scope' => CouponScope::Global, 'discount_type' => CouponType::Percent, 'value' => 20, 'is_active' => true, 'expires_at' => now()->subDay()]);
-    Coupon::create(['code' => 'GROS', 'scope' => CouponScope::Global, 'discount_type' => CouponType::Fixed, 'value' => 15000, 'is_active' => true, 'min_order_amount' => 100000]);
-    $user = CommerceKit::buyer();
-    $this->actingAs($user)->post(route('cart.add'), ['type' => 'fake', 'ulid' => $product->ulid]);
-
-    $this->actingAs($user)->post(route('cart.coupon'), ['code' => 'expire'])->assertSessionHasErrors(['coupon' => 'Ce code promo a expiré.']);
-    $this->actingAs($user)->post(route('cart.coupon'), ['code' => 'GROS'])->assertSessionHasErrors('coupon');
-    $this->actingAs($user)->post(route('cart.coupon'), ['code' => 'bienvenue10'])->assertSessionHasNoErrors();
-
-    $this->actingAs($user)->get(route('cart.index'))->assertInertia(fn ($page) => $page
-        ->where('quote.discount', 5000)->where('quote.total', 45000)->where('quote.coupon.code', 'BIENVENUE10'));
-});
-
-it('limite le nombre d’utilisations d’un coupon par utilisateur', function () {
-    $product = CommerceKit::product(50000);
-    Coupon::create(['code' => 'UNEFOIS', 'scope' => CouponScope::Global, 'discount_type' => CouponType::Fixed, 'value' => 5000, 'is_active' => true, 'max_uses_per_user' => 1]);
-    $user = CommerceKit::buyer();
-
-    $payment = commerce_checkout($user, $product, ['coupon' => 'UNEFOIS']);
-    expect($payment->amount)->toBe(45000);
-
-    $this->actingAs($user)->post(route('cart.add'), ['type' => 'fake', 'ulid' => CommerceKit::product(30000)->ulid]);
-    $this->actingAs($user)->post(route('cart.coupon'), ['code' => 'UNEFOIS'])
-        ->assertSessionHasErrors(['coupon' => 'Vous avez déjà utilisé ce code promo le nombre de fois autorisé.']);
-});
-
-it('archive un coupon déjà utilisé au lieu de le supprimer', function () {
-    $product = CommerceKit::product(50000);
-    $used = Coupon::create(['code' => 'UTILISE', 'scope' => CouponScope::Global, 'discount_type' => CouponType::Fixed, 'value' => 5000, 'is_active' => true]);
-    $unused = Coupon::create(['code' => 'NEUF', 'scope' => CouponScope::Global, 'discount_type' => CouponType::Fixed, 'value' => 5000, 'is_active' => true]);
-    commerce_checkout(CommerceKit::buyer(), $product, ['coupon' => 'UTILISE']);
-    $admin = userWithRole('super-admin');
-
-    $this->actingAs($admin)->delete(route('admin.coupons.destroy', $used))->assertSessionHasNoErrors();
-    $this->actingAs($admin)->delete(route('admin.coupons.destroy', $unused));
-
-    expect($used->fresh()->archived_at)->not->toBeNull()->and(Coupon::where('code', 'NEUF')->exists())->toBeFalse();
 });
 
 it('refuse un webhook à la signature invalide', function () {
@@ -323,7 +278,6 @@ it('réserve l’administration des commandes au personnel autorisé', function 
     $this->actingAs(CommerceKit::buyer())->get(route('admin.orders.index'))->assertForbidden();
     $this->actingAs(userWithRole('staff'))->get(route('admin.orders.index'))->assertForbidden();
     $this->actingAs(userWithRole('super-admin'))->get(route('admin.orders.index'))->assertOk();
-    $this->actingAs(userWithRole('super-admin'))->get(route('admin.coupons.index'))->assertOk();
 });
 
 it('répond 404 quand le module est désactivé', function () {

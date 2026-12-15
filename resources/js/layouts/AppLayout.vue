@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import LanguageSwitch from '@/components/ui/LanguageSwitch.vue';
+import BrandLogo from '@/components/ui/BrandLogo.vue';
 import FlashToasts from '@/components/ui/FlashToasts.vue';
 import { useShared } from '@/composables/useShared';
 import { navigationFor, spaceLabel, type Space } from '@/lib/navigation';
@@ -11,8 +13,9 @@ import { computed, ref } from 'vue';
  * menu latéral marine, barre supérieure avec titre, notifications et utilisateur.
  */
 const props = defineProps<{ space: Space; title: string; active?: string }>();
-const { user } = useShared();
-const groups = computed(() => navigationFor(props.space, user.value));
+const { user, page } = useShared();
+const unread = computed(() => Number((page.props as { unreadNotifications?: number }).unreadNotifications ?? 0));
+const groups = computed(() => navigationFor(props.space, user.value, page.props.hiddenRoutes));
 const mobileOpen = ref(false);
 
 function logout() {
@@ -30,11 +33,7 @@ function logout() {
         >
             <div class="mb-1.5 flex items-center justify-between border-b border-[#16375e] px-1.5 pb-[18px]">
                 <Link :href="route('home')" class="flex items-center gap-2.5 no-underline">
-                    <span class="inline-flex rounded-[10px] bg-white p-1"><img src="/images/logo.png" alt="" width="34" height="32" class="h-8 w-[34px] object-contain" /></span>
-                    <span class="flex flex-col leading-[1.15]">
-                        <b class="text-[14px] text-white">PRIME RISE</b>
-                        <span class="text-[11px] text-gold">{{ spaceLabel(space) }}</span>
-                    </span>
+                    <BrandLogo light size="sm" :subtitle="spaceLabel(space)" />
                 </Link>
                 <button type="button" class="text-white lg:hidden" aria-label="Fermer le menu" @click="mobileOpen = false"><X class="size-5" aria-hidden="true" /></button>
             </div>
@@ -53,8 +52,13 @@ function logout() {
                 <button type="button" class="icon-btn lg:hidden" aria-label="Ouvrir le menu" @click="mobileOpen = true"><Menu class="size-5" aria-hidden="true" /></button>
                 <h1 class="min-w-[160px] flex-1 text-[20px] font-semibold">{{ title }}</h1>
                 <slot name="actions" />
-                <button type="button" class="icon-btn" aria-label="Notifications"><Bell class="size-[18px]" aria-hidden="true" /></button>
-                <span v-if="user" class="flex items-center gap-2.5 text-sm font-medium"><span class="av">{{ user.initials }}</span><span class="hidden sm:inline">{{ user.name }}</span></span>
+                <LanguageSwitch class="hidden sm:inline-flex" />
+                <Link v-if="route().has('apprenant.notifications')" :href="route('apprenant.notifications')" class="icon-btn relative" :aria-label="unread ? `Notifications : ${unread} non lue(s)` : 'Notifications'">
+                    <Bell class="size-[18px]" aria-hidden="true" />
+                    <span v-if="unread" class="absolute -right-1 -top-1 flex min-w-[18px] items-center justify-center rounded-full bg-err px-1 text-[10px] font-bold leading-[18px] text-white" aria-hidden="true">{{ unread > 99 ? '99+' : unread }}</span>
+                </Link>
+                <button v-else type="button" class="icon-btn" aria-label="Notifications"><Bell class="size-[18px]" aria-hidden="true" /></button>
+                <component :is="route().has('profile.edit') ? Link : 'span'" v-if="user" :href="route().has('profile.edit') ? route('profile.edit') : undefined" class="flex items-center gap-2.5 text-sm font-medium no-underline" :title="route().has('profile.edit') ? 'Mon profil' : undefined"><span class="av">{{ user.initials }}</span><span class="hidden sm:inline">{{ user.name }}</span><span v-if="route().has('profile.edit')" class="sr-only">Mon profil</span></component>
             </header>
             <main id="contenu" class="flex-1 p-5 sm:p-7">
                 <slot />

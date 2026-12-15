@@ -1,0 +1,8 @@
+{
+    "name": "Intelligence artificielle (CourseAI)",
+    "slug": "ia",
+    "version": "1.0.0",
+    "description": "Assistants IA formateur (plan, leçon, quiz, résumé, reformulation) et apprenant (questions sur le cours, parcours conseillé), pilotes Anthropic, compatible OpenAI et simulé, garde-fous et journal d'usage (CDC §15.4 et §20.9).",
+    "requires": [],
+    "provider": "App\\Modules\\Ia\\IaServiceProvider"
+}

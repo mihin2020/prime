@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Placeholder from '@/components/site/Placeholder.vue';
+import PageHero from '@/components/site/PageHero.vue';
 import SessionTime from '@/components/programmes/SessionTime.vue';
 import type { CohortData, Instructor, ProgrammeSummary, SessionData } from '@/components/programmes/types';
 import { formatDay, formatSessionDay } from '@/components/programmes/types';
@@ -28,6 +30,13 @@ const props = defineProps<{
 const { site } = useShared();
 const cohort = computed(() => props.cohorts.find((c) => c.ulid === props.selected) ?? null);
 const showAll = ref(false);
+const tabs = [
+    { key: 'apercu', label: 'Aperçu' },
+    { key: 'calendrier', label: 'Calendrier' },
+    { key: 'programme', label: 'Programme' },
+    { key: 'certificat', label: 'Certificat' },
+] as const;
+const tab = ref<(typeof tabs)[number]['key']>('apercu');
 const liveSessions = computed(() => props.sessions.filter((s) => s.status !== 'cancelled'));
 const visibleSessions = computed(() => (showAll.value ? props.sessions : props.sessions.slice(0, 6)));
 
@@ -85,60 +94,42 @@ const seatsLabel = computed(() => {
 <template>
     <Head :title="programme.title" />
     <PublicLayout active="certificates" :whatsapp-message="waMessage">
-        <section class="pagehead">
-            <span aria-hidden="true" class="absolute -top-20 -right-15 size-80 rounded-full border-[44px] border-navy-100" />
-            <span aria-hidden="true" class="absolute bottom-7 left-[6%] size-[18px] rotate-45 bg-gold" />
-            <div class="wrap relative flex flex-wrap items-end justify-between gap-5 pt-16">
-                <p class="pb-10 text-[28px] leading-tight font-bold md:text-[42px]">Certificat {{ programme.badge ?? '' }}</p>
-                <nav aria-label="Fil d’Ariane" class="flex flex-wrap gap-2 pb-10 text-sm">
-                    <Link :href="route('home')" class="text-muted no-underline">Accueil</Link><span class="text-gold" aria-hidden="true">•</span>
-                    <Link :href="route('programmes.index')" class="text-muted no-underline">Certificats</Link><span class="text-gold" aria-hidden="true">•</span>
-                    <span class="font-medium text-navy">{{ programme.badge ?? 'Programme' }}</span>
-                </nav>
-            </div>
-        </section>
+        <PageHero tag="p" :title="`Certificat ${programme.badge ?? ''}`" :crumbs="[{ label: 'Accueil', href: route('home') }, { label: 'Certificats', href: route('programmes.index') }, { label: programme.badge ?? 'Programme' }]" />
 
         <section class="sec pt-16">
             <div class="wrap flex flex-wrap items-start gap-10">
                 <div class="flex min-w-0 flex-[999_1_600px] flex-col gap-6">
                     <p v-if="!programme.is_published" class="goldsoft p-4 text-sm">Aperçu d’un programme en brouillon : cette page n’est pas visible du public.</p>
-                    <span class="flex flex-wrap gap-2">
-                        <span class="chip c-gold">Certificat · 100 % en ligne</span>
-                        <span v-for="s in programme.sectors" :key="s" class="chip c-info">{{ s }}</span>
-                        <span v-if="cohort" class="chip" :class="cohort.status_tone">{{ cohort.status_label }}</span>
-                    </span>
                     <h1 class="text-[26px] leading-[1.2] font-bold md:text-[33px]">{{ programme.title }}</h1>
-                    <p v-if="programme.subtitle" class="text-base muted">{{ programme.subtitle }}</p>
-                    <div v-for="i in programme.instructors" :key="i.name" class="flex flex-wrap items-center gap-3.5 border-t border-line pt-4">
-                        <span class="av">{{ i.initials }}</span>
-                        <span><b class="block font-medium">{{ i.name }}</b><span v-if="i.job_title" class="text-[12px] muted">{{ i.job_title }}</span></span>
+                    <div class="flex flex-wrap items-center gap-3 text-sm">
+                        <span v-for="i in programme.instructors" :key="i.name" class="flex items-center gap-2.5"><span class="av">{{ i.initials }}</span><b class="font-medium">{{ i.name }}</b></span>
+                        <span class="lvl">{{ programme.badge ?? 'Certificat' }}</span>
+                        <span class="tag">100 % en ligne</span>
+                        <span v-if="cohort" class="chip" :class="cohort.status_tone">{{ cohort.status_label }}</span>
                     </div>
+                    <Placeholder :label="programme.title" eager class="aspect-[3/2] rounded-3xl" />
 
-                    <div v-if="cohort" class="grid grid-cols-2 gap-3 md:grid-cols-4">
-                        <div class="soft p-4"><span class="text-xs muted">Démarrage</span><br /><b>{{ formatDay(cohort.starts_on, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) }}</b></div>
-                        <div class="soft p-4"><span class="text-xs muted">Fin</span><br /><b>{{ formatDay(cohort.ends_on, { day: 'numeric', month: 'long', year: 'numeric' }) }}</b></div>
-                        <div class="soft p-4"><span class="text-xs muted">Rythme</span><br /><b>{{ rhythm }}</b></div>
-                        <div class="soft p-4"><span class="text-xs muted">Volume</span><br /><b>{{ volume }}</b></div>
-                    </div>
-
-                    <nav class="tabs mt-2.5" aria-label="Sections du programme">
-                        <a href="#apercu" class="on">Aperçu</a><a href="#calendrier">Calendrier</a><a href="#programme">Programme</a><a href="#certificat">Certificat</a><a v-if="programme.instructors.length" href="#formatrice">Formatrice</a>
+                    <nav class="tabs self-start" aria-label="Sections du programme">
+                        <button v-for="t in tabs" :key="t.key" type="button" :class="{ on: tab === t.key }" :aria-pressed="tab === t.key" @click="tab = t.key">{{ t.label }}</button>
                     </nav>
 
-                    <h2 id="apercu" class="scroll-mt-28 text-2xl font-semibold">À la fin, vous saurez</h2>
+                    <template v-if="tab === 'apercu'">
+                    <h2 class="text-xl font-semibold">À la fin, vous saurez</h2>
                     <ul class="m-0 flex list-none flex-col gap-3 p-0 text-[14px]">
                         <li v-for="o in programme.outcomes" :key="o" class="flex gap-2.5"><Check class="size-5 flex-none text-ok" aria-hidden="true" /> {{ o }}</li>
                     </ul>
                     <div v-if="programme.compliance" class="soft flex gap-3 p-4 text-sm"><ShieldCheck class="size-5 flex-none text-navy" aria-hidden="true" /><span><b>Conformité réglementaire :</b> {{ programme.compliance }}</span></div>
 
-                    <h2 class="text-2xl font-semibold">Comment ça se passe</h2>
                     <div class="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-                        <div class="card flex flex-col gap-2 p-5"><Video class="size-7 text-navy" aria-hidden="true" /><b>En direct sur Zoom</b><span class="text-[12px] muted">{{ cohort?.slots_label ?? 'Créneaux communiqués prochainement' }}. Le lien est disponible dans votre espace 15 minutes avant chaque séance.</span></div>
-                        <div class="card flex flex-col gap-2 p-5"><PlayCircle class="size-7 text-navy" aria-hidden="true" /><b>Séances enregistrées</b><span class="text-[12px] muted">Chaque séance est publiée dans votre espace : vous suivez aussi en différé, à votre rythme.</span></div>
-                        <div class="card flex flex-col gap-2 p-5"><Award class="size-7 text-navy" aria-hidden="true" /><b>Certificat vérifiable</b><span class="text-[12px] muted">Délivré selon les règles du programme : présence minimale et validation finale.</span></div>
+                        <div class="soft flex flex-col items-center gap-2 p-5 text-center"><Video class="size-7 text-gold-700" aria-hidden="true" /><b>En direct sur Zoom</b></div>
+                        <div class="soft flex flex-col items-center gap-2 p-5 text-center"><PlayCircle class="size-7 text-gold-700" aria-hidden="true" /><b>Séances enregistrées</b></div>
+                        <div class="soft flex flex-col items-center gap-2 p-5 text-center"><Award class="size-7 text-gold-700" aria-hidden="true" /><b>Certificat vérifiable</b></div>
                     </div>
+                    </template>
 
-                    <h2 id="calendrier" class="scroll-mt-28 text-2xl font-semibold">Calendrier de la cohorte <span class="text-[14px] font-normal muted">· heure affichée en GMT et dans votre fuseau</span></h2>
+                    <template v-if="tab === 'calendrier'">
+                    <h2 class="sr-only">Calendrier de la cohorte</h2>
+                    <p class="text-xs muted">Heures en GMT et dans votre fuseau.</p>
                     <template v-if="cohort">
                         <ul class="m-0 flex list-none flex-wrap gap-3 p-0">
                             <li v-for="s in cohort.slots" :key="s.weekday + s.starts_at" class="soft flex items-center gap-2 px-4 py-3 text-sm">
@@ -168,8 +159,11 @@ const seatsLabel = computed(() => {
                     </template>
                     <p v-else class="soft p-4 text-sm">La prochaine cohorte sera annoncée prochainement. Écrivez-nous sur WhatsApp pour être prévenu(e).</p>
 
+                    </template>
+
+                    <template v-if="tab === 'programme'">
                     <template v-if="programme.weekly_content.length">
-                        <h2 id="programme" class="scroll-mt-28 text-2xl font-semibold">Programme semaine par semaine</h2>
+                        <h2 class="sr-only">Programme semaine par semaine</h2>
                         <div class="card overflow-hidden">
                             <table class="tbl border-0">
                                 <thead><tr><th scope="col" class="w-24">Semaine</th><th scope="col">Séances</th><th scope="col">Thème</th></tr></thead>
@@ -191,7 +185,10 @@ const seatsLabel = computed(() => {
                         </div>
                     </div>
 
-                    <h2 id="certificat" class="scroll-mt-28 text-2xl font-semibold">Règles du certificat</h2>
+                    </template>
+
+                    <template v-if="tab === 'certificat'">
+                    <h2 class="sr-only">Règles du certificat</h2>
                     <div v-if="cohort" class="goldsoft flex gap-3 px-5 py-4 text-sm">
                         <Award class="size-5 flex-none text-gold-700" aria-hidden="true" />
                         <span>
@@ -201,21 +198,11 @@ const seatsLabel = computed(() => {
                         </span>
                     </div>
 
-                    <template v-if="programme.instructors.length">
-                        <h2 id="formatrice" class="scroll-mt-28 text-2xl font-semibold">{{ programme.instructors.length > 1 ? 'Formatrices et formateurs' : 'Votre formatrice' }}</h2>
-                        <div v-for="i in programme.instructors" :key="i.name" class="card flex items-center gap-4 p-5">
-                            <span class="av size-14 text-lg">{{ i.initials }}</span>
-                            <span><b class="block">{{ i.name }}</b><span v-if="i.job_title" class="text-sm muted">{{ i.job_title }}</span></span>
-                        </div>
                     </template>
                 </div>
 
                 <aside class="relative w-full flex-[1_1_360px] lg:sticky lg:top-28" aria-label="Inscription">
                     <div class="soft flex flex-col gap-4 p-[22px]">
-                        <div class="flex aspect-[16/10] flex-col justify-end gap-1 rounded-[14px] bg-cover bg-center p-[18px]" :style="programme.visual_url ? { backgroundImage: `linear-gradient(transparent 30%, rgba(6,30,58,.85)), url(${programme.visual_url})` } : { background: programme.color ?? '#0A325D' }">
-                            <span class="text-xs tracking-[.08em] text-[#E9D3A3] uppercase">Certificat{{ programme.badge ? ` · ${programme.badge}` : '' }}</span>
-                            <b class="text-xl leading-[1.3] text-white">{{ programme.title }}</b>
-                        </div>
                         <span>
                             <span class="text-[12px] muted">Tarif</span><br />
                             <b class="text-[24px] text-navy">{{ cohort?.price_label ?? programme.price_label }}</b>
@@ -223,7 +210,7 @@ const seatsLabel = computed(() => {
                         <ul v-if="cohort && cohort.price !== null && cohort.installments.length" class="m-0 flex list-none flex-col gap-1 p-0 text-[12px]">
                             <li v-for="p in cohort.installments" :key="p.key" class="flex justify-between gap-2"><span class="muted">{{ p.label }}</span><b class="font-medium">{{ p.amount_label }}</b></li>
                         </ul>
-                        <span class="text-[12px] muted">Paiement en une ou plusieurs fois selon l’échéancier défini pour la cohorte.</span>
+                        
 
                         <div v-if="cohorts.length" class="field">
                             <label for="cohorte">Cohorte</label>
@@ -250,14 +237,13 @@ const seatsLabel = computed(() => {
                             <li class="flex justify-between py-2.5"><span class="flex gap-2"><Award class="size-4" aria-hidden="true" /> Certificat</span><b class="font-medium">Oui, vérifiable</b></li>
                         </ul>
 
-                        <div v-if="cohort" class="card flex items-center gap-3.5 p-4">
+                        <details v-if="cohort" class="card p-4">
+                            <summary class="flex cursor-pointer items-center gap-2 text-sm font-semibold"><QrCode class="size-4" aria-hidden="true" /> S’inscrire par QR code</summary>
+                            <div class="mt-3 flex items-center gap-3.5">
                             <img :src="cohort.qr_svg" alt="QR code d’inscription à la cohorte" width="84" height="84" class="size-[84px] flex-none rounded-[10px] border-2 border-navy" loading="lazy" />
-                            <span class="text-[12px]">
-                                <b class="flex items-center gap-1.5"><QrCode class="size-4" aria-hidden="true" /> Inscription par QR code</b>
-                                <span class="muted">Le même code figure sur l’affiche de la cohorte.</span><br />
-                                <span class="break-all">{{ cohort.short_url.replace(/^https?:\/\//, '') }}</span>
-                            </span>
-                        </div>
+                            <span class="text-[12px] break-all">{{ cohort.short_url.replace(/^https?:\/\//, '') }}</span>
+                            </div>
+                        </details>
                         <span class="text-center text-xs muted">Vous inscrivez une équipe ? <Link v-if="route().has('quote.create')" :href="route('quote.create')">Tarif de groupe</Link><a v-else :href="whatsappLink(site.whatsapp, `Bonjour, je souhaite un tarif de groupe pour le certificat « ${programme.title} ».`)" target="_blank" rel="noopener">Tarif de groupe</a></span>
                     </div>
                 </aside>

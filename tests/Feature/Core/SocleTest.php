@@ -49,3 +49,17 @@ it('exige la vérification de l’e-mail avant l’accès à un espace', functio
 it('ne permet pas de désactiver un module inconnu', function () {
     expect(fn () => app(ModuleRegistry::class)->disable('inexistant'))->toThrow(RuntimeException::class);
 });
+
+it('retire du menu les liens d’un module désactivé', function () {
+    $admin = userWithRole('super-admin');
+    $this->actingAs($admin)->get(route('admin.dashboard'))->assertInertia(fn ($p) => $p->where('hiddenRoutes', []));
+
+    app(ModuleRegistry::class)->disable('metier');
+    $this->actingAs($admin)->get(route('admin.dashboard'))
+        ->assertInertia(fn ($p) => $p->where('hiddenRoutes', fn ($names) => collect($names)->contains('admin.metier.index') && ! collect($names)->contains('admin.dashboard')));
+    $this->actingAs($admin)->get(route('admin.metier.index'))->assertNotFound();
+});
+
+it('affiche les formations publiées sur l’accueil', function () {
+    $this->get('/')->assertOk()->assertInertia(fn ($p) => $p->has('feeds.courses'));
+});

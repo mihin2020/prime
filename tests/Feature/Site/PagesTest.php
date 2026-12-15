@@ -66,13 +66,14 @@ it('purifie le HTML des pages et des articles', function () {
 
     $this->actingAs($admin)->put(route('admin.pages.legal.update', $page), [
         'title' => 'Conditions générales de vente',
-        'body' => '<h2>Prix</h2><p onclick="alert(1)">En FCFA</p><script>alert("xss")</script><a href="javascript:alert(1)">lien</a><iframe src="https://evil.example"></iframe>',
+        'body' => '<h2>Prix</h2><p onclick="alert(1)">En FCFA</p><script>alert("xss")</script><a href="javascript:alert(1)">lien</a><iframe src="https://evil.example"></iframe><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"></iframe>',
         'needs_legal_review' => '1',
     ])->assertSessionHasNoErrors();
 
     $body = $page->fresh()->body;
     expect($body)->toContain('Prix')->toContain('En FCFA')
-        ->not->toContain('<script')->not->toContain('onclick')->not->toContain('javascript:')->not->toContain('<iframe');
+        ->not->toContain('<script')->not->toContain('onclick')->not->toContain('javascript:')->not->toContain('evil.example')
+        ->toContain('youtube-nocookie.com/embed/dQw4w9WgXcQ');
 
     $this->get('/cgv')->assertInertia(fn (Assert $p) => $p->where('page.body', $body));
 

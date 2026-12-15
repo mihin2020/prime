@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ContentTabs from '@/components/site/admin/ContentTabs.vue';
+import QuoteTabs from '@/components/site/admin/QuoteTabs.vue';
 import { pageLabel, statusChip } from '@/components/site/admin/status';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate } from '@/lib/format';
@@ -14,8 +14,8 @@ const filter = () => router.get(route('admin.pages.quotes.index'), { status: sta
 </script>
 
 <template>
-    <AppLayout space="admin" title="Demandes de devis" active="pages">
-        <ContentTabs current="quotes" />
+    <AppLayout space="admin" title="Demandes de devis" active="quotes">
+        <QuoteTabs current="requests" />
         <div class="mb-4"><label class="sr-only" for="qs">Statut</label><select id="qs" v-model="status" class="select max-w-[220px]" @change="filter"><option value="">Tous les statuts</option><option v-for="s in statuses" :key="s.value" :value="s.value">{{ s.label }}</option></select></div>
         <div class="overflow-x-auto">
             <table class="tbl min-w-[820px]">

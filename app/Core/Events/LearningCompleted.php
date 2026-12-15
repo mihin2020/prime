@@ -30,5 +30,7 @@ class LearningCompleted
         public readonly ?float $score = null,
         /** 'certificate' (avec évaluation) ou 'attendance' (attestation de suivi). */
         public readonly string $kind = 'certificate',
+        /** Modèle choisi pour ce parcours ; sinon le modèle par défaut de la nature. */
+        public readonly ?string $templateUlid = null,
     ) {}
 }

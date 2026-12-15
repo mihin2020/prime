@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { ArrowUpRight } from 'lucide-vue-next';
+import Placeholder from '@/components/site/Placeholder.vue';
 import type { ServiceCardData } from './types';
 
 /** Carte d'un service du catalogue (maquette Services). */
@@ -8,22 +8,18 @@ defineProps<{ service: ServiceCardData }>();
 </script>
 
 <template>
-    <article class="card flex flex-col gap-3.5 p-6 sm:p-[26px]">
-        <div class="flex items-start justify-between gap-2.5">
-            <span v-if="service.sector" class="chip c-gold">{{ service.sector }}</span>
-            <span class="tag ml-auto">{{ service.type_label }}</span>
+    <article class="card lift relative flex flex-col gap-4 p-3.5">
+        <div class="relative">
+            <Placeholder :label="service.title" class="aspect-[16/10] rounded-xl" />
+            <span v-if="service.sector" class="lvl absolute top-3 left-3">{{ service.sector }}</span>
         </div>
-        <h3 class="text-[17px] leading-[1.3]">{{ service.title }}</h3>
-        <p v-if="service.summary" class="text-sm muted">{{ service.summary }}</p>
-        <div class="soft grid grid-cols-2 gap-2 px-3.5 py-3 text-[12px]">
-            <span><span class="muted">Format</span><br /><b class="font-medium">{{ service.format || '—' }}</b></span>
-            <span><span class="muted">Résultat</span><br /><b class="font-medium">{{ service.deliverable || '—' }}</b></span>
-        </div>
-        <div class="mt-auto flex items-center justify-between gap-2.5">
-            <b class="text-sm text-navy">{{ service.price_label }}</b>
-            <Link v-if="service.url" :href="service.url" class="btn btn-navy btn-sm" :aria-label="`Détails : ${service.title}`">
-                Détails <ArrowUpRight class="size-3.5" aria-hidden="true" />
-            </Link>
+        <div class="flex flex-1 flex-col gap-3 px-1.5 pb-1.5">
+            <span class="tag self-start">{{ service.type_label }}</span>
+            <h3 class="text-[16px] leading-[1.35] font-semibold">
+                <Link v-if="service.url" :href="service.url" class="text-ink no-underline after:absolute after:inset-0">{{ service.title }}</Link>
+                <template v-else>{{ service.title }}</template>
+            </h3>
+            <b class="mt-auto border-t border-line pt-3 text-sm text-navy">{{ service.price_label }}</b>
         </div>
     </article>
 </template>

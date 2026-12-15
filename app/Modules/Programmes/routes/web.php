@@ -41,10 +41,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/', [AdminProgrammeController::class, 'store'])->name('store');
             Route::get('/{programme}/modifier', [AdminProgrammeController::class, 'edit'])->name('edit');
             Route::put('/{programme}', [AdminProgrammeController::class, 'update'])->name('update');
+            Route::delete('/{programme}', [AdminProgrammeController::class, 'destroy'])->name('destroy');
+            Route::post('/{programme}/restaurer', [AdminProgrammeController::class, 'restore'])->withTrashed()->name('restore');
 
             Route::get('/{programme}/cohortes/nouvelle', [AdminCohortController::class, 'create'])->name('cohorts.create');
             Route::post('/{programme}/cohortes', [AdminCohortController::class, 'store'])->name('cohorts.store');
             Route::put('/cohortes/{cohort}', [AdminCohortController::class, 'update'])->name('cohorts.update');
+            Route::delete('/cohortes/{cohort}', [AdminCohortController::class, 'destroy'])->name('cohorts.destroy');
+            Route::post('/cohortes/{cohort}/restaurer', [AdminCohortController::class, 'restore'])->withTrashed()->name('cohorts.restore');
             Route::post('/cohortes/{cohort}/seances', [AdminCohortController::class, 'generate'])->name('cohorts.generate');
 
             Route::put('/seances/{session}', [AdminSessionController::class, 'update'])->name('sessions.update');

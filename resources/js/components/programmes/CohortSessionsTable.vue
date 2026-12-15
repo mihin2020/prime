@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Pager from '@/components/ui/Pager.vue';
+import { usePager } from '@/composables/usePager';
 import { formatTimeGmt } from '@/lib/format';
 import { router, useForm } from '@inertiajs/vue3';
 import { CalendarClock, Pencil, RefreshCw, Save } from 'lucide-vue-next';
@@ -12,6 +14,7 @@ import { formatSessionDay } from './types';
  */
 const props = defineProps<{ cohort: string; sessions: ManagedSession[]; counted: number; canManage: boolean }>();
 
+const pager = usePager(() => props.sessions);
 const editing = ref<string | null>(null);
 const sessionForm = useForm({ title: '', meeting_url: '', recording_url: '', status: 'scheduled' });
 const rescheduleForm = useForm({ date: '', time: '' });
@@ -54,7 +57,7 @@ function regenerate() {
                     <tr><th scope="col" class="w-16">N°</th><th scope="col">Date (GMT)</th><th scope="col">Statut</th><th scope="col">Lien · enregistrement</th><th scope="col">Présents</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
                 </thead>
                 <tbody>
-                    <template v-for="s in sessions" :key="s.ulid">
+                    <template v-for="s in pager.rows.value" :key="s.ulid">
                         <tr>
                             <td>{{ s.number || '—' }}</td>
                             <td>
@@ -108,6 +111,7 @@ function regenerate() {
                     </template>
                 </tbody>
             </table>
+            <Pager :page="pager.page.value" :pages="pager.pages.value" :total="pager.total.value" label="séances" @go="pager.go" />
         </div>
     </section>
 </template>

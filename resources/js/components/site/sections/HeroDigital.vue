@@ -1,20 +1,13 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { ArrowRight, Sparkles } from 'lucide-vue-next';
-import { onMounted, onUnmounted, ref } from 'vue';
 import { routeOr } from '../types';
 
 /**
- * Héros sombre de l'accueil Digital (CDC §6.3) : mots qui défilent et exemple
+ * Héros sombre de l'accueil Digital (CDC §6.3) : mot clé fixe et exemple
  * de tableau de bord d'impact (données illustratives, signalées comme telles).
  */
-const words = ['mutualité', 'protection sociale', 'cohésion'];
-const current = ref(0);
-let timer: ReturnType<typeof setInterval> | undefined;
-onMounted(() => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => (current.value = (current.value + 1) % words.length), 2600);
-});
-onUnmounted(() => clearInterval(timer));
+const word = 'protection sociale';
 
 const kpis = [
     { label: 'Score d’accueil', value: '82', unit: '/100', delta: '+31' },
@@ -38,7 +31,7 @@ const bars = [
             </h1>
             <p class="text-lg text-[#c9d5e6]">
                 L’expertise en
-                <span class="inline-block min-w-[9ch] rounded-lg bg-white/10 px-2 font-semibold text-gold" aria-live="polite">{{ words[current] }}</span>
+                <span class="inline-block min-w-[9ch] rounded-lg bg-white/10 px-2 font-semibold text-gold">{{ word }}</span>
                 au service de votre organisation.
             </p>
             <p class="max-w-[640px] text-[16px] text-[#c9d5e6]">Une plateforme qui réunit certificats, classes en direct, diagnostics, accompagnement et indicateurs d’impact pour les mutuelles, les acteurs de la protection sociale et les structures de santé.</p>

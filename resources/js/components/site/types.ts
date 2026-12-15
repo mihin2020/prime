@@ -4,6 +4,8 @@
  * facultatifs : une section n'affiche que ce qu'elle reçoit.
  */
 
+import type { CourseCard } from '@/components/cours/types';
+
 export interface ProgrammeFeedItem {
     ulid?: string;
     title: string;
@@ -106,6 +108,7 @@ export interface HomeProps {
         sectors: SectorFeedItem[];
         formulas: FormulaFeedItem[];
         services: ServiceFeedItem[];
+        courses: CourseCard[];
     };
     testimonials: Testimonial[];
     posts: PostCard[];

@@ -19,8 +19,8 @@ const data = computed(() => ({
     slogan: site.value.motto,
     description: `${site.value.tagline} par la formation, l’accompagnement et la transformation.`,
     url: origin + '/',
-    logo: origin + '/images/logo.png',
-    image: origin + '/images/logo.png',
+    logo: origin + site.value.logo,
+    image: origin + site.value.logo,
     email: site.value.email,
     telephone: site.value.phone,
     address: { '@type': 'PostalAddress', addressLocality: 'Ouagadougou', addressCountry: 'BF' },
@@ -31,7 +31,7 @@ const data = computed(() => ({
 </script>
 
 <template>
-    <SeoHead description="Formations certifiantes, accompagnement et transformation des mutuelles sociales, des acteurs de la protection sociale et de la CSU et des structures de santé en Afrique de l’Ouest." />
+    <SeoHead :description="site.seo.description ?? undefined" fallback="Formations certifiantes, accompagnement et transformation des mutuelles sociales, des acteurs de la protection sociale et de la CSU et des structures de santé en Afrique de l’Ouest." />
     <JsonLd :data="data" />
     <PreviewBanner v-if="preview" :label="preview.label" />
 </template>

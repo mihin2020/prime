@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import Placeholder from '@/components/site/Placeholder.vue';
+import PageHero from '@/components/site/PageHero.vue';
 import SessionTime from '@/components/programmes/SessionTime.vue';
 import type { CohortData, SessionData } from '@/components/programmes/types';
 import { formatDay, formatSessionDay } from '@/components/programmes/types';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import { formatTimeGmt } from '@/lib/format';
 import { Head, Link } from '@inertiajs/vue3';
-import { ArrowLeft, ArrowRight, Clock, User, Video } from 'lucide-vue-next';
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 
 /** Agenda public des cohortes et séances en direct (maquette Agenda, CDC §5.1). */
@@ -76,26 +78,12 @@ const monthEvents = computed(() => filteredEvents.value.filter((e) => {
 function shortName(e: AgendaEvent) {
     return e.badge && e.badge !== 'UEMOA' ? e.badge : e.programme.split(/[:(]/)[0].split(' ').slice(0, 3).join(' ');
 }
-
-function fillPct(c: AgendaCohort) {
-    if (!c.capacity) return null;
-    return Math.min(100, Math.round((c.seats_taken / c.capacity) * 100));
-}
 </script>
 
 <template>
     <Head title="Agenda des sessions" />
     <PublicLayout active="agenda" whatsapp-message="Bonjour PRIME RISE ACADEMY, je souhaite m’inscrire à une prochaine session de l’agenda.">
-        <section class="pagehead">
-            <span aria-hidden="true" class="absolute -top-20 -right-15 size-80 rounded-full border-[44px] border-navy-100" />
-            <span aria-hidden="true" class="absolute bottom-7 left-[6%] size-[18px] rotate-45 bg-gold" />
-            <div class="wrap relative flex flex-wrap items-end justify-between gap-5 pt-16">
-                <h1 class="pb-10 text-[31px] font-bold md:text-[42px]">Agenda des sessions</h1>
-                <nav aria-label="Fil d’Ariane" class="flex gap-2 pb-10 text-sm">
-                    <Link :href="route('home')" class="text-muted no-underline">Accueil</Link><span class="text-gold" aria-hidden="true">•</span><span class="font-medium text-navy">Agenda</span>
-                </nav>
-            </div>
-        </section>
+        <PageHero title="Agenda des sessions" :crumbs="[{ label: 'Accueil', href: route('home') }, { label: 'Agenda' }]" />
 
         <section class="sec">
             <div class="wrap flex flex-col gap-6">
@@ -115,11 +103,6 @@ function fillPct(c: AgendaCohort) {
                             <button type="button" :class="{ on: view === 'list' }" :aria-pressed="view === 'list'" @click="view = 'list'">Liste</button>
                         </div>
                     </div>
-                </div>
-
-                <div class="flex flex-wrap gap-4 text-[12px]">
-                    <span class="flex items-center gap-1.5"><span class="size-3 rounded-[3px] bg-gold-100" aria-hidden="true" /> Certificat en direct (Zoom)</span>
-                    <span class="muted">Heures en GMT ; votre heure locale est indiquée dans la liste.</span>
                 </div>
 
                 <div v-if="view === 'month'" class="overflow-x-auto">
@@ -151,25 +134,19 @@ function fillPct(c: AgendaCohort) {
 
                 <h2 class="mt-4 text-2xl font-semibold">Prochaines cohortes</h2>
                 <p v-if="!filteredCohorts.length" class="soft p-4 text-sm">Aucune cohorte programmée pour le moment.</p>
-                <article v-for="(c, i) in filteredCohorts" :key="c.ulid" class="card flex flex-wrap items-center gap-6 p-6" :class="{ 'border-2 border-navy': i === 0 }">
-                    <div class="min-w-[72px] text-center"><b class="block text-4xl leading-none text-navy">{{ formatDay(c.starts_on, { day: 'numeric' }) }}</b><span class="text-xs uppercase muted">{{ formatDay(c.starts_on, { month: 'short', year: 'numeric' }) }}</span></div>
-                    <div class="flex min-w-[260px] flex-1 flex-col gap-1.5">
-                        <span class="chip c-gold self-start">Certificat · démarrage de cohorte</span>
+                <article v-for="c in filteredCohorts" :key="c.ulid" class="card lift flex flex-wrap items-center gap-5 p-3.5">
+                    <Placeholder :label="c.programme.title" class="aspect-[16/10] w-full rounded-xl sm:w-[200px]" />
+                    <div class="flex min-w-[240px] flex-1 flex-col gap-2">
+                        <span class="lvl self-start">{{ formatDay(c.starts_on, { day: 'numeric', month: 'long', year: 'numeric' }) }}</span>
                         <h3 class="text-[17px] font-semibold">{{ c.programme.title }}</h3>
-                        <span class="flex flex-wrap gap-4 text-sm muted">
-                            <span class="inline-flex items-center gap-1.5"><Video class="size-3.5" aria-hidden="true" /> En direct sur Zoom, séances enregistrées</span>
-                            <span class="inline-flex items-center gap-1.5"><Clock class="size-3.5" aria-hidden="true" /> {{ c.slots_label }}, jusqu’au {{ formatDay(c.ends_on, { day: 'numeric', month: 'long' }) }}</span>
-                            <span v-if="c.programme.instructors.length" class="inline-flex items-center gap-1.5"><User class="size-3.5" aria-hidden="true" /> {{ c.programme.instructors.join(', ') }}</span>
-                        </span>
-                        <span v-if="c.slots[0]" class="text-[12px] muted">Première séance : <SessionTime :start="c.slots[0].sample_start_iso" :end="c.slots[0].sample_end_iso" /></span>
+                        <span class="inline-flex items-center gap-1.5 text-sm muted"><Clock class="size-3.5" aria-hidden="true" /> {{ c.slots_label }}</span>
                     </div>
-                    <div class="flex min-w-[220px] flex-col gap-2">
-                        <span class="text-[12px] muted">{{ c.seats_taken }} inscrit{{ c.seats_taken > 1 ? 's' : '' }} · {{ c.capacity === null ? 'places illimitées' : `${c.seats_left} place${(c.seats_left ?? 0) > 1 ? 's' : ''} restante${(c.seats_left ?? 0) > 1 ? 's' : ''}` }}</span>
-                        <div v-if="fillPct(c) !== null" class="bar" role="img" :aria-label="`Remplissage : ${fillPct(c)} %`"><span class="bg-gold!" :style="{ width: `${fillPct(c)}%` }" /></div>
-                        <span class="chip self-start" :class="c.status_tone">{{ c.status_label }}</span>
-                        <Link :href="c.url" class="btn btn-navy btn-sm">{{ c.purchasable ? 'S’inscrire à la cohorte' : 'Voir la cohorte' }}</Link>
+                    <div class="flex min-w-[180px] flex-col items-start gap-2 pr-3">
+                        <span class="chip" :class="c.status_tone">{{ c.status_label }}</span>
+                        <span v-if="c.capacity !== null" class="text-[12px] muted">{{ c.seats_left }} place{{ (c.seats_left ?? 0) > 1 ? 's' : '' }} restante{{ (c.seats_left ?? 0) > 1 ? 's' : '' }}</span>
+                        <Link :href="c.url" class="btn btn-navy btn-sm">{{ c.purchasable ? 'S’inscrire' : 'Voir' }}</Link>
                     </div>
-                </article>
+                                </article>
             </div>
         </section>
     </PublicLayout>

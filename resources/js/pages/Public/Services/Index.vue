@@ -34,8 +34,6 @@ const devisHref = route().has('devis') ? route('devis') : null;
 
         <section class="sec">
             <div class="wrap flex flex-col gap-7">
-                <p class="max-w-[820px] text-base muted">Chaque secteur dispose de sa propre offre, composée de modules de formation et de services d’accompagnement. Le catalogue s’enrichit au fil des programmes.</p>
-
                 <nav class="tabs self-start" aria-label="Filtrer par secteur">
                     <Link :href="href(null, filters.type)" :class="{ on: !filters.secteur }" preserve-scroll :aria-current="!filters.secteur ? 'page' : undefined">Tous</Link>
                     <Link v-for="s in sectors" :key="s.slug" :href="href(s.slug, filters.type)" :class="{ on: filters.secteur === s.slug }" preserve-scroll :aria-current="filters.secteur === s.slug ? 'page' : undefined">{{ s.name }}</Link>
