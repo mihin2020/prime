@@ -7,6 +7,10 @@ set -e
 # Dossiers du volume monté sur /app/storage/app (vide au premier démarrage).
 mkdir -p storage/app/public storage/app/private storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
 
+# Données du poste local (database/data/prime-local.sql) : importées une seule fois,
+# un fichier témoin sur le volume empêche d'écraser ensuite les données saisies en ligne.
+php artisan prime:import-local-data
+
 if [ "$RAILPACK_SKIP_MIGRATIONS" != "true" ]; then
   echo "Migrations ..."
   php artisan migrate --force
@@ -14,6 +18,11 @@ fi
 
 # Rôles et permissions de référence (sans danger à répéter, aucune donnée de démonstration en production).
 php artisan prime:sync-permissions || php artisan db:seed --force
+
+# Données de démonstration (une seule fois ; voir config/prime.php et docs/RAILWAY.md).
+if [ "$SEED_DEMO_DATA" = "true" ]; then
+  php artisan db:seed --class=DemoSeeder --force
+fi
 
 php artisan storage:link --force
 php artisan optimize:clear

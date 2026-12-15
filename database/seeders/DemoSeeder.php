@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Core\Settings\SettingsRepository;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * Comptes de démonstration, uniquement en local. Mot de passe commun : PrimeRise2027!
+ * Comptes et données de démonstration. En local : mot de passe commun PrimeRise2027!
+ * En production, seulement si SEED_DEMO_DATA=true, une seule fois, et sans mot de passe connu
+ * (DEMO_PASSWORD, sinon mot de passe aléatoire inutilisable).
  * Les modules ajoutent leurs propres données de démonstration dans leurs seeders.
  */
 class DemoSeeder extends Seeder
@@ -18,9 +22,18 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (app()->isProduction()) {
-            throw new RuntimeException('Les données de démonstration sont interdites en production.');
+        $production = app()->isProduction();
+        if ($production && ! config('prime.demo.enabled')) {
+            throw new RuntimeException('Les données de démonstration sont interdites en production (SEED_DEMO_DATA non activé).');
         }
+        $settings = app(SettingsRepository::class);
+        // Chargées une seule fois en ligne : les modifications faites ensuite dans l'administration ne sont jamais écrasées.
+        if ($production && $settings->get('demo.seeded_at') !== null) {
+            $this->command?->info('Données de démonstration déjà chargées : rien à faire.');
+
+            return;
+        }
+        $password = $production ? (config('prime.demo.password') ?: Str::random(40)) : self::PASSWORD;
 
         $accounts = [
             ['admin@prime.test', 'Aissata Aisha BELEM', 'super-admin'],
@@ -30,7 +43,7 @@ class DemoSeeder extends Seeder
         ];
 
         foreach ($accounts as [$email, $name, $role]) {
-            $user = User::query()->firstOrCreate(['email' => $email], ['name' => $name, 'password' => self::PASSWORD]);
+            $user = User::query()->firstOrCreate(['email' => $email], ['name' => $name, 'password' => $password]);
             $user->forceFill(['email_verified_at' => now()])->save();
             $user->syncRoles([$role]);
         }
@@ -46,6 +59,10 @@ class DemoSeeder extends Seeder
             if (class_exists($class)) {
                 $this->call($class);
             }
+        }
+
+        if ($production) {
+            $settings->set('demo.seeded_at', now()->toIso8601String());
         }
     }
 }

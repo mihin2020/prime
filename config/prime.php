@@ -21,6 +21,13 @@ return [
         'linkedin' => null,
         'youtube' => null,
     ],
+    // Données de démonstration en ligne (Railway) : désactivées par défaut.
+    // SEED_DEMO_DATA=true les charge UNE seule fois au démarrage ; DEMO_PASSWORD fixe le mot de passe des comptes .test
+    // (sans lui, un mot de passe aléatoire est posé et personne ne peut s'y connecter).
+    'demo' => [
+        'enabled' => (bool) env('SEED_DEMO_DATA', false),
+        'password' => env('DEMO_PASSWORD'),
+    ],
     'payment' => [
         'webhook_secret' => env('PAYMENT_WEBHOOK_SECRET'),
         // Pilote simulé tant que l'agrégateur (CinetPay, PayDunya, FedaPay, Ligdicash…) n'est pas choisi (CDC §24, point 1).

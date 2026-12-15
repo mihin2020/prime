@@ -51,6 +51,18 @@ Railpack détecte Laravel tout seul, lance `composer install` puis `npm run buil
 
 Les clés de paiement mobile, de Zoom et de Google se saisissent dans Admin > Paramètres (chiffrées en base), pas dans les variables.
 
+## Données de démonstration en ligne (« seeder »)
+
+En production, la base ne contient au départ que les rôles et permissions. Pour y charger les mêmes données qu'en local (programmes, cohortes, cours, quiz, offres, pages, FAQ, commandes et CRM d'essai) :
+
+1. Dans les variables Railway, ajouter `SEED_DEMO_DATA=true`.
+2. Pousser le code : au démarrage, `start-container.sh` lance `DemoSeeder`.
+3. Les données sont chargées **une seule fois** (repère `demo.seeded_at` dans les réglages) : ce qui est modifié ensuite dans l'administration n'est jamais écrasé.
+
+**Comptes `.test`** (admin@, formatrice@, organisation@, apprenant@prime.test) : en ligne ils n'ont **aucun mot de passe connu** (mot de passe aléatoire). Pour pouvoir s'y connecter, ajouter la variable `DEMO_PASSWORD` avec un mot de passe fort de votre choix (secret, à saisir dans Railway) **avant** le premier chargement. Ne jamais réutiliser `PrimeRise2027!` en ligne : le dépôt le contient.
+
+Une fois la présentation terminée, supprimer ces comptes et données de démonstration depuis l'administration. Ne sont **pas** repris : vos modifications locales faites dans l'administration (logo, réglages, secrets chiffrés avec la clé locale) ; ils sont à ressaisir en ligne. Les paiements restent simulés (passerelle « mobile money simulé »).
+
 ## Google (connexion et Meet) à la mise en ligne
 
 Dans la console Google, l'URI de redirection autorisée est `https://<votre domaine>/auth/google/callback` (voir `docs/GOOGLE-CONNEXION.md` et `docs/GOOGLE-MEET.md`).

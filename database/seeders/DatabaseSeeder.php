@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         app(PermissionCatalog::class)->sync();
 
-        if (app()->environment('local', 'testing')) {
+        if (app()->environment('local', 'testing') || config('prime.demo.enabled')) {
             $this->call(DemoSeeder::class);
         }
     }
