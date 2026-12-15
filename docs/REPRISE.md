@@ -83,7 +83,7 @@ Cahier des charges : `docs/cdc-v1.1.txt`. Maquettes : `docs/maquettes/`.
 Figés : `HeroDigital.vue` (mot fixe), `TestimonialsCarousel.vue` (liste à faire glisser, sans défilement), `ApproachSteps.vue` (affichage fixe). `FeaturedCohort.vue` n'a qu'un compte à rebours : rien à figer.
 
 ### Petits compléments
-- Pages formateur « Classes en direct » (`LiveClass/InstructorController`) et « Coaching » (`Metier/Formateur/InstructorCoachingController`) créées, en lecture seule. Le lien Coaching n'apparaît que si le module « Services métier » est activé (il est désactivé dans la base de développement).
+- Page formateur « Classes en direct » (`LiveClass/InstructorController`), en lecture seule. La page Coaching du formateur a été retirée (décision du 2026-12-15) ; le module « Services métier » reste désactivé tant qu'aucun coaching n'est vendu.
 - Renommer « Cours en ligne » en « Cours en ligne » pour éviter la confusion avec les programmes (à valider).
 - `.env.example` : mettre les vraies valeurs attendues (MySQL, français, SMTP sans mot de passe).
 

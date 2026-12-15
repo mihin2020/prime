@@ -21,7 +21,6 @@ import {
     Settings,
     Shield,
     ShoppingCart,
-    Target,
     User,
     Users,
     Video, Languages } from 'lucide-vue-next';
@@ -101,7 +100,6 @@ const instructor: NavGroup[] = [
             { key: 'courses', label: 'Mes cours', route: 'formateur.courses.index', icon: BookOpen },
             { key: 'grading', label: 'Devoirs à corriger', route: 'formateur.grading.index', icon: FileText },
             { key: 'live', label: 'Classes en direct', route: 'formateur.live.index', icon: Video },
-            { key: 'coaching', label: 'Coaching', route: 'formateur.coaching.index', icon: Target },
         ],
     },
 ];
