@@ -8,6 +8,8 @@ use App\Core\Modules\ModuleRegistry;
 use App\Core\Settings\Branding;
 use App\Core\Settings\SettingsRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -66,9 +68,27 @@ class HandleInertiaRequests extends Middleware
             ],
             'modules' => fn () => collect(app(ModuleRegistry::class)->manifests())
                 ->mapWithKeys(fn ($m, $slug) => [$slug => app(ModuleRegistry::class)->enabled($slug)]),
+            // Pastilles du menu d'administration : éléments en attente (devis, messages, preuves de paiement).
+            'navBadges' => fn () => $this->navBadges($request),
             'hiddenRoutes' => fn () => app(ModuleRegistry::class)->hiddenRoutes(),
             // Le module Commerce surcharge cette valeur via le conteneur (clé « cart.count »).
             'cartCount' => fn () => app()->bound('cart.count') ? (int) app('cart.count') : 0,
         ];
+    }
+
+    /** @return array<string, int> compte d'éléments à traiter par clé de menu ; vide hors de l'administration. */
+    private function navBadges(Request $request): array
+    {
+        $user = $request->user();
+        if ($user === null || ! $request->is('admin', 'admin/*') || ! $user->isStaff()) {
+            return [];
+        }
+        $count = fn (string $table, string $column, string $value): int => Schema::hasTable($table) ? DB::table($table)->where($column, $value)->count() : 0;
+
+        return array_filter([
+            'quotes' => $count('quote_requests', 'status', 'new'),
+            'messages' => $count('contact_messages', 'status', 'new'),
+            'orders' => $count('orders', 'status', 'awaiting_proof'),
+        ]);
     }
 }

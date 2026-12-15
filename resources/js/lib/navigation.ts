@@ -15,11 +15,13 @@ import {
     Layers,
     Mail,
     Megaphone,
+    MessageSquare,
     Repeat,
     LineChart,
     ScrollText,
     Settings,
     Shield,
+    Sparkles,
     ShoppingCart,
     User,
     Users,
@@ -48,6 +50,8 @@ const admin: NavGroup[] = [
         items: [
             { key: 'dash', label: 'Tableau de bord', route: 'admin.dashboard', icon: LayoutGrid },
             { key: 'quotes', label: 'Demandes de devis', route: 'admin.pages.quotes.index', icon: Briefcase, permission: 'cms.page.view' },
+            { key: 'messages', label: 'Messages de contact', route: 'admin.pages.messages.index', icon: MessageSquare, permission: 'cms.page.view' },
+            { key: 'crmquotes', label: 'Devis chiffrés', route: 'admin.crm.quotes.index', icon: FileText, permission: 'crm.lead.view' },
             { key: 'metier', label: 'Services métier', route: 'admin.metier.index', icon: ClipboardCheck },
         ],
     },
@@ -55,11 +59,17 @@ const admin: NavGroup[] = [
         label: 'Formation',
         items: [
             { key: 'programmes', label: 'Programmes et cohortes', route: 'admin.programmes.index', icon: CalendarDays, permission: 'programmes.programme.view' },
-            { key: 'live', label: 'Classes en direct', route: 'admin.live.index', icon: Video, permission: 'live.session.manage' },
             { key: 'courses', label: 'Cours en ligne', route: 'admin.courses.index', icon: BookOpen, permission: 'lms.course.view' },
-            { key: 'instructors', label: 'Formateurs', route: 'admin.instructors.index', icon: GraduationCap, permission: 'core.user.view' },
-            { key: 'users', label: 'Utilisateurs', route: 'admin.users.index', icon: Users, permission: 'core.user.view' },
+            { key: 'live', label: 'Classes en direct', route: 'admin.live.index', icon: Video, permission: 'live.session.manage' },
             { key: 'certs', label: 'Certificats', route: 'admin.certificates.index', icon: Award, permission: 'certificates.certificate.view' },
+        ],
+    },
+    {
+        label: 'Personnes',
+        items: [
+            { key: 'users', label: 'Utilisateurs', route: 'admin.users.index', icon: Users, permission: 'core.user.view' },
+            { key: 'instructors', label: 'Formateurs', route: 'admin.instructors.index', icon: GraduationCap, permission: 'core.user.view' },
+            { key: 'roles', label: 'Rôles et permissions', route: 'admin.roles.index', icon: Shield, permission: 'core.role.manage' },
         ],
     },
     {
@@ -82,8 +92,8 @@ const admin: NavGroup[] = [
     {
         label: 'Système',
         items: [
-            { key: 'roles', label: 'Rôles et permissions', route: 'admin.roles.index', icon: Shield, permission: 'core.role.manage' },
-            { key: 'modules', label: 'Modules', route: 'admin.modules.index', icon: LayoutGrid, permission: 'core.module.manage' },
+            { key: 'ai', label: 'Assistant IA', route: 'admin.ai.index', icon: Sparkles, permission: 'ia.settings.manage' },
+            { key: 'modules', label: 'Modules', route: 'admin.modules.index', icon: Blocks, permission: 'core.module.manage' },
             { key: 'translations', label: 'Traductions', route: 'admin.translations.index', icon: Languages, permission: 'core.setting.manage' },
             { key: 'settings', label: 'Paramètres', route: 'admin.settings.index', icon: Settings, permission: 'core.setting.manage' },
             { key: 'audit', label: 'Journal d’audit', route: 'admin.audit.index', icon: ScrollText, permission: 'core.audit.view' },

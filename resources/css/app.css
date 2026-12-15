@@ -260,7 +260,7 @@
         @apply bg-ok text-white;
     }
     .side-link {
-        @apply flex items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-sm text-[#c9d5e6] no-underline hover:bg-white/5 hover:text-white;
+        @apply flex items-center gap-3 rounded-[10px] px-3.5 py-2 text-sm text-[#c9d5e6] no-underline hover:bg-white/5 hover:text-white;
     }
     .side-link.on {
         @apply bg-gold font-semibold text-navy-900 hover:bg-gold hover:text-navy-900;
