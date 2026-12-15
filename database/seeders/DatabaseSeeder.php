@@ -15,6 +15,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // En ligne : reprend les données du poste local (database/data/prime-local.sql).
+        // Jamais en local ni dans les tests : l'import remplace toutes les tables.
+        if (! app()->environment('local', 'testing')) {
+            $this->call(LocalDataSeeder::class);
+        }
+
         app(PermissionCatalog::class)->sync();
 
         if (app()->environment('local', 'testing') || config('prime.demo.enabled')) {
