@@ -29,6 +29,9 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
             SecurityHeaders::class,
         ]);
+        // Derrière le proxy de l'hébergeur (Railway), l'adresse https et l'IP du visiteur
+        // viennent des en-têtes X-Forwarded-* : sans cela, les liens et les cookies sortent en http.
+        $middleware->trustProxies(at: '*');
         // Les webhooks de paiement sont authentifiés par signature HMAC, pas par jeton CSRF.
         $middleware->validateCsrfTokens(except: ['webhooks/*']);
         $middleware->alias([
