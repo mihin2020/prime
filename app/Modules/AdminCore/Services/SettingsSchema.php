@@ -39,6 +39,11 @@ class SettingsSchema
                 'seo_title' => ['label' => 'Titre par défaut', 'type' => 'text'],
                 'seo_description' => ['label' => 'Description par défaut', 'type' => 'textarea'],
             ]],
+            'auth' => ['label' => 'Connexion avec Google', 'fields' => [
+                'google_login_enabled' => ['label' => 'Permettre aux apprenants de se connecter et de s’inscrire avec Google', 'type' => 'boolean'],
+                'google_login_client_id' => ['label' => 'Identifiant client Google', 'type' => 'text'],
+                'google_login_client_secret' => ['label' => 'Secret client Google', 'type' => 'password', 'secret' => true],
+            ]],
             'maintenance' => ['label' => 'Maintenance', 'fields' => [
                 'maintenance_enabled' => ['label' => 'Activer le mode maintenance', 'type' => 'boolean'],
                 'maintenance_message' => ['label' => 'Message affiché', 'type' => 'textarea'],

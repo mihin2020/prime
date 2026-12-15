@@ -1146,4 +1146,9 @@ export const EN: Record<string, string> = {
     "Si vous n’avez pas pu suivre la séance, revoyez le replay puis marquez la leçon comme terminée.": "If you could not attend the session, watch the replay then mark the lesson as complete.",
     "Votre présence est relevée automatiquement après la séance.": "Your attendance is recorded automatically after the session.",
     "La présence à cette séance est relevée automatiquement. Le replay n’est pas encore disponible.": "Attendance for this session is recorded automatically. The replay is not available yet.",
+    "Continuer avec Google": "Continue with Google",
+    "Réservé aux apprenants. Les autres comptes utilisent leur mot de passe.": "For learners only. Other accounts use their password.",
+    "ou avec votre adresse e-mail": "or with your email address",
+    "En continuant avec Google, vous acceptez les": "By continuing with Google, you accept the",
+    "conditions générales": "terms and conditions",
 };

@@ -116,3 +116,11 @@ Figés : `HeroDigital.vue` (mot fixe), `TestimonialsCarousel.vue` (liste à fair
 - `.env` contient des secrets : il est ignoré par git, ne pas le copier ailleurs.
 - Pest : le premier test d'un fichier peut mettre 30 à 70 s à démarrer (ce n'est pas un blocage) ; ne jamais lancer deux Pest en même temps sur `prime_test`.
 - `data` est un nom réservé par `useForm` d'Inertia : ne pas l'utiliser comme champ de formulaire.
+
+## Connexion et inscription par Google (SEC-AUTH-09, 2026-12-20)
+
+- Apprenants uniquement. Flux OAuth 2.0 + PKCE écrit à la main (pas de Socialite) : `app/Core/Auth/GoogleLogin.php` (URL, échange du code, profil) et `app/Http/Controllers/Auth/GoogleController.php` (`/auth/google`, `/auth/google/callback`, 404 tant que le réglage est inactif).
+- Réglages : Admin > Paramètres > « Connexion avec Google » (`google_login_enabled`, `google_login_client_id`, `google_login_client_secret` chiffré). Colonne `users.google_id`.
+- Règles : e-mail Google vérifié obligatoire ; comptes personnel, formateur et organisation refusés (mot de passe + 2FA) ; compte jamais vérifié lié → mot de passe supprimé ; 2FA de l'apprenant respectée (`login.id` Fortify) ; inscription = rôle `student`, e-mail vérifié, pays BF, sans mot de passe.
+- Boutons : `components/ui/GoogleButton.vue` sur `Auth/Login.vue` et `Auth/Register.vue`. Tests : `tests/Feature/Auth/ConnexionGoogleTest.php` (réponses Google simulées). **Jamais essayé contre le vrai Google.**
+- Guides : `docs/GOOGLE-CONNEXION.md` (projet Google « Externe ») et `docs/GOOGLE-MEET.md` (projet « Interne ») : deux projets Google Cloud distincts.

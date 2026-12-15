@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Auth\FirstPasswordController;
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\SpaceController;
 use App\Http\Middleware\SetLocale;
@@ -15,6 +16,12 @@ use Inertia\Inertia;
 */
 
 Route::get('/langue/{locale}', LocaleController::class)->whereIn('locale', SetLocale::LOCALES)->name('locale');
+
+// Connexion et inscription par Google (apprenants) : réponse 404 tant que le réglage n'est pas actif.
+Route::middleware(['guest', 'throttle:20,1'])->group(function () {
+    Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/choisir-mon-mot-de-passe', [FirstPasswordController::class, 'show'])->name('password.first');

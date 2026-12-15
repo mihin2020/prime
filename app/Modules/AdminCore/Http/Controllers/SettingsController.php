@@ -30,13 +30,14 @@ class SettingsController
                 continue;
             }
             $value = $settings->get($field['store'] ?? $key);
-            $values[$key] = $field['type'] === 'boolean' ? (bool) ($value ?? ($key !== 'maintenance_enabled')) : (is_scalar($value) ? $value : '');
+            $values[$key] = $field['type'] === 'boolean' ? (bool) ($value ?? ! in_array($key, ['maintenance_enabled', 'google_login_enabled'], true)) : (is_scalar($value) ? $value : '');
         }
 
         return Inertia::render('Admin/Parametres/Index', [
             'groups' => SettingsSchema::groups(),
             'values' => $values,
             'secrets_set' => $secretsSet,
+            'google_redirect_uri' => route('google.callback'),
             'logo_url' => $branding->logoUrl(),
             'logo_custom' => $branding->isCustom(),
         ]);

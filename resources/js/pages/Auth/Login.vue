@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import GoogleButton from '@/components/ui/GoogleButton.vue';
 import PasswordInput from '@/components/ui/PasswordInput.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { LogIn } from 'lucide-vue-next';
 
-defineProps<{ status?: string | null }>();
+defineProps<{ status?: string | null; google?: boolean }>();
 
 const form = useForm({ email: '', password: '', remember: false });
 
@@ -17,6 +18,11 @@ function submit() {
     <Head title="Connexion" />
     <AuthLayout title="Connexion à votre espace" subtitle="Apprenants, formateurs, organisations et équipe PRIME RISE.">
         <p v-if="status" class="chip c-ok self-start">{{ status }}</p>
+        <div v-if="google" class="flex flex-col gap-3">
+            <GoogleButton from="connexion" />
+            <p class="m-0 text-center text-[12px] muted">Réservé aux apprenants. Les autres comptes utilisent leur mot de passe.</p>
+            <div class="flex items-center gap-3 text-[12px] muted" aria-hidden="true"><span class="h-px flex-1 bg-line"></span>ou<span class="h-px flex-1 bg-line"></span></div>
+        </div>
         <form class="flex flex-col gap-4" novalidate @submit.prevent="submit">
             <div class="field">
                 <label for="email">Adresse e-mail</label>

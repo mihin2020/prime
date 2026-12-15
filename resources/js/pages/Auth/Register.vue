@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { routeOr } from '@/components/site/types';
+import GoogleButton from '@/components/ui/GoogleButton.vue';
 import CountrySelect from '@/components/ui/CountrySelect.vue';
 import PasswordInput from '@/components/ui/PasswordInput.vue';
 import PhoneInput from '@/components/ui/PhoneInput.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ArrowRight } from 'lucide-vue-next';
+
+defineProps<{ google?: boolean }>();
 
 const form = useForm({ last_name: '', first_name: '', email: '', country: 'BF', phone: '', password: '', password_confirmation: '', terms: false });
 const submit = () => form.post(route('register.store'), { onFinish: () => form.reset('password', 'password_confirmation') });
@@ -14,6 +17,11 @@ const submit = () => form.post(route('register.store'), { onFinish: () => form.r
 <template>
     <Head title="Inscription" />
     <AuthLayout wide title="Créer votre compte" subtitle="Inscrivez-vous à un certificat, suivez vos formations et obtenez vos attestations.">
+        <div v-if="google" class="mb-5 flex flex-col gap-3">
+            <GoogleButton from="inscription" />
+            <p class="m-0 text-center text-[12px] muted">En continuant avec Google, vous acceptez les <a :href="routeOr('pages.terms')" target="_blank">conditions générales</a>.</p>
+            <div class="flex items-center gap-3 text-[12px] muted" aria-hidden="true"><span class="h-px flex-1 bg-line"></span>ou avec votre adresse e-mail<span class="h-px flex-1 bg-line"></span></div>
+        </div>
         <form class="grid gap-x-4 gap-y-5 sm:grid-cols-2" novalidate @submit.prevent="submit">
             <div class="field">
                 <label for="last_name">Nom</label>
