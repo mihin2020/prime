@@ -24,7 +24,7 @@ enum LessonType: string
             self::Link => 'Lien externe',
             self::Quiz => 'Quiz',
             self::Assignment => 'Devoir',
-            self::Live => 'Séance en direct',
+            self::Live => 'Classe en direct',
         };
     }
 

@@ -83,7 +83,8 @@ Cahier des charges : `docs/cdc-v1.1.txt`. Maquettes : `docs/maquettes/`.
 Figés : `HeroDigital.vue` (mot fixe), `TestimonialsCarousel.vue` (liste à faire glisser, sans défilement), `ApproachSteps.vue` (affichage fixe). `FeaturedCohort.vue` n'a qu'un compte à rebours : rien à figer.
 
 ### Petits compléments
-- Page formateur « Classes en direct » (`LiveClass/InstructorController`), en lecture seule. La page Coaching du formateur a été retirée (décision du 2026-12-15) ; le module « Services métier » reste désactivé tant qu'aucun coaching n'est vendu.
+- **Classe en direct** = type de leçon dans les cours (bouton « + Classe en direct » du programme) : lien de visioconférence (Zoom, Meet, Teams…), début + durée, replay YouTube/Vimeo ajouté après coup (colonne `video_url`). Le lien ne part jamais au navigateur : bouton « Rejoindre » (route `apprenant.courses.lessons.join`) actif de 15 min avant à la fin, qui enregistre la présence (leçon terminée) puis redirige. Après la séance : replay et « Marquer comme terminée ». Limite : la présence est celle du clic sur « Rejoindre », pas un relevé Zoom (le relevé automatique n'existe que pour les cohortes). Tests : `ClasseEnDirectTest`.
+- Page formateur « Classes en direct » (`LiveClass/InstructorController`) : séances des cohortes + classes en direct de ses cours, en lecture seule. La page Coaching du formateur a été retirée (décision du 2026-12-15) ; le module « Services métier » reste désactivé tant qu'aucun coaching n'est vendu.
 - Renommer « Cours en ligne » en « Cours en ligne » pour éviter la confusion avec les programmes (à valider).
 - `.env.example` : mettre les vraies valeurs attendues (MySQL, français, SMTP sans mot de passe).
 

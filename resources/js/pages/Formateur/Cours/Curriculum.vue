@@ -115,6 +115,7 @@ function openNew(chapter: string, type: string) {
     lessonForm.reset();
     lessonForm.clearErrors();
     lessonForm.type = type;
+    if (type === 'live') lessonForm.duration_minutes = 60;
     panel.value = { chapter, lesson: null, type };
     showDialog();
 }
@@ -282,6 +283,7 @@ function drop(chapter: number, lesson?: number) {
                             <button type="button" class="btn btn-ghost btn-sm" @click="openNew(c.ulid, 'text')"><Plus class="size-3.5" aria-hidden="true" /> Leçon</button>
                             <button type="button" class="btn btn-ghost btn-sm" @click="openNew(c.ulid, 'quiz')"><Plus class="size-3.5" aria-hidden="true" /> Quiz</button>
                             <button type="button" class="btn btn-ghost btn-sm" @click="openNew(c.ulid, 'assignment')"><Plus class="size-3.5" aria-hidden="true" /> Devoir</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openNew(c.ulid, 'live')"><Plus class="size-3.5" aria-hidden="true" /> Classe en direct</button>
                         </div>
                     </template>
                 </section>
@@ -309,7 +311,7 @@ function drop(chapter: number, lesson?: number) {
             <form v-if="panel" class="flex max-h-[92vh] flex-col" novalidate @submit.prevent="saveLesson">
                 <header class="flex items-center gap-3 border-b border-line px-5 py-3.5">
                     <LessonIcon :type="panel.type" class="text-navy" />
-                    <h2 id="l-head" class="text-[17px]">{{ panel.type === 'quiz' || panel.type === 'assignment' ? typeLabel(panel.type) : 'Leçon' }}</h2>
+                    <h2 id="l-head" class="text-[17px]">{{ panel.type === 'quiz' || panel.type === 'assignment' || panel.type === 'live' ? typeLabel(panel.type) : 'Leçon' }}</h2>
                     <span class="min-w-0 flex-1 truncate border-l border-line pl-3 text-[12px] muted">{{ chapterTitle }}</span>
                     <button type="button" class="icon-btn" aria-label="Fermer" @click="cancel"><X class="size-4" aria-hidden="true" /></button>
                 </header>
@@ -346,11 +348,22 @@ function drop(chapter: number, lesson?: number) {
                             <span v-if="err('file')" class="err-t">{{ err('file') }}</span>
                         </div>
                         <div v-if="panel.type === 'link' || panel.type === 'live'" class="field">
-                            <label for="l-url">{{ panel.type === 'live' ? 'Lien de la séance' : 'Adresse du lien' }}</label>
-                            <input id="l-url" v-model="lessonForm.external_url" type="url" class="input" :class="{ 'is-err': err('external_url') }" placeholder="https://…" />
+                            <label for="l-url">{{ panel.type === 'live' ? 'Lien de la visioconférence' : 'Adresse du lien' }}</label>
+                            <input id="l-url" v-model="lessonForm.external_url" type="url" class="input" :class="{ 'is-err': err('external_url') }" :placeholder="panel.type === 'live' ? 'https://zoom.us/j/… ou https://meet.google.com/…' : 'https://…'" />
+                            <span v-if="panel.type === 'live'" class="help">Zoom, Google Meet, Teams… Le lien n’est montré aux apprenants que 15 minutes avant le début, via le bouton « Rejoindre ».</span>
                             <span v-if="err('external_url')" class="err-t">{{ err('external_url') }}</span>
                         </div>
-                        <div v-if="panel.type === 'live'" class="field"><label for="l-live">Date et heure (GMT)</label><input id="l-live" v-model="lessonForm.live_starts_at" type="datetime-local" class="input" /></div>
+                        <div v-if="panel.type === 'live'" class="field">
+                            <label for="l-live">Date et heure de début (GMT)</label>
+                            <input id="l-live" v-model="lessonForm.live_starts_at" type="datetime-local" class="input" :class="{ 'is-err': err('live_starts_at') }" />
+                            <span class="help">La durée ci-dessous fixe l’heure de fin. Rejoindre la séance pendant qu’elle a lieu valide la leçon (présence).</span>
+                            <span v-if="err('live_starts_at')" class="err-t">{{ err('live_starts_at') }}</span>
+                        </div>
+                        <div v-if="panel.type === 'live'" class="field">
+                            <label for="l-replay">Replay (facultatif)</label>
+                            <input id="l-replay" v-model="lessonForm.video_url" type="url" class="input" :class="{ 'is-err': err('video_url') }" placeholder="Lien YouTube ou Vimeo, à ajouter après la séance" />
+                            <span v-if="err('video_url')" class="err-t">{{ err('video_url') }}</span>
+                        </div>
 
                         <template v-if="panel.type === 'assignment'">
                             <div class="field"><label for="l-due">Date limite</label><input id="l-due" v-model="lessonForm.due_at" type="datetime-local" class="input" /></div>

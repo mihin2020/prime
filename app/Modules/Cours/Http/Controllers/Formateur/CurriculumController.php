@@ -276,7 +276,8 @@ class CurriculumController
             // Texte, images et consignes accompagnent toute leçon (une vidéo peut avoir son texte).
             'content' => in_array($type, [LessonType::Quiz, LessonType::Assignment], true) ? null : ($data['content'] ?? null),
             'video_source' => $type === LessonType::Video ? $data['video_source'] : null,
-            'video_url' => $type === LessonType::Video && ($data['video_source'] ?? null) !== VideoSource::File->value ? ($data['video_url'] ?? null) : null,
+            // Pour une séance en direct, « video_url » porte l'adresse du replay (YouTube ou Vimeo).
+            'video_url' => ($type === LessonType::Video && ($data['video_source'] ?? null) !== VideoSource::File->value) || $type === LessonType::Live ? ($data['video_url'] ?? null) : null,
             'external_url' => in_array($type, [LessonType::Link, LessonType::Live], true) ? $data['external_url'] : null,
             'live_starts_at' => $type === LessonType::Live ? ($data['live_starts_at'] ?? null) : null,
         ]);

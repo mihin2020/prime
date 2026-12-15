@@ -61,7 +61,7 @@ class LessonRequest extends FormRequest
                 default => ['prohibited'],
             }],
             'external_url' => [in_array($type, [LessonType::Link, LessonType::Live], true) ? 'required' : 'nullable', 'url:https', 'max:500'],
-            'live_starts_at' => ['nullable', 'date'],
+            'live_starts_at' => [$type === LessonType::Live ? 'required' : 'nullable', 'date'],
             // Devoir (§9.2)
             'instructions' => ['nullable', 'string', 'max:20000'],
             'due_at' => ['nullable', 'date'],
@@ -82,6 +82,9 @@ class LessonRequest extends FormRequest
                 if (VideoEmbed::provider($this->input('video_url')) === null) {
                     $v->errors()->add('video_url', 'Indiquez une adresse YouTube ou Vimeo valide.');
                 }
+            }
+            if ($type === LessonType::Live && $this->filled('video_url') && VideoEmbed::provider($this->input('video_url')) === null) {
+                $v->errors()->add('video_url', 'Le replay doit être une adresse YouTube ou Vimeo.');
             }
             $lesson = $this->route('lesson');
             $hasFile = $lesson instanceof CourseLesson && $lesson->type === $type && $lesson->file_path !== null;

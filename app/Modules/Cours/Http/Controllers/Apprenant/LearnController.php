@@ -132,12 +132,39 @@ class LearnController
             return back()->with('error', 'Cette leçon est validée automatiquement (quiz réussi ou devoir validé).');
         }
 
+        if ($lesson->type === LessonType::Live && $lesson->liveState() !== 'ended') {
+            return back()->with('error', 'Cette séance en direct n’est pas terminée : rejoignez-la pendant qu’elle a lieu, ou revoyez le replay ensuite.');
+        }
+
         $this->progress->markComplete($enrollment, $lesson);
         $next = $this->neighbours($course, $lesson)['next'];
 
         return $next
             ? redirect()->route('apprenant.courses.learn', [$course, $next])->with('success', 'Leçon terminée.')
             : back()->with('success', 'Leçon terminée.');
+    }
+
+    /** Rejoindre une séance en direct : la présence est enregistrée (leçon terminée), puis redirection vers la visioconférence. */
+    public function join(Request $request, Course $course, CourseLesson $lesson): RedirectResponse
+    {
+        abort_unless($lesson->type === LessonType::Live && $lesson->external_url !== null, 404);
+        $user = $request->user();
+        $staff = $user->isStaff() || $course->instructors()->whereKey($user->id)->exists();
+        $enrollment = $this->access->enrollmentFor($user, $course);
+        abort_if($enrollment === null && ! $staff, 403);
+        if ($enrollment !== null) {
+            $this->ensureOpen($lesson, $enrollment, false);
+        }
+        if (! $staff && $lesson->liveState() !== 'open') {
+            return back()->with('error', $lesson->liveState() === 'upcoming'
+                ? 'Le lien de la séance s’ouvre 15 minutes avant le début.'
+                : 'Cette séance est terminée.');
+        }
+        if ($enrollment !== null && $lesson->liveState() === 'open') {
+            $this->progress->markComplete($enrollment, $lesson);
+        }
+
+        return redirect()->away($lesson->external_url);
     }
 
     public function note(Request $request, Course $course, CourseLesson $lesson): RedirectResponse
@@ -244,8 +271,17 @@ class LearnController
             'document' => $lesson->type === LessonType::Document && $lesson->file_path ? [
                 'name' => $lesson->file_name, 'size' => $lesson->file_size, 'url' => $canFiles ? $signed() : null,
             ] : null,
-            'external_url' => in_array($lesson->type, [LessonType::Link, LessonType::Live], true) ? $lesson->external_url : null,
+            // Le lien d'une séance en direct ne part jamais au navigateur : on passe par la route « rejoindre ».
+            'external_url' => $lesson->type === LessonType::Link ? $lesson->external_url : null,
             'live_starts_at' => $lesson->live_starts_at?->toIso8601String(),
+            'live' => $lesson->type === LessonType::Live && $lesson->live_starts_at ? [
+                'state' => $lesson->liveState(),
+                'starts_at' => $lesson->live_starts_at->toIso8601String(),
+                'ends_at' => $lesson->liveEndsAt()?->toIso8601String(),
+                'can_join' => ! $preview && $lesson->external_url !== null && ($staff || ($enrollment !== null && $lesson->liveState() === 'open')),
+                'join_url' => route('apprenant.courses.lessons.join', [$course, $lesson]),
+                'replay_embed' => $lesson->liveState() === 'ended' ? VideoEmbed::embedUrl($lesson->video_url) : null,
+            ] : null,
             'quiz' => null,
             'assignment' => null,
         ];

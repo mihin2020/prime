@@ -4,40 +4,85 @@ declare(strict_types=1);
 
 namespace App\Modules\LiveClass\Http\Controllers;
 
+use App\Modules\Cours\Enums\LessonType;
+use App\Modules\Cours\Models\CourseLesson;
+use App\Modules\Cours\Models\LessonProgress;
 use App\Modules\Programmes\Models\Cohort;
 use App\Modules\Programmes\Models\CohortSession;
 use App\Modules\Programmes\Services\ProgrammePresenter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Espace formateur : séances en direct des cohortes dont je suis formateur (lecture seule). */
+/**
+ * Espace formateur : toutes mes classes en direct, qu'il s'agisse des séances des cohortes
+ * (programmes certifiants) ou des classes en direct placées dans mes cours en ligne.
+ */
 class InstructorController
 {
     public function index(Request $request): Response
     {
         $user = $request->user();
+        $rows = $this->cohortRows($user)->concat($this->courseRows($user));
+
+        $upcoming = $rows->filter(fn (array $r) => $r['ends_at'] >= now()->toIso8601String())->sortBy('starts_at')->take(40)->values();
+        $past = $rows->filter(fn (array $r) => $r['ends_at'] < now()->toIso8601String())->sortByDesc('starts_at')->take(20)->values();
+
+        return Inertia::render('Formateur/Live/Index', ['upcoming' => $upcoming, 'past' => $past]);
+    }
+
+    /** @return Collection<int, array<string, mixed>> */
+    private function cohortRows($user): Collection
+    {
         $cohortIds = Cohort::query()->whereHas('programme', fn (Builder $q) => $q->taughtBy($user))->pluck('id');
 
-        $base = fn () => CohortSession::query()->whereIn('cohort_id', $cohortIds)->counted()->with('cohort.programme');
-        $row = fn (CohortSession $s) => [
-            'ulid' => $s->ulid,
-            'number' => $s->number,
-            'title' => $s->title,
-            'starts_at' => ProgrammePresenter::iso($s->starts_at),
-            'ends_at' => ProgrammePresenter::iso($s->ends_at),
-            'programme' => $s->cohort->programme->title,
-            'cohort' => $s->cohort->name,
-            'cohort_ulid' => $s->cohort->ulid,
-            'meeting_url' => $s->effectiveMeetingUrl(),
-            'recording_url' => $s->recording_url,
-            'joinable' => $s->isJoinable(),
-        ];
+        return CohortSession::query()->whereIn('cohort_id', $cohortIds)->counted()->with('cohort.programme')->get()
+            ->map(fn (CohortSession $s) => [
+                'key' => 'c'.$s->ulid,
+                'kind' => 'cohort',
+                'title' => $s->cohort->programme->title.' · séance '.$s->number.($s->title ? ' · '.$s->title : ''),
+                'context' => $s->cohort->name,
+                'starts_at' => ProgrammePresenter::iso($s->starts_at),
+                'ends_at' => ProgrammePresenter::iso($s->ends_at),
+                'meeting_url' => $s->effectiveMeetingUrl(),
+                'recording_url' => $s->recording_url,
+                'joinable' => $s->isJoinable(),
+                'attendees' => null,
+                'manage_url' => route('formateur.cohorts.show', ['cohort' => $s->cohort->ulid, 'seance' => $s->ulid]),
+                'manage_label' => 'Présence',
+            ]);
+    }
 
-        return Inertia::render('Formateur/Live/Index', [
-            'upcoming' => $base()->where('ends_at', '>=', now())->orderBy('starts_at')->limit(30)->get()->map($row)->values(),
-            'past' => $base()->where('ends_at', '<', now())->orderByDesc('starts_at')->limit(15)->get()->map($row)->values(),
+    /** @return Collection<int, array<string, mixed>> */
+    private function courseRows($user): Collection
+    {
+        if (! Schema::hasTable('course_lessons')) {
+            return collect();
+        }
+        $lessons = CourseLesson::query()
+            ->where('type', LessonType::Live->value)
+            ->whereNotNull('live_starts_at')
+            ->whereHas('course', fn (Builder $q) => $q->taughtBy($user))
+            ->with('course')
+            ->get();
+        $joined = LessonProgress::query()->whereIn('lesson_id', $lessons->modelKeys())->selectRaw('lesson_id, count(*) as n')->groupBy('lesson_id')->pluck('n', 'lesson_id');
+
+        return $lessons->map(fn (CourseLesson $l) => [
+            'key' => 'l'.$l->ulid,
+            'kind' => 'course',
+            'title' => $l->title,
+            'context' => 'Cours en ligne : '.$l->course->title,
+            'starts_at' => ProgrammePresenter::iso($l->live_starts_at),
+            'ends_at' => ProgrammePresenter::iso($l->liveEndsAt()),
+            'meeting_url' => $l->external_url,
+            'recording_url' => $l->video_url,
+            'joinable' => $l->liveState() === 'open',
+            'attendees' => (int) ($joined[$l->id] ?? 0),
+            'manage_url' => route('formateur.courses.curriculum', $l->course->ulid),
+            'manage_label' => 'Modifier',
         ]);
     }
 }

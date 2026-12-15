@@ -100,4 +100,29 @@ class CourseLesson extends Model
     {
         return $this->hasOne(CourseAssignment::class, 'lesson_id');
     }
+
+    /** Le lien d'une séance en direct s'ouvre 15 minutes avant le début (comme les cohortes). */
+    public const LIVE_OPENS_MINUTES_BEFORE = 15;
+
+    public const LIVE_DEFAULT_MINUTES = 60;
+
+    /** Fin de la séance en direct : début + durée (1 h par défaut). */
+    public function liveEndsAt(): ?Carbon
+    {
+        return $this->live_starts_at?->copy()->addMinutes($this->duration_minutes ?: self::LIVE_DEFAULT_MINUTES);
+    }
+
+    /** « upcoming » (avant l'ouverture du lien), « open » (en cours) ou « ended ». */
+    public function liveState(?Carbon $now = null): ?string
+    {
+        if ($this->type !== LessonType::Live || $this->live_starts_at === null) {
+            return null;
+        }
+        $now ??= now();
+        if ($now->lessThan($this->live_starts_at->copy()->subMinutes(self::LIVE_OPENS_MINUTES_BEFORE))) {
+            return 'upcoming';
+        }
+
+        return $now->lessThanOrEqualTo($this->liveEndsAt()) ? 'open' : 'ended';
+    }
 }

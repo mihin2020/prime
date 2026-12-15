@@ -34,6 +34,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/quiz-et-devoirs', [LearnerAssessmentController::class, 'index'])->name('quiz');
         Route::get('/cours/{course}/apprendre/{lesson?}', [LearnController::class, 'learn'])->name('courses.learn');
         Route::post('/cours/{course}/lecons/{lesson}/terminer', [LearnController::class, 'complete'])->scopeBindings()->name('courses.lessons.complete');
+        Route::get('/cours/{course}/lecons/{lesson}/rejoindre', [LearnController::class, 'join'])->scopeBindings()->name('courses.lessons.join');
         Route::put('/cours/{course}/lecons/{lesson}/note', [LearnController::class, 'note'])->scopeBindings()->name('courses.lessons.note');
         Route::get('/cours/{course}/lecons/{lesson}/fichier', [LearnController::class, 'file'])->scopeBindings()->middleware('signed')->name('courses.lessons.file');
         Route::post('/cours/{course}/lecons/{lesson}/quiz', [LearnerAssessmentController::class, 'startQuiz'])->scopeBindings()->name('courses.quiz.start');
