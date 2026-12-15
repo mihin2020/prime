@@ -57,7 +57,7 @@ const admin: NavGroup[] = [
         items: [
             { key: 'programmes', label: 'Programmes et cohortes', route: 'admin.programmes.index', icon: CalendarDays, permission: 'programmes.programme.view' },
             { key: 'live', label: 'Classes en direct', route: 'admin.live.index', icon: Video, permission: 'live.session.manage' },
-            { key: 'courses', label: 'Cours et packs', route: 'admin.courses.index', icon: BookOpen, permission: 'lms.course.view' },
+            { key: 'courses', label: 'Cours en ligne', route: 'admin.courses.index', icon: BookOpen, permission: 'lms.course.view' },
             { key: 'instructors', label: 'Formateurs', route: 'admin.instructors.index', icon: GraduationCap, permission: 'core.user.view' },
             { key: 'users', label: 'Utilisateurs', route: 'admin.users.index', icon: Users, permission: 'core.user.view' },
             { key: 'certs', label: 'Certificats', route: 'admin.certificates.index', icon: Award, permission: 'certificates.certificate.view' },

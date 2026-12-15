@@ -29,7 +29,7 @@ const unenroll = (ulid: string, name: string) => confirm(`Désinscrire ${name} ?
 <template>
     <AppLayout space="admin" :title="`Inscrits · ${course.title}`" active="courses">
         <div class="flex flex-col gap-5">
-            <Link :href="route('admin.courses.index')" class="flex items-center gap-1.5 self-start text-sm no-underline"><ArrowLeft class="size-4" aria-hidden="true" /> Cours et packs</Link>
+            <Link :href="route('admin.courses.index')" class="flex items-center gap-1.5 self-start text-sm no-underline"><ArrowLeft class="size-4" aria-hidden="true" /> Cours en ligne</Link>
             <form class="card flex flex-wrap items-end gap-3 p-5" @submit.prevent="enroll">
                 <div class="field min-w-[280px] flex-1">
                     <label for="en-mail">Inscrire manuellement (adresse e-mail d’un compte existant)</label>

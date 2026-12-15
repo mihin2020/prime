@@ -120,7 +120,7 @@ const pager = usePager(() => props.courses);
 </script>
 
 <template>
-    <AppLayout space="admin" title="Cours et packs" active="courses">
+    <AppLayout space="admin" title="Cours en ligne" active="courses">
         <div class="flex flex-col gap-5">
             <div class="flex justify-end"><NewCourseButton /></div>
             <nav class="tabs self-start" aria-label="Sections">

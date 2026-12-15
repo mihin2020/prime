@@ -84,7 +84,7 @@ Figés : `HeroDigital.vue` (mot fixe), `TestimonialsCarousel.vue` (liste à fair
 
 ### Petits compléments
 - Pages formateur « Classes en direct » (`LiveClass/InstructorController`) et « Coaching » (`Metier/Formateur/InstructorCoachingController`) créées, en lecture seule. Le lien Coaching n'apparaît que si le module « Services métier » est activé (il est désactivé dans la base de développement).
-- Renommer « Cours et packs » en « Cours en ligne » pour éviter la confusion avec les programmes (à valider).
+- Renommer « Cours en ligne » en « Cours en ligne » pour éviter la confusion avec les programmes (à valider).
 - `.env.example` : mettre les vraies valeurs attendues (MySQL, français, SMTP sans mot de passe).
 
 ### Avant la mise en ligne du 11/01/2027

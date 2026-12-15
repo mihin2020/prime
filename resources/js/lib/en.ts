@@ -1124,4 +1124,5 @@ export const EN: Record<string, string> = {
     "Réussi": "Passed",
     "Échoué": "Failed",
     "Contenu protégé : copie et capture désactivées.": "Protected content: copying and capture are disabled.",
+    "Cours en ligne": "Online courses",
 };
